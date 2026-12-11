@@ -150,7 +150,7 @@
     cerceve.parentNode.replaceChild(yeni, cerceve);
     cerceve = yeni;
   }
-  var EKRANLAR = { muzik: $('muzik-ekran') };
+  var EKRANLAR = { muzik: $('muzik-ekran'), fixerinden: $('fixerinden-ekran') };
   var acikKatman = null; // 'pencere' ya da ekran adı
 
   function katmanKapat(gecmisiDegistirme) {
@@ -336,7 +336,7 @@
     'kacis': S('<circle cx="14.5" cy="4.5" r="1.8"/><path d="m9 21 2.5-6 3 2.5V22M7 11l3-3.5 4 1 2.5 3.5H20M11.5 15l1.5-6.5"/>'),
     'cenaze-isi': S('<path d="M9 2h6l3 6-2 14H8L6 8z"/><path d="M12 8v7M9.5 10.5h5"/>'),
     'zarnet': S('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/>'),
-    'is-panosu': S('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18M11 12v2h2v-2"/>'),
+    'is-panosu': '<span class="ikon-harf">F</span>',
     'harita': S('<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'),
     'mesajlar': S('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
     'muzik': S('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
@@ -356,6 +356,7 @@
     var acik = u.durum === 'acik' && u.url;
     var el = document.createElement(acik ? 'a' : 'button');
     el.className = 'uyg' + (acik ? '' : ' yakinda');
+    el.dataset.id = u.id;
     el.style.setProperty('--renk', u.renk || '#22e3f0');
     el.title = u.ad + (u.aciklama ? ' // ' + u.aciklama : '');
     el.setAttribute('aria-label', u.ad + (acik ? '' : ', kilitli, yakında'));

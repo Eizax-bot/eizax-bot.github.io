@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div id="telefon" class="telefon kilitli">
@@ -139,6 +139,19 @@
       <button type="button" class="ev-cubugu" data-ev aria-label="Ana ekrana dön"><span></span></button>
     </section>
 
+    <!-- FIXERINDEN: iş panosu -->
+    <section class="ekran fixerinden-ekran" id="fixerinden-ekran" hidden aria-label="Fixerinden">
+      <div class="ekran-ic">
+        <div class="fx-ust">
+          <span class="fx-logo"><b>F</b>IXERINDEN</span>
+          <span class="fx-alt">İŞ VAR. SORU YOK.</span>
+        </div>
+        <div id="fx-icerik"><p class="fx-bos">İlanlar yükleniyor…</p></div>
+        <p class="fx-dipnot">Fixerinden bir aracılık platformudur. İşlerin sonuçlarından ilan sahibi sorumludur. Sorumlu bulunamazsa siz sorumlusunuz.</p>
+      </div>
+      <button type="button" class="ev-cubugu" data-ev aria-label="Ana ekrana dön"><span></span></button>
+    </section>
+
     <!-- Uygulama penceresi: site içi uygulamalar Agent kapanmadan burada açılır -->
     <section class="pencere" id="pencere" hidden>
       <iframe id="pencere-cerceve" title="Uygulama" allow="autoplay; fullscreen; clipboard-write"></iframe>
@@ -169,7 +182,8 @@
     <div class="tost" id="tost" hidden></div>
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
   <script src="muzik.js?v=1"></script>
+  <script src="fixerinden.js?v=1"></script>
 </body>
 </html>
