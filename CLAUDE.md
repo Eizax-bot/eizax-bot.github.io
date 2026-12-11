@@ -32,6 +32,9 @@ Cyberpunk RED'de herkesin cebinde bir Agent, yani akıllı telefon var. Bu proje
 - `data/uygulamalar.json` ana ekrandaki uygulamaların listesi. Yeni uygulama eklemek o dosyaya bir satır eklemek demek.
 - `durum: "acik"` olanlar dokununca açılır. `durum: "yakinda"` olanlar kilitli durur.
 - claude.ai bağlantıları (`https://claude.ai/artifact/...`) yeni sekmede açılır. Bu sayfalar iframe içinde açılmayabilir.
+- Site içi uygulamalar (`/citynet/`, `/ZAR-NET/`, `/bd-arsivi/` gibi) Agent'ın içinde tam ekran bir pencerede (iframe) açılır. Agent hiç kapanmaz, müzik çalmaya devam eder. Alttaki ev çubuğu ya da telefonun geri tuşu ana ekrana döndürür.
+- `url` değeri `#ad` olan uygulamalar Agent'ın kendi iç ekranlarıdır (şimdilik `#muzik`).
+- Müzik: şarkılar ve Top 10 listesi `data/muzik.json` içinde. Yeni şarkı eklemek `sarkilar` listesine bir satır eklemek demek. Ses ve kapak dosyaları `bd-arsivi/audio/` içinde. Çalar kodu `muzik.js`.
 
 ## Kilit ekranı
 

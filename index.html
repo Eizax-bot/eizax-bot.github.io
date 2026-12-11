@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div id="telefon" class="telefon kilitli">
@@ -42,6 +42,17 @@
         </div>
         <div class="kilit-tarih" id="kilit-tarih">&nbsp;</div>
         <div class="kilit-saat" id="kilit-saat">--:--</div>
+      </div>
+
+      <div class="kilit-muzik" id="kilit-muzik" hidden>
+        <img class="km-kapak" data-mz-kapak alt="">
+        <div class="km-govde">
+          <div class="km-ust">ŞİMDİ ÇALIYOR</div>
+          <div class="km-ad" data-mz-ad></div>
+          <div class="km-sanatci" data-mz-sanatci></div>
+          <div class="km-cubuk"><i data-mz-ilerleme></i></div>
+        </div>
+        <div class="km-tuslar"><button type="button" class="" data-mz="onceki" aria-label="Önceki şarkı"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM18 6v12l-8.5-6z" fill="currentColor"/></svg></button><button type="button" class="oynat" data-mz="oynat" aria-label="Çal"><svg class="ic-oynat" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="ic-durak" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button><button type="button" class="" data-mz="sonraki" aria-label="Sonraki şarkı"><svg viewBox="0 0 24 24"><path d="M6 6l8.5 6L6 18zM16 6h2v12h-2z" fill="currentColor"/></svg></button></div>
       </div>
 
       <div class="bildirimler" id="bildirimler">
@@ -86,8 +97,55 @@
 
       <div class="izgara" id="izgara"></div>
 
+      <div class="mini-calar" id="mini-calar" hidden>
+        <button type="button" class="mini-ac" data-mz="ekran" aria-label="Müziği aç">
+          <img class="mini-kapak" data-mz-kapak alt="">
+          <span class="mini-yazi"><b data-mz-ad></b><span data-mz-sanatci></span></span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button type="button" class="oynat" data-mz="oynat" aria-label="Çal"><svg class="ic-oynat" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="ic-durak" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button><button type="button" class="" data-mz="sonraki" aria-label="Sonraki şarkı"><svg viewBox="0 0 24 24"><path d="M6 6l8.5 6L6 18zM16 6h2v12h-2z" fill="currentColor"/></svg></button>
+        <div class="mini-cubuk"><i data-mz-ilerleme></i></div>
+      </div>
+
       <nav class="dock" id="dock" aria-label="Sık kullanılanlar"></nav>
     </section>
+
+    <!-- MÜZİK uygulaması -->
+    <section class="ekran muzik-ekran" id="muzik-ekran" hidden aria-label="Müzik">
+      <div class="ekran-ic">
+        <div class="mz-ust">
+          <span class="mz-logo">MÜZİK</span>
+          <span class="mz-alt">CCNET RADYO // 2045</span>
+        </div>
+        <div class="mz-kapak-kutu">
+          <img class="mz-kapak" id="mz-kapak" data-mz-kapak alt="">
+        </div>
+        <canvas class="mz-gorsel" id="mz-gorsel" aria-hidden="true"></canvas>
+        <div class="mz-ad" data-mz-ad>&nbsp;</div>
+        <div class="mz-sanatci" data-mz-sanatci>&nbsp;</div>
+        <div class="mz-ilerleme">
+          <input type="range" id="mz-cubuk" min="0" max="1000" value="0" step="1" aria-label="Şarkıda ilerle">
+          <div class="mz-zaman"><span id="mz-gecen">0:00</span><span id="mz-sure">0:00</span></div>
+        </div>
+        <div class="mz-tuslar"><button type="button" class="" data-mz="onceki" aria-label="Önceki şarkı"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM18 6v12l-8.5-6z" fill="currentColor"/></svg></button><button type="button" class="oynat buyuk" data-mz="oynat" aria-label="Çal"><svg class="ic-oynat" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="ic-durak" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button><button type="button" class="" data-mz="sonraki" aria-label="Sonraki şarkı"><svg viewBox="0 0 24 24"><path d="M6 6l8.5 6L6 18zM16 6h2v12h-2z" fill="currentColor"/></svg></button></div>
+
+        <h3 class="mz-baslik">ATEŞBÖCEKLERİ <small>// KÜL VE NEON</small></h3>
+        <ol class="mz-liste" id="mz-liste"></ol>
+
+        <h3 class="mz-baslik sari">CONSTANT CITY TOP 10 <small>// BU HAFTA</small></h3>
+        <ol class="mz-top" id="mz-top"></ol>
+        <p class="mz-dipnot">Liste her pazartesi CC-TV tarafından güncellenir. Ödenmiş yayınlar dahildir.</p>
+      </div>
+      <button type="button" class="ev-cubugu" data-ev aria-label="Ana ekrana dön"><span></span></button>
+    </section>
+
+    <!-- Uygulama penceresi: site içi uygulamalar Agent kapanmadan burada açılır -->
+    <section class="pencere" id="pencere" hidden>
+      <iframe id="pencere-cerceve" title="Uygulama" allow="autoplay; fullscreen; clipboard-write"></iframe>
+      <button type="button" class="ev-cubugu" data-ev aria-label="Ana ekrana dön"><span></span></button>
+    </section>
+
+    <audio id="ses" preload="metadata"></audio>
 
     <!-- Ayarlar paneli -->
     <div class="panel" id="ayarlar" hidden>
@@ -111,6 +169,7 @@
     <div class="tost" id="tost" hidden></div>
   </div>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
+  <script src="muzik.js?v=1"></script>
 </body>
 </html>

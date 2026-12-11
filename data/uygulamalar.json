@@ -7,7 +7,7 @@
   {"id": "is-panosu", "ad": "İş Panosu", "aciklama": "Fixer ilanları", "url": null, "durum": "yakinda", "renk": "#c8a165"},
   {"id": "harita", "ad": "Harita", "aciklama": "Constant City'de gidilen yerler", "url": null, "durum": "yakinda", "renk": "#3be8b0"},
   {"id": "mesajlar", "ad": "Mesajlar", "aciklama": "Karakterler arası yazışmalar", "url": null, "durum": "yakinda", "renk": "#7de0c2"},
-  {"id": "muzik", "ad": "Müzik", "aciklama": "Ateşböcekleri ve şehrin listeleri", "url": null, "durum": "yakinda", "renk": "#ff9f1c"},
+  {"id": "muzik", "ad": "Müzik", "aciklama": "Ateşböcekleri ve şehrin listeleri", "url": "#muzik", "durum": "acik", "renk": "#ff9f1c"},
   {"id": "terminal", "ad": "Terminal", "aciklama": "...", "url": null, "durum": "yakinda", "renk": "#9d4edd"},
   {"id": "cuzdan", "ad": "Cüzdan", "aciklama": "eb hesap dökümü", "url": null, "durum": "yakinda", "renk": "#e6e6e6"}
 ]
