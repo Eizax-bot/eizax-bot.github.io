@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMASH! // Constant City'nin nefesi</title>
+<meta name="theme-color" content="#ff2f92">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* SMASH! markası: Constant City'nin inhaler'ı. Kanon: CityNet kanon.md "CC-TV ve reklamlar". */
+:root{--pembe:#ff2f92;--pembe2:#ff7ac0;--sari:#ffe14d;--mor:#2a0a2e;--gece:#12040f;--kemik:#fff1f8;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--gece);color:var(--kemik);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;text-transform:uppercase}
+
+/* Üst şerit */
+.serit{background:var(--sari);color:var(--gece);overflow:hidden;white-space:nowrap;font:700 13px/1 Barlow,sans-serif;letter-spacing:.06em;padding:8px 0;border-bottom:3px solid var(--gece)}
+.serit span{display:inline-block;padding-left:100%;animation:kay 22s linear infinite}
+@keyframes kay{to{transform:translateX(-100%)}}
+
+/* Kahraman */
+.kahraman{position:relative;min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px 28px;overflow:hidden;isolation:isolate}
+.kahraman::before{content:"";position:absolute;inset:0;z-index:-2;background:url(sokak.jpg) 62% center/cover no-repeat;filter:saturate(1.25)}
+.kahraman::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(18,4,15,.15),rgba(18,4,15,.2) 35%,rgba(18,4,15,.92) 78%,var(--gece))}
+.logo-kucuk{position:absolute;top:18px;left:20px;display:flex;align-items:center;gap:10px;font:800 13px Barlow,sans-serif;letter-spacing:.2em}
+.logo-kucuk img{width:40px;height:40px;border-radius:50%;border:2px solid var(--pembe);box-shadow:0 0 16px var(--pembe)}
+.yeni-rozet{position:absolute;top:16px;right:16px;transform:rotate(10deg);background:var(--sari);color:var(--gece);font:400 18px/1 Anton,sans-serif;padding:10px 12px;border-radius:50%;width:78px;height:78px;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 3px var(--gece),0 0 0 5px var(--sari);animation:zipla 1.4s ease-in-out infinite}
+@keyframes zipla{50%{transform:rotate(10deg) scale(1.08)}}
+.marka{font-size:clamp(88px,30vw,190px);line-height:.82;letter-spacing:-.01em;color:var(--kemik);text-shadow:5px 5px 0 var(--pembe),10px 10px 0 var(--mor);position:relative}
+.marka i{font-style:normal;color:var(--pembe);text-shadow:5px 5px 0 var(--sari),10px 10px 0 var(--mor)}
+.slogan{font:800 clamp(20px,5.6vw,30px)/1.15 Barlow,sans-serif;margin:18px 0 6px;letter-spacing:.01em}
+.slogan b{color:var(--pembe2)}
+.alt-slogan{font:600 15px Barlow,sans-serif;opacity:.85;margin:0 0 22px}
+.cek{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 30px;border:0;border-radius:31px;background:var(--pembe);color:#fff;font:400 26px/1 Anton,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 0 #a3125a,0 0 40px rgba(255,47,146,.65);transition:transform .08s}
+.cek:active{transform:translateY(6px);box-shadow:0 2px 0 #a3125a,0 0 50px rgba(255,47,146,.9)}
+.sayac{font:600 12px var(--mono);letter-spacing:.08em;opacity:.8;margin-top:14px}
+.sayac b{color:var(--sari);font-weight:600}
+
+/* Bölümler */
+section.b{padding:44px 20px}
+.b h2{font-size:clamp(36px,10vw,56px);line-height:.95;margin-bottom:6px}
+.b h2 em{font-style:normal;color:var(--pembe)}
+.b .giris{opacity:.8;margin:0 0 22px;font-weight:600}
+
+.urunler{display:grid;gap:16px}
+.urun{position:relative;border-radius:22px;padding:20px;background:linear-gradient(140deg,var(--ton,var(--pembe)) 0%,var(--gece) 75%);border:2px solid var(--ton,var(--pembe));overflow:hidden}
+.urun::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%)}
+.urun h3{font-size:34px;line-height:1}
+.urun .tat{font:700 13px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.urun p{margin:10px 0 14px;font-weight:600}
+.urun .fiyat{display:flex;align-items:baseline;gap:10px}
+.urun .fiyat b{font:400 40px/1 Anton,sans-serif;color:var(--sari)}
+.urun .fiyat s{opacity:.55}
+.urun .kucuk{display:block;margin-top:10px;font:400 10.5px/1.4 var(--mono);opacity:.7}
+.urun .etiket{position:absolute;top:16px;right:16px;z-index:1;background:var(--sari);color:var(--gece);font:400 14px/1 Anton,sans-serif;letter-spacing:.06em;padding:6px 10px;border-radius:6px;transform:rotate(4deg)}
+
+.cctv{margin:0 20px;border-radius:18px;background:#0b1730;border:2px solid #00d1ff;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+.cctv .canli{grid-row:span 2;background:#e01e37;color:#fff;font:400 16px/1 Anton,sans-serif;padding:8px 10px;border-radius:6px;animation:yanip 1s steps(2) infinite}
+@keyframes yanip{50%{opacity:.4}}
+.cctv b{font:400 26px/1.05 Anton,sans-serif;color:#fff}
+.cctv span{font:400 12px var(--mono);color:#8fdcff}
+
+.yorumlar{display:grid;gap:12px}
+.yorum{background:rgba(255,255,255,.06);border-radius:18px;padding:16px;border-left:4px solid var(--pembe)}
+.yorum p{margin:0 0 8px;font-weight:600;font-size:17px;line-height:1.35}
+.yorum .kim{font:400 12px var(--mono);opacity:.7}
+.yorum .yildiz{color:var(--sari);letter-spacing:2px}
+
+.kose{margin:0 20px;border-radius:22px;padding:22px;background:var(--sari);color:var(--gece)}
+.kose h3{font-size:30px;line-height:1}
+.kose p{margin:8px 0 0;font-weight:700}
+.kose small{display:block;margin-top:10px;font:400 11px var(--mono)}
+
+.kucuk-yazi{padding:36px 20px 18px;font:400 11px/1.6 var(--mono);opacity:.6}
+.kucuk-yazi p{margin:0 0 6px}
+footer{padding:10px 20px 48px;display:flex;align-items:center;gap:12px;font:700 13px Barlow,sans-serif;opacity:.85}
+footer img{width:34px;height:34px;border-radius:50%}
+
+/* Pembe bıyık efekti */
+.biyik{position:fixed;left:50%;top:42%;width:min(92vw,520px);pointer-events:none;z-index:40;transform:translate(-50%,-50%) scale(.2);opacity:0;filter:drop-shadow(0 0 22px rgba(255,47,146,.9)) blur(.4px)}
+.biyik.puf{animation:puf 2.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes puf{0%{transform:translate(-50%,-50%) scale(.2) rotate(-8deg);opacity:0}18%{opacity:1}35%{transform:translate(-50%,-50%) scale(1.05) rotate(2deg)}70%{opacity:.95}100%{transform:translate(-50%,-80%) scale(1.5) rotate(0);opacity:0;filter:drop-shadow(0 0 40px rgba(255,47,146,.9)) blur(8px)}}
+.pembe-sis{position:fixed;inset:0;z-index:39;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(255,47,146,.55),rgba(255,47,146,0) 65%);opacity:0}
+.pembe-sis.puf{animation:sis 2.2s ease-out forwards}
+@keyframes sis{25%{opacity:1}100%{opacity:0}}
+.mesaj{position:fixed;left:50%;bottom:28px;z-index:41;transform:translate(-50%,140%);background:var(--kemik);color:var(--gece);font:700 15px Barlow,sans-serif;padding:12px 18px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);width:max-content;max-width:90vw;text-align:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mesaj.goster{transform:translate(-50%,0)}
+
+/* Agent: telefon uygulaması olarak açılınca ana ekrana dönüş düğmesi */
+.agent-geri{display:none}
+@media (display-mode: standalone){.agent-geri{display:flex;position:fixed;z-index:50;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:18px;background:rgba(6,7,13,.82);border:1px solid #22e3f0;color:#22e3f0;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-decoration:none;box-shadow:0 0 12px rgba(34,227,240,.35)}}
+
+@media(min-width:760px){
+  .urunler{grid-template-columns:repeat(3,1fr)}
+  .yorumlar{grid-template-columns:repeat(3,1fr)}
+  section.b,.kucuk-yazi,footer{max-width:1100px;margin-left:auto;margin-right:auto}
+  .cctv,.kose{max-width:1060px;margin-left:auto;margin-right:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+
+<div class="serit" aria-hidden="true"><span>CC-TV: SMASH SATIŞLARI %300 ARTTI 💨 GERİ KALAN %0'IN NE BEKLEDİĞİNİ BİLMİYORUZ 💗 YENİ SMASH EKSPRES GELDİ 💨 ŞEHİR SENİ BEKLEMİYOR, SEN DE BEKLEME 💗 2 AL 1 ÖDE 💨</span></div>
+
+<header class="kahraman">
+  <div class="logo-kucuk"><img src="logo.jpg" alt=""> SMASH! INHALER</div>
+  <div class="yeni-rozet">YENİ<br>EKSPRES</div>
+  <h1 class="marka">SMASH<i>!</i></h1>
+  <p class="slogan">Constant City'nin <b>nefesi.</b><br>Constant City'nin <b>tadı.</b></p>
+  <p class="alt-slogan">Pembe dumanı burnundan bırak, bıyığını kendin yap. 💨</p>
+  <div><button type="button" class="cek" id="cek">BİR NEFES ÇEK 💨</button></div>
+  <div class="sayac">BUGÜN ÇEKİLEN NEFES: <b id="sayac">1.204.551</b></div>
+</header>
+
+<section class="b">
+  <h2>Ürün<em>ler</em></h2>
+  <p class="giris">Her ruh hâline bir SMASH. Ruh hâlin yoksa da SMASH.</p>
+  <div class="urunler">
+    <article class="urun" style="--ton:#ff2f92">
+      <span class="tat">Klasik · Pembe Duman</span>
+      <h3>SMASH! Klasik</h3>
+      <p>Şehrin ilk nefesi. Çek, bırak, pembe bıyığın 3 saniyede hazır.</p>
+      <div class="fiyat"><b>15 eb</b></div>
+      <span class="kucuk">*Bıyık şekli kişiden kişiye değişir.</span>
+    </article>
+    <article class="urun" style="--ton:#ffe14d">
+      <span class="etiket">YENİ!</span>
+      <span class="tat">Ekspres · Ekstra Güçlü</span>
+      <h3>SMASH! Ekspres</h3>
+      <p>Tek çekimde sıfırdan KONSEEEER moduna! Hızlı yaşayanlar için.</p>
+      <div class="fiyat"><b>25 eb</b> <s>30 eb</s></div>
+      <span class="kucuk">*Hareket eden trenden atlarken kullanılması tavsiye edilmez.</span>
+    </article>
+    <article class="urun" style="--ton:#9d4edd">
+      <span class="tat">Gece Serisi · Sınırlı Üretim</span>
+      <h3>SMASH! Gece Treni</h3>
+      <p>Son seferi kaçırdın mı? Önemli değil. Zaten bir yere gitmiyordun.</p>
+      <div class="fiyat"><b>2 al 1 öde</b></div>
+      <span class="kucuk">*Hat 204 gecikmelerinden SMASH sorumlu değildir.</span>
+    </article>
+  </div>
+</section>
+
+<div class="cctv">
+  <span class="canli">CANLI</span>
+  <b>SMASH SATIŞLARI %300 ARTTI</b>
+  <span>CC-TV // SON DAKİKA // "Ve şimdi... reklamlar!"</span>
+</div>
+
+<section class="b">
+  <h2>Onlar <em>çekti</em></h2>
+  <p class="giris">Gerçek müşteriler. Gerçek bıyıklar.</p>
+  <div class="yorumlar">
+    <div class="yorum"><span class="yildiz">★★★★★</span><p>"Pembe bıyığım 6 saattir gitmiyor. Ripperdoc randevum yarın. Pişman değilim."</p><span class="kim">@anonim_choom</span></div>
+    <div class="yorum"><span class="yildiz">★★★★★</span><p>"Konserde bardak attım, bu sefer ıskalamadım. Teşekkürler SMASH."</p><span class="kim">@bar_kavgacisi_45</span></div>
+    <div class="yorum"><span class="yildiz">★★★★☆</span><p>"Trenden atlarken kullandım. Tavsiye edilmez yazıyordu. Haklılarmış. Bir yıldızı ondan kırdım."</p><span class="kim">@raylarda_biri</span></div>
+  </div>
+</section>
+
+<div class="kose">
+  <h3>Yakında: SMASH köşesi 💗</h3>
+  <p>Melda'nın Barı'nda sahne arkası. Bardak atacaklar önce bir nefes çeksin. Sakinleşmezler ama çok daha iyi nişan alırlar.</p>
+  <small>*Melda henüz kabul etmedi. Edecek.</small>
+</div>
+
+<div class="kucuk-yazi">
+  <p>*Smash bağımlılık yapabilir. Rockçılara tavsiye edilmez. Sibernetik kol garantisi kapsamında değildir. Bölünmüş kişiliklere satılmaz.</p>
+  <p>*Pembe bıyık 6 saatten uzun sürerse bir Ripperdoc'a başvurun. Smash hasar listesini ödemez. Hayranları ayıltmaz, sadece onlara pembe bıyık çizer.</p>
+  <p>*Kafanızı sıfırlamaz, KAFANIZI UÇURUR. Kafanızı sıfırlamak istiyorsanız rakiplerimizi aramayın.</p>
+</div>
+
+<footer><img src="logo.jpg" alt=""> SMASH! // Constant City'nin nefesi. © 2045</footer>
+
+<div class="pembe-sis" id="sis"></div>
+<svg class="biyik" id="biyik" viewBox="0 0 400 140" aria-hidden="true">
+  <defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#ffd1e8"/><stop offset=".55" stop-color="#ff7ac0"/><stop offset="1" stop-color="#ff2f92"/></radialGradient></defs>
+  <path fill="url(#g)" d="M200 52c-14-30-48-44-82-36-30 7-44 30-70 30-14 0-26-8-34-20-6 22 4 50 30 66 34 21 82 14 116-8 16-10 30-20 40-20s24 10 40 20c34 22 82 29 116 8 26-16 36-44 30-66-8 12-20 20-34 20-26 0-40-23-70-30-34-8-68 6-82 36z"/>
+  <g fill="#ffd1e8" opacity=".55"><circle cx="70" cy="70" r="16"/><circle cx="120" cy="40" r="20"/><circle cx="280" cy="40" r="20"/><circle cx="330" cy="70" r="16"/><circle cx="200" cy="64" r="14"/></g>
+</svg>
+<div class="mesaj" id="mesaj" role="status" aria-live="polite"></div>
+
+<a class="agent-geri" href="/" aria-label="Agent ana ekranına dön">◂ AGENT</a>
+
+<script>
+(function () {
+  var sayac = 1204551 + Math.floor(Math.random() * 4000);
+  var el = document.getElementById('sayac');
+  function yaz() { el.textContent = sayac.toLocaleString('tr-TR'); }
+  yaz();
+  setInterval(function () { sayac += 1 + Math.floor(Math.random() * 7); yaz(); }, 900);
+
+  var MESAJ = [
+    'Bıyığın hazır. Constant City seninle gurur duyuyor. 💗',
+    'Nefes alındı. Şehir seni hissetti. 💨',
+    'KONSEEEER modu açıldı! (Geçici.)',
+    'Pembe bıyık 6 saatten uzun sürerse Ripperdoc\'a.',
+    'Bu senin bugünkü 3. nefesin. Harika gidiyorsun!',
+    'Stok tükendi. Şaka. Asla tükenmez. 💗'
+  ];
+  var biyik = document.getElementById('biyik'), sis = document.getElementById('sis'), mesaj = document.getElementById('mesaj');
+  var zaman, kac = 0;
+  document.getElementById('cek').addEventListener('click', function () {
+    [biyik, sis].forEach(function (x) { x.classList.remove('puf'); void x.offsetWidth; x.classList.add('puf'); });
+    sayac++; yaz();
+    if (navigator.vibrate) navigator.vibrate([20, 30, 60]);
+    mesaj.textContent = MESAJ[kac++ % MESAJ.length];
+    mesaj.classList.add('goster');
+    clearTimeout(zaman);
+    zaman = setTimeout(function () { mesaj.classList.remove('goster'); }, 2600);
+  });
+})();
+</script>
+</body>
+</html>

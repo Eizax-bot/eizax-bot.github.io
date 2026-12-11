@@ -151,50 +151,64 @@
     cerceve = yeni;
   }
   var EKRANLAR = { muzik: $('muzik-ekran'), fixerinden: $('fixerinden-ekran') };
-  var acikKatman = null; // 'pencere' ya da ekran adı
+  // Durum: bir iç ekran (Müzik, Fixerinden) açık olabilir, pencere de onun üstünde açılabilir.
+  // Her adım tarayıcı geçmişine yazılır: geri tuşu bir adım geri, ev çubuğu doğrudan ana ekran.
+  var acikEkran = null, pencereAcik = false;
 
-  function katmanKapat(gecmisiDegistirme) {
-    if (!acikKatman) return;
-    if (acikKatman === 'pencere') {
-      pencere.hidden = true;
-      cerceveYenile();
-      telefon.classList.remove('pencerede');
-    } else if (EKRANLAR[acikKatman]) {
-      EKRANLAR[acikKatman].hidden = true;
-    }
-    acikKatman = null;
-    telefon.dispatchEvent(new CustomEvent('agent:katman', { detail: null }));
+  function olay() {
+    telefon.dispatchEvent(new CustomEvent('agent:katman', { detail: pencereAcik ? 'pencere' : acikEkran }));
   }
-  function gecmiseYaz(ad) {
+  function pencereKapat() {
+    if (!pencereAcik) return;
+    pencere.hidden = true;
+    cerceveYenile();
+    telefon.classList.remove('pencerede');
+    pencereAcik = false;
+  }
+  function ekranGoster(ad) {
+    if (acikEkran === ad) return;
+    if (acikEkran) EKRANLAR[acikEkran].hidden = true;
+    acikEkran = ad && EKRANLAR[ad] ? ad : null;
+    if (acikEkran) EKRANLAR[acikEkran].hidden = false;
+  }
+  function katmanKapat() { pencereKapat(); ekranGoster(null); olay(); }
+  function gecmiseYaz(durum, yeniAdim) {
+    var d = (history.state && history.state.agent && history.state.derinlik) || 0;
     try {
-      if (history.state && history.state.agent) history.replaceState({ agent: ad }, '');
-      else history.pushState({ agent: ad }, '');
+      if (d && !yeniAdim) { durum.derinlik = d; history.replaceState(durum, ''); }
+      else { durum.derinlik = d + 1; history.pushState(durum, ''); }
     } catch (e) {}
   }
   function ekranAc(ad) {
     if (!EKRANLAR[ad]) return;
-    if (acikKatman && acikKatman !== ad) katmanKapat(true);
-    EKRANLAR[ad].hidden = false;
-    acikKatman = ad;
-    gecmiseYaz(ad);
-    telefon.dispatchEvent(new CustomEvent('agent:katman', { detail: ad }));
+    pencereKapat();
+    ekranGoster(ad);
+    gecmiseYaz({ agent: 1, ekran: ad }, false);
+    olay();
   }
   function pencereAc(url, ad) {
-    if (acikKatman && acikKatman !== 'pencere') katmanKapat(true);
+    var ekranUstune = !!acikEkran && !pencereAcik;
     cerceve.title = ad || 'Uygulama';
     cerceve.src = url;
     pencere.hidden = false;
     telefon.classList.add('pencerede');
-    acikKatman = 'pencere';
-    gecmiseYaz('pencere');
-    telefon.dispatchEvent(new CustomEvent('agent:katman', { detail: 'pencere' }));
+    pencereAcik = true;
+    gecmiseYaz({ agent: 1, ekran: acikEkran, pencere: 1 }, ekranUstune);
+    olay();
   }
+  // Geri tuşu: geçmişteki duruma dön (pencere kapanır, altındaki ekran kalır)
+  window.addEventListener('popstate', function () {
+    var st = history.state && history.state.agent ? history.state : null;
+    if (!st || !st.pencere) pencereKapat();
+    ekranGoster(st && st.ekran);
+    olay();
+  });
+  // Ev çubuğu: her şeyi kapat, kendi geçmiş kayıtlarımızı da geri al
   function anaEkranaDon() {
-    var bizim = history.state && history.state.agent;
+    var d = (history.state && history.state.agent && history.state.derinlik) || 0;
     katmanKapat();
-    if (bizim) history.back(); // kendi geçmiş kaydımızı da geri al
+    if (d) history.go(-d);
   }
-  window.addEventListener('popstate', function () { katmanKapat(true); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-ev]'), function (b) {
     b.addEventListener('click', anaEkranaDon);
   });
@@ -409,7 +423,7 @@
 
   // ---- Ara sıra sahte sistem bildirimleri ----
   var SISTEM = [
-    { kim: 'SMASH!', avatar: 'gorseller/avatar/smash.jpg', renk: '#ff3e9e', metin: 'Susuz musun choom? SMASH! iç, şehri hisset. 💨 Şimdi 2 al 1 öde.' },
+    { kim: 'SMASH!', avatar: 'gorseller/avatar/smash.jpg', renk: '#ff3e9e', metin: 'Nefesin mi daraldı choom? Bir SMASH! çek, şehri hisset. 💨 Şimdi 2 al 1 öde.', link: '/smash/' },
     { kim: 'CC METRO', renk: '#fce20a', metin: 'HAT 204 gecikmeli. Raylarda "kimliği belirsiz bir cisim" var. Tahmini bekleme: 40 dk.' },
     { kim: 'ReBoot', avatar: 'gorseller/avatar/reboot.jpg', renk: '#7de0c2', metin: 'Kafanızı sıfırlayın. Bu hafta krom bakımında %15 indirim.' },
     { kim: 'AGENT OS', renk: '#22e3f0', metin: 'Güncelleme 20.45.7 hazır. Yeni: daha az reklam. (yalan)' },
@@ -426,6 +440,7 @@
     var s = SISTEM[Math.floor(Math.random() * SISTEM.length)];
     var t = $('tost');
     t.classList.remove('gidiyor');
+    t.dataset.link = s.link || '';
     t.innerHTML = avatarHTML({ ad: s.kim, avatar: s.avatar, renk: s.renk }, 'avatar') +
       '<div class="tost-govde"><div class="tost-ust"><b>' + kacis(s.kim) + '</b> · şimdi</div>' + kacis(s.metin) + '</div>';
     t.hidden = false;
@@ -437,7 +452,11 @@
     var t = $('tost'); t.classList.add('gidiyor');
     setTimeout(function () { t.hidden = true; t.classList.remove('gidiyor'); }, 300);
   }
-  $('tost').addEventListener('click', tostKapat);
+  $('tost').addEventListener('click', function () {
+    var link = this.dataset.link;
+    tostKapat();
+    if (link && !kilitli) pencereAc(link, 'SMASH!');
+  });
 
   // ---- Service worker ----
   if ('serviceWorker' in navigator) {
