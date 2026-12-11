@@ -425,7 +425,7 @@
   var SISTEM = [
     { kim: 'SMASH!', avatar: 'gorseller/avatar/smash.jpg', renk: '#ff3e9e', metin: 'Nefesin mi daraldı choom? Bir SMASH! çek, şehri hisset. 💨 Şimdi 2 al 1 öde.', link: '/smash/' },
     { kim: 'CC METRO', renk: '#fce20a', metin: 'HAT 204 gecikmeli. Raylarda "kimliği belirsiz bir cisim" var. Tahmini bekleme: 40 dk.' },
-    { kim: 'ReBoot', avatar: 'gorseller/avatar/reboot.jpg', renk: '#7de0c2', metin: 'Kafanızı sıfırlayın. Bu hafta krom bakımında %15 indirim.' },
+    { kim: 'ReBoot', avatar: 'gorseller/avatar/reboot.jpg', renk: '#7de0c2', metin: 'Kafanızı sıfırlayın. Kapımız açık, duvarımız beyaz, çayımız ılık. SADECE 1000 eb.', link: '/reboot/' },
     { kim: 'AGENT OS', renk: '#22e3f0', metin: 'Güncelleme 20.45.7 hazır. Yeni: daha az reklam. (yalan)' },
     { kim: 'NCPD', renk: '#e01e37', metin: 'Bölgenizde sokağa çıkma uyarısı: 02:00 sonrası devriye yoğun.' },
     { kim: 'CC-TV', avatar: 'gorseller/avatar/cc-tv.jpg', renk: '#00d1ff', metin: 'Asit yağmuru uyarısı: şemsiyesiz dışarı çıkmayın. Krom parlatın.' }
@@ -441,6 +441,7 @@
     var t = $('tost');
     t.classList.remove('gidiyor');
     t.dataset.link = s.link || '';
+    t.dataset.ad = s.kim;
     t.innerHTML = avatarHTML({ ad: s.kim, avatar: s.avatar, renk: s.renk }, 'avatar') +
       '<div class="tost-govde"><div class="tost-ust"><b>' + kacis(s.kim) + '</b> · şimdi</div>' + kacis(s.metin) + '</div>';
     t.hidden = false;
@@ -455,7 +456,7 @@
   $('tost').addEventListener('click', function () {
     var link = this.dataset.link;
     tostKapat();
-    if (link && !kilitli) pencereAc(link, 'SMASH!');
+    if (link && !kilitli) pencereAc(link, this.dataset.ad || 'Uygulama');
   });
 
   // ---- Service worker ----
