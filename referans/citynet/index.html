@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070d">
+<meta name="description" content="Constant City'nin sosyal ağı. Yıl 2045.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CityNet">
+<title>CityNet</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="back" id="back" type="button" aria-label="Geri" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <a class="brand" href="#/" aria-label="Ana akış">
+    <span class="brand-mark">CITY</span><span class="brand-net">NET</span>
+  </a>
+  <span class="topbar-title" id="topbar-title"></span>
+  <span class="live" aria-hidden="true">● CANLI</span>
+</header>
+
+<main id="app" aria-live="polite">
+  <div class="state">Ağa bağlanılıyor…</div>
+</main>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>

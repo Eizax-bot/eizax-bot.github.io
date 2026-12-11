@@ -1,6 +1,6 @@
 # Başlarken
 
-1. Claude uygulamasında Code sekmesine gir, `eizax-bot.github.io` reposunu seç. Oturuma `citynet` ve `ZAR-NET` repolarını da ekle ki oradan bir şey alabilsin.
+1. Claude uygulamasında Code sekmesine gir, sadece `eizax-bot.github.io` reposunu seç. CityNet ve ZAR-NET'in kopyası zaten `referans/` klasöründe.
 2. Aşağıdaki ilk talimatı yapıştır.
 
 ## İlk talimat

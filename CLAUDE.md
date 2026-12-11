@@ -17,11 +17,14 @@ Cyberpunk RED'de herkesin cebinde bir Agent, yani akıllı telefon var. Bu proje
 - Service worker sadece bu sitenin kendi dosyalarını yönetsin, `/citynet/` altındaki yollara karışmasın. CityNet'in kendi service worker'ı var.
 - Yerelde denerken basit bir yerel sunucu kullan (`python -m http.server`).
 
-## Diğer repolar
+## Diğer repolar ve `referans/` klasörü
 
-- `Eizax-bot/citynet` (CityNet) ve `Eizax-bot/ZAR-NET` (ZAR//NET, neon zar atıcı) aynı kampanyanın parçaları. İşine yarayacak bir şey bulursan (renkler, fontlar, ikonlar, görseller, kod parçaları, veriler) oradan alıp kullanabilirsin. O repoların kendisini değiştirme.
-- CityNet'te hazır görseller var: `gorseller/avatar/` içinde karakter portreleri, `gorseller/sahne/` içinde video kareleri.
-- ZAR-NET GitHub Pages'te yayındaysa (`https://eizax-bot.github.io/ZAR-NET/`), ZAR//NET simgesi claude.ai bağlantısı yerine oraya gitsin.
+- Kampanyanın diğer iki reposunun kopyası `referans/` içinde duruyor:
+  - `referans/citynet/`: CityNet (`Eizax-bot/citynet`). Kodu, renkleri, ikonları, `gorseller/avatar/` içindeki karakter portreleri, `gorseller/sahne/` içindeki video kareleri ve `kanon.md`.
+  - `referans/zar-net/`: `Eizax-bot/ZAR-NET`. ZAR//NET zar atıcısı ve `cenaze/` klasöründe Cenaze İşi oyunu.
+- İşine yarayan bir şey bulursan (renk, font, ikon, görsel, kod parçası, veri) buradan alıp kullan. Görselleri kendi klasörlerine kopyala.
+- Bu kopyalar sadece okumak için. Canlı siteler kendi repolarında yaşıyor: CityNet `/citynet/`, ZAR//NET `/ZAR-NET/`, Cenaze İşi `/ZAR-NET/cenaze/`. Uygulamalar ve canlı veri için her zaman bu adresleri kullan, `referans/`'a link verme.
+- İşin bitince `referans/` klasörünü silebilirsin.
 
 ## Uygulamalar
 

@@ -1,0 +1,18 @@
+[
+  {"id": "fil", "ad": "Fil", "kullanici": "fil", "bio": "Söz senettir.", "avatar": "gorseller/avatar/fil.jpg", "renk": "#c8a165", "dogrulanmis": false},
+  {"id": "mor-minder", "ad": "Mor Minder", "kullanici": "morminder", "bio": "Pirana. Sürüyle geliriz, kafiyeyle gideriz.", "avatar": "gorseller/avatar/mor-minder.jpg", "renk": "#3be8b0", "dogrulanmis": false},
+  {"id": "ayhan", "ad": "Ayhan", "kullanici": "ayhan_atesbocekleri", "bio": "Ateşböcekleri | gitar | evet, ben de gruptayım", "avatar": "gorseller/avatar/ayhan.jpg", "renk": "#ff9f1c", "dogrulanmis": false},
+  {"id": "melda", "ad": "Melda", "kullanici": "melda.bar", "bio": "Barın sahibi. Kıran öder.", "avatar": "gorseller/avatar/melda.jpg", "renk": "#ff3e88", "dogrulanmis": false},
+  {"id": "davetsiz", "ad": "Davetsiz", "kullanici": "davetsiz_misafir", "bio": "Partilere davetsiz gelirim.", "avatar": null, "renk": "#9d4edd", "dogrulanmis": false},
+  {"id": "cc-tv", "ad": "CC-TV", "kullanici": "cc_tv", "bio": "Şehirden son dakika.", "avatar": "gorseller/avatar/cc-tv.jpg", "renk": "#00d1ff", "dogrulanmis": true},
+  {"id": "cemil", "ad": "Cemil", "kullanici": "cemil.baget", "bio": "Davulcu. Artık grupsuz.", "avatar": "gorseller/avatar/cemil.jpg", "renk": "#e85d3a", "dogrulanmis": false},
+  {"id": "balbocegi", "ad": "Balböceği", "kullanici": "balbocegi", "bio": "🐞", "avatar": "gorseller/avatar/balbocegi.jpg", "renk": "#f28fb8", "dogrulanmis": false},
+  {"id": "joey", "ad": "Joey Jordioğlu", "kullanici": "joeyjordioglu", "bio": "Davul. Gerisini sorma.", "avatar": "gorseller/avatar/joey.jpg", "renk": "#e6e6e6", "dogrulanmis": true},
+  {"id": "batu", "ad": "Batu Yabanoğlu", "kullanici": "batu.garaj", "bio": "Garaj benim, araba benim, fiyat benim.", "avatar": "gorseller/avatar/batu.jpg", "renk": "#c47a3a", "dogrulanmis": false},
+  {"id": "caka", "ad": "Çaka Çüko", "kullanici": "cakacuko", "bio": "Direksiyon başında doğdum. 🏁", "avatar": "gorseller/avatar/caka.jpg", "renk": "#d93636", "dogrulanmis": false},
+  {"id": "smash", "ad": "SMASH!", "kullanici": "smash", "bio": "Constant City'nin nefesi. 💨", "avatar": "gorseller/avatar/smash.jpg", "renk": "#ff3e9e", "dogrulanmis": true},
+  {"id": "reboot", "ad": "ReBoot", "kullanici": "reboot.cc", "bio": "Kafanızı sıfırlayın. Constant City Sağlık Kooperatifi.", "avatar": "gorseller/avatar/reboot.jpg", "renk": "#7de0c2", "dogrulanmis": true},
+  {"id": "aldaci", "ad": "Aldacı", "kullanici": "aldaci", "bio": "Solo. Krom kol, sağlam söz. İş bende.", "avatar": "gorseller/avatar/aldaci.jpg", "renk": "#5aa9ff", "dogrulanmis": false},
+  {"id": "mehmet", "ad": "Mehmet", "kullanici": "mehmet_atesbocekleri", "bio": "Ateşböcekleri 🔥 solist | Herkesin bir hikâyesi var. Benimkini şehir ezberleyecek.", "avatar": "gorseller/avatar/mehmet.jpg", "renk": "#ffd23f", "dogrulanmis": true},
+  {"id": "akbaba", "ad": "Akbaba", "kullanici": "akbaba", "bio": "🦅🔧🤟", "avatar": "gorseller/avatar/akbaba.jpg", "renk": "#9bbf6a", "dogrulanmis": false}
+]
