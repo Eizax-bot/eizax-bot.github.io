@@ -14,6 +14,9 @@
   var ACIK_KAL_DK = 15; // açtıktan sonra bu kadar dakika içinde geri dönülürse kilit ekranı atlanır
 
   var $ = function (id) { return document.getElementById(id); };
+  if (window.top !== window.self) {
+    try { if (window.parent.AgentPencereKapat) { window.parent.AgentPencereKapat(); return; } } catch (e) {}
+  }
   var telefon = $('telefon');
 
   function kacis(s) {
@@ -133,6 +136,113 @@
     try { sessionStorage.removeItem('agent-acik'); } catch (e) {}
     bildirimleriYukle();
   }
+
+
+  // ---- Uygulama penceresi ve iç ekranlar ----
+  // Site içi uygulamalar Agent'ın içinde açılır, böylece Agent (ve çalan müzik) hiç kapanmaz.
+  var pencere = $('pencere'), cerceve = $('pencere-cerceve');
+  // Kapanınca iframe silinip yeniden kurulur: içinde gezinilen sayfalar tarayıcı geçmişinde kalmasın.
+  function cerceveYenile() {
+    var yeni = document.createElement('iframe');
+    yeni.id = 'pencere-cerceve';
+    yeni.setAttribute('allow', cerceve.getAttribute('allow') || '');
+    yeni.addEventListener('load', cerceveYuklendi);
+    cerceve.parentNode.replaceChild(yeni, cerceve);
+    cerceve = yeni;
+  }
+  var EKRANLAR = { muzik: $('muzik-ekran') };
+  var acikKatman = null; // 'pencere' ya da ekran adı
+
+  function katmanKapat(gecmisiDegistirme) {
+    if (!acikKatman) return;
+    if (acikKatman === 'pencere') {
+      pencere.hidden = true;
+      cerceveYenile();
+      telefon.classList.remove('pencerede');
+    } else if (EKRANLAR[acikKatman]) {
+      EKRANLAR[acikKatman].hidden = true;
+    }
+    acikKatman = null;
+    telefon.dispatchEvent(new CustomEvent('agent:katman', { detail: null }));
+  }
+  function gecmiseYaz(ad) {
+    try {
+      if (history.state && history.state.agent) history.replaceState({ agent: ad }, '');
+      else history.pushState({ agent: ad }, '');
+    } catch (e) {}
+  }
+  function ekranAc(ad) {
+    if (!EKRANLAR[ad]) return;
+    if (acikKatman && acikKatman !== ad) katmanKapat(true);
+    EKRANLAR[ad].hidden = false;
+    acikKatman = ad;
+    gecmiseYaz(ad);
+    telefon.dispatchEvent(new CustomEvent('agent:katman', { detail: ad }));
+  }
+  function pencereAc(url, ad) {
+    if (acikKatman && acikKatman !== 'pencere') katmanKapat(true);
+    cerceve.title = ad || 'Uygulama';
+    cerceve.src = url;
+    pencere.hidden = false;
+    telefon.classList.add('pencerede');
+    acikKatman = 'pencere';
+    gecmiseYaz('pencere');
+    telefon.dispatchEvent(new CustomEvent('agent:katman', { detail: 'pencere' }));
+  }
+  function anaEkranaDon() {
+    var bizim = history.state && history.state.agent;
+    katmanKapat();
+    if (bizim) history.back(); // kendi geçmiş kaydımızı da geri al
+  }
+  window.addEventListener('popstate', function () { katmanKapat(true); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ev]'), function (b) {
+    b.addEventListener('click', anaEkranaDon);
+  });
+  window.AgentPencereKapat = anaEkranaDon;
+  window.AgentEkranAc = ekranAc;
+
+  // Pencerede açılan sayfaya küçük dokunuşlar: kendi "◂ AGENT" düğmesini gizle,
+  // ses başlatırsa Agent'ın müziğini duraklat, Agent'ın kendisine giderse pencereyi kapat.
+  cerceve.addEventListener('load', cerceveYuklendi);
+  function cerceveYuklendi() {
+    var w, d;
+    try { w = cerceve.contentWindow; d = cerceve.contentDocument; } catch (e) { return; }
+    if (!w || !d || w.location.href === 'about:blank') return;
+    if (w.location.pathname === '/' || w.location.pathname === '/index.html') { katmanKapat(); return; }
+    try {
+      var st = d.createElement('style');
+      st.textContent = '.agent-geri{display:none!important}';
+      (d.head || d.documentElement).appendChild(st);
+      var proto = w.HTMLMediaElement && w.HTMLMediaElement.prototype;
+      if (proto && !proto.__agent) {
+        var asil = proto.play;
+        proto.play = function () {
+          if (this.muted !== true && window.AgentMuzik) window.AgentMuzik.duraklat();
+          return asil.apply(this, arguments);
+        };
+        proto.__agent = true;
+      }
+    } catch (e) {}
+  }
+
+  // Telefonun içindeki bağlantılar: #ekran → iç ekran, site içi yol → pencere, dış site → yeni sekme
+  telefon.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || e.defaultPrevented) return;
+    var href = a.getAttribute('href');
+    if (href.charAt(0) === '#') {
+      var ad = href.slice(1);
+      if (EKRANLAR[ad]) { e.preventDefault(); if (kilitli) ac(); ekranAc(ad); }
+      return;
+    }
+    var url;
+    try { url = new URL(href, location.href); } catch (x) { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname === '/' || url.pathname === '/index.html') return;
+    e.preventDefault();
+    if (kilitli) ac();
+    pencereAc(url.href, a.getAttribute('aria-label') || a.textContent.trim());
+  });
 
   // Uygulamadan kısa süre içinde geri dönüldüyse kilit ekranını atla
   (function () {

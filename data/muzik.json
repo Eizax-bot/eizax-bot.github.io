@@ -1,0 +1,22 @@
+{
+  "sarkilar": [
+    {"id": "only-fire-remains", "ad": "Only Fire Remains", "sanatci": "Ateşböcekleri", "album": "Kül ve Neon", "ses": "/bd-arsivi/audio/only-fire-remains.mp3", "kapak": "/bd-arsivi/audio/only-fire-remains.jpg"},
+    {"id": "a-vow-written-in-ash", "ad": "A Vow Written in Ash", "sanatci": "Ateşböcekleri", "album": "Kül ve Neon", "ses": "/bd-arsivi/audio/a-vow-written-in-ash.mp3", "kapak": "/bd-arsivi/audio/a-vow-written-in-ash.jpg"}
+  ],
+  "top10": [
+    {"sira": 1, "ad": "Tek Başıma Davul", "sanatci": "Joey Jordioğlu", "not": "solo albüm", "degisim": "+3"},
+    {"sira": 2, "ad": "Nefesini Al", "sanatci": "SMASH! Jingle Ekibi", "not": "reklam müziği, yine", "degisim": "0"},
+    {"sira": 3, "ad": "Krom Kalp", "sanatci": "Kiroshi Kızları", "degisim": "-1"},
+    {"sira": 4, "ad": "Sprey Bizde, Parti Bizde", "sanatci": "Pirana Sürüsü", "degisim": "+6"},
+    {"sira": 5, "ad": "Şemsiye Yok", "sanatci": "DJ Asit Yağmuru", "degisim": "-2"},
+    {"sira": 6, "ad": "Hat 204 (Gecikmeli)", "sanatci": "Neon Derviş", "degisim": "+1"},
+    {"sira": 7, "ad": "Motorum Sessiz Olmaz", "sanatci": "Çaka Çüko feat. Batu", "degisim": "yeni"},
+    {"sira": 8, "ad": "Kıran Öder", "sanatci": "Melda'nın Barı Ev Grubu", "degisim": "-3"},
+    {"sira": 9, "ad": "Son Dakika (Remix)", "sanatci": "CC-TV", "degisim": "0"},
+    {"sira": 10, "ad": "Kafanı Sıfırla", "sanatci": "ReBoot Kooperatif Korosu", "degisim": "-4"},
+    {"ara": true},
+    {"sira": 47, "ad": "Only Fire Remains", "sanatci": "Ateşböcekleri", "degisim": "-12", "sarki": "only-fire-remains"},
+    {"ara": true},
+    {"sira": null, "ad": "Beni de Previously'ye Ekleyin", "sanatci": "Ayhan (solo)", "not": "3 dinlenme"}
+  ]
+}
