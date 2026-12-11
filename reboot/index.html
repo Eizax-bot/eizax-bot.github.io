@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReBoot // Kafanızı sıfırlayın</title>
+<meta name="theme-color" content="#f4f8f6">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* ReBoot: Constant City Sağlık Kooperatifi'nin bağımlılık programı. SMASH!'in tam tersi: beyaz, sakin, yavaş.
+   Kanon: CityNet kanon.md "CC-TV ve reklamlar" ve ReBoot'un CityNet gönderileri (s02-009, s02-010). */
+:root{--zemin:#f4f8f6;--beyaz:#ffffff;--nane:#7de0c2;--nane-koyu:#2f8f74;--yazi:#3d4a46;--soluk:#8a9a95;--cizgi:#dfe9e5;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--zemin);color:var(--yazi);font:300 17px/1.7 "IBM Plex Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;color:#22302c}
+p{margin:0}
+.sar{max-width:640px;margin:0 auto;padding:0 26px}
+
+/* Başlık */
+.ust{display:flex;align-items:center;gap:12px;padding:22px 26px;max-width:640px;margin:0 auto}
+.ust img{width:42px;height:42px;border-radius:12px}
+.ust span{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--soluk)}
+.ust b{display:block;font-weight:500;letter-spacing:.06em;color:#22302c;font-size:16px;text-transform:none}
+
+.kahraman{padding:48px 0 30px;text-align:center}
+.nefes{position:relative;width:220px;height:220px;margin:0 auto 38px;display:grid;place-items:center}
+.nefes::before,.nefes::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(125,224,194,.45),rgba(125,224,194,0) 70%);animation:nefes 10s ease-in-out infinite}
+.nefes::after{inset:34px;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(125,224,194,.25) 75%);animation-delay:-.4s;box-shadow:0 0 0 1px rgba(125,224,194,.4)}
+.nefes span{position:relative;z-index:1;font-size:14px;letter-spacing:.2em;color:var(--nane-koyu);text-transform:uppercase}
+@keyframes nefes{0%,100%{transform:scale(.72)}40%,50%{transform:scale(1)}}
+.kahraman h1{font-size:clamp(38px,10vw,58px);line-height:1.1}
+.kahraman .alt{margin-top:14px;color:var(--soluk);font-size:16px}
+.fiyat{display:inline-block;margin-top:26px;padding:10px 22px;border:1px solid var(--nane);border-radius:40px;font-size:15px;letter-spacing:.08em;color:var(--nane-koyu);background:var(--beyaz)}
+.fiyat b{font-weight:500}
+
+/* Görsel */
+.gorsel{margin:40px 0 0;border-radius:22px;overflow:hidden;background:var(--beyaz);box-shadow:0 20px 60px rgba(47,143,116,.12)}
+.gorsel img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gorsel figcaption{padding:16px 20px;font-size:15px;color:var(--soluk)}
+
+/* Bölüm */
+.bolum{padding:64px 0 0}
+.bolum h2{font-size:30px;line-height:1.2;margin-bottom:12px}
+.bolum .giris{color:var(--soluk)}
+
+.adimlar{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.adimlar li{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:20px;background:var(--beyaz);border-radius:18px;border:1px solid var(--cizgi)}
+.adimlar .no{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--nane);color:var(--nane-koyu);font-size:15px}
+.adimlar b{font-weight:500;color:#22302c}
+.adimlar p{font-size:15px;color:var(--soluk)}
+
+/* Nefes egzersizi */
+.egzersiz{margin-top:28px;padding:30px 22px;background:var(--beyaz);border-radius:22px;border:1px solid var(--cizgi);text-align:center}
+.halka{width:150px;height:150px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 40%,rgba(125,224,194,.5));box-shadow:0 0 0 1px rgba(125,224,194,.5);transform:scale(.6);transition:transform 4s ease-in-out}
+.halka.buyu{transform:scale(1)}
+.halka span{font-size:14px;letter-spacing:.16em;color:var(--nane-koyu);text-transform:uppercase}
+.dugme{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:26px;border:1px solid var(--nane);background:var(--zemin);color:var(--nane-koyu);font:400 16px "IBM Plex Sans",sans-serif;cursor:pointer;transition:background .6s}
+.dugme:active{background:#e6f5ef}
+.dugme[disabled]{opacity:.45;cursor:default}
+.dugme svg{width:18px;height:18px}
+.egzersiz .sonuc{min-height:1.7em;margin-top:16px;font-size:15px;color:var(--soluk)}
+
+/* Sayılar */
+.sayilar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.sayilar div{padding:20px;background:var(--beyaz);border-radius:18px;border:1px solid var(--cizgi)}
+.sayilar b{display:block;font-weight:300;font-size:40px;line-height:1.1;color:#22302c}
+.sayilar span{font-size:13px;color:var(--soluk)}
+
+/* Yorumlar */
+.yorumlar{display:grid;gap:12px;margin-top:28px}
+.yorum{padding:20px 22px;background:var(--beyaz);border-radius:18px;border-left:3px solid var(--nane)}
+.yorum p{font-size:17px;color:#22302c}
+.yorum span{display:block;margin-top:8px;font:400 12px var(--mono);color:var(--soluk)}
+
+/* Rakibe not */
+.not{margin-top:28px;padding:22px;border-radius:18px;border:1px dashed var(--nane);font-size:15px}
+.not small{display:block;margin-bottom:8px;font:400 11px var(--mono);letter-spacing:.14em;color:var(--soluk);text-transform:uppercase}
+
+.kucuk{padding:56px 0 10px;font:400 11.5px/1.7 var(--mono);color:var(--soluk)}
+.kucuk p{margin-bottom:6px}
+footer{padding:26px 0 56px;text-align:center;color:var(--soluk);font-size:14px}
+footer img{width:30px;height:30px;border-radius:8px;display:block;margin:0 auto 10px;opacity:.85}
+
+/* Sıfırlama sonrası ekranın beyaza dönmesi */
+.beyaz-perde{position:fixed;inset:0;z-index:40;background:#fff;opacity:0;pointer-events:none;transition:opacity 1.6s ease;display:grid;place-items:center;text-align:center;padding:30px}
+.beyaz-perde[hidden]{display:none}
+.beyaz-perde.acik{opacity:1;pointer-events:auto}
+.beyaz-perde p{font-size:20px;color:#22302c;max-width:320px}
+.beyaz-perde small{display:block;margin-top:12px;font:400 12px var(--mono);color:var(--soluk)}
+
+/* Agent: telefon uygulaması olarak açılınca ana ekrana dönüş düğmesi */
+.agent-geri{display:none}
+@media (display-mode: standalone){.agent-geri{display:flex;position:fixed;z-index:50;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:18px;background:rgba(6,7,13,.82);border:1px solid #22e3f0;color:#22e3f0;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-decoration:none;box-shadow:0 0 12px rgba(34,227,240,.35)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="ust"><img src="logo.jpg" alt=""><span><b>ReBoot</b>Constant City Sağlık Kooperatifi</span></header>
+
+<main class="sar">
+  <section class="kahraman">
+    <div class="nefes" aria-hidden="true"><span>nefes</span></div>
+    <h1>Kafanızı sıfırlayın.</h1>
+    <p class="alt">Bağımlılık programı. Pembe dumanı kapıda bırakın.</p>
+    <div class="fiyat">SADECE <b>1000 eb</b></div>
+  </section>
+
+  <figure class="gorsel">
+    <img src="klinik.jpg" alt="ReBoot resepsiyonu: uzun saçlı bir hasta pembe inhalerini hemşireye teslim ediyor." loading="lazy">
+    <figcaption>İçeride sizi beyaz bir duvar, ılık bir bitki çayı ve uzun, çok uzun bir sessizlik bekliyor.</figcaption>
+  </figure>
+
+  <section class="bolum">
+    <h2>Program</h2>
+    <p class="giris">Üç adım. Acele yok. Acele etmek zaten programın dışında.</p>
+    <ol class="adimlar">
+      <li><span class="no">1</span><b>Teslim</b><p>İnhalerinizi resepsiyona bırakın. Vedalaşmak için istediğiniz kadar zaman tanıyoruz. Ortalama 4 dakika.</p></li>
+      <li><span class="no">2</span><b>Beyaz duvar</b><p>Bir odada, beyaz bir duvara bakarak oturursunuz. Duvar konuşmaz. Siz de konuşmazsınız.</p></li>
+      <li><span class="no">3</span><b>Ilık çay</b><p>Bitki çayı. Sıcak değil, soğuk değil. Hiçbir şey çok değil. İşte bütün mesele bu.</p></li>
+    </ol>
+  </section>
+
+  <section class="bolum">
+    <h2>Birlikte nefes alalım</h2>
+    <p class="giris">Bu nefes ücretsiz. Sonrakiler programa dahil.</p>
+    <div class="egzersiz">
+      <div class="halka" id="halka"><span id="halka-yazi">hazır</span></div>
+      <button type="button" class="dugme" id="basla">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>
+        Sıfırlamayı başlat
+      </button>
+      <p class="sonuc" id="sonuc" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="bolum">
+    <h2>Bu hafta</h2>
+    <div class="sayilar">
+      <div><b>3</b><span>teslim alınan inhaler</span></div>
+      <div><b>%0</b><span>satış artışı. Gerek yok.</span></div>
+      <div><b>41</b><span>bardak ılık çay</span></div>
+      <div><b>∞</b><span>dakika sessizlik</span></div>
+    </div>
+  </section>
+
+  <section class="bolum">
+    <h2>Sıfırlananlar</h2>
+    <div class="yorumlar">
+      <div class="yorum"><p>"Üç gündür hiçbir şey hissetmiyorum. Bunun iyi bir şey olduğunu söylediler."</p><span>@sakin_biri</span></div>
+      <div class="yorum"><p>"Pembe bıyığım gitti. Biraz özlüyorum. Ama sadece biraz."</p><span>@eski_bıyık</span></div>
+      <div class="yorum"><p>"Gitarımı da teslim etmemi istediler. Etmedim. Çay güzeldi."</p><span>@uzun_saclı_hasta</span></div>
+    </div>
+  </section>
+
+  <div class="not">
+    <small>Bazı inhaler markalarına küçük bir not</small>
+    Satışlarınız %300 arttıysa geri kalan %0 değildir. Ama bunu hesaplamak sakin bir kafa ister, anlıyoruz. Kafanız uçtuktan sonra bir gün yere inerse, biz buradayız.
+  </div>
+
+  <div class="kucuk">
+    <p>*Yan etkiler arasında huzur, sakinlik ve hafif sıkılma görülebilir.</p>
+    <p>*Programımız rockçılara tavsiye edilir. Özellikle rockçılara.</p>
+    <p>*Bölünmüş kişiliklerin iki yarısı da kabul edilir, tek ücret.</p>
+    <p>*Pembe bıyığınız 6 saatten uzun sürerse Ripperdoc'tan önce bize uğrayın. Bıyığı biz almıyoruz, ama nedenini konuşabiliriz.</p>
+  </div>
+
+  <footer><img src="logo.jpg" alt="">Kapımız açık, duvarımız beyaz, çayımız ılık.<br>ReBoot // Constant City Sağlık Kooperatifi · 2045</footer>
+</main>
+
+<div class="beyaz-perde" id="perde" role="dialog" aria-modal="true" aria-label="Sıfırlama tamamlandı" hidden>
+  <div><p>Kafanız sıfırlandı.</p><small>Hafif sıkılma normaldir. Ekrana dokunarak devam edebilirsiniz. Acele etmeyin.</small></div>
+</div>
+
+<a class="agent-geri" href="/" aria-label="Agent ana ekranına dön">◂ AGENT</a>
+
+<script>
+(function () {
+  var halka = document.getElementById('halka'), yazi = document.getElementById('halka-yazi');
+  var dugme = document.getElementById('basla'), sonuc = document.getElementById('sonuc'), perde = document.getElementById('perde');
+  // Üç tur: 4 sn nefes al, 4 sn ver
+  var ADIMLAR = [];
+  for (var i = 0; i < 3; i++) ADIMLAR.push(['nefes al', true], ['nefes ver', false]);
+  dugme.addEventListener('click', function () {
+    dugme.disabled = true;
+    sonuc.textContent = 'Ekrana değil, nefesinize bakın.';
+    var n = 0;
+    (function adim() {
+      if (n >= ADIMLAR.length) {
+        yazi.textContent = 'tamam';
+        sonuc.textContent = 'Tebrikler. Bu nefes ücretsizdi. Sonrakiler 1000 eb.';
+        perde.hidden = false;
+        requestAnimationFrame(function () { perde.classList.add('acik'); });
+        return;
+      }
+      yazi.textContent = ADIMLAR[n][0];
+      halka.classList.toggle('buyu', ADIMLAR[n][1]);
+      n++;
+      setTimeout(adim, 4000);
+    })();
+  });
+  perde.addEventListener('click', function () {
+    perde.classList.remove('acik');
+    setTimeout(function () { perde.hidden = true; dugme.disabled = false; yazi.textContent = 'hazır'; }, 1600);
+  });
+})();
+</script>
+</body>
+</html>

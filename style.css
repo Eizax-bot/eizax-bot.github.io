@@ -575,3 +575,6 @@ a.bildirim:active { transform: scale(.98); }
 .fx-slogan { grid-column: 1 / -1; font-size: 10px; letter-spacing: .12em; color: var(--renk); opacity: .8; }
 
 .fx-dipnot { font-size: 10px; color: var(--muted); margin: 26px 0 0; line-height: 1.5; }
+a.fx-kart { color: inherit; text-decoration: none; display: grid; }
+a.fx-kart:active { transform: scale(.98); }
+.fx-git { float: right; font-weight: 600; letter-spacing: .14em; color: #fff; background: var(--renk); color: #06070d; padding: 1px 8px; border-radius: 4px; opacity: 1; }

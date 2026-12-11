@@ -30,12 +30,13 @@
   function kart(x, one) {
     var stil = ' style="--renk:' + kacis(x.renk || '#22e3f0') + '"';
     if (x.tur === 'reklam') {
-      return '<article class="fx-kart reklam"' + stil + '>' +
+      var etiket = x.link ? 'a' : 'article';
+      return '<' + etiket + ' class="fx-kart reklam"' + stil + (x.link ? ' href="' + kacis(x.link) + '" aria-label="' + kacis(x.marka + ': ' + x.baslik) + '"' : '') + '>' +
         '<span class="fx-sponsor">SPONSORLU</span>' + portre(x) +
         '<div class="fx-govde"><div class="fx-fixer">' + kacis(x.marka) + '</div>' +
         '<h4>' + kacis(x.baslik) + '</h4><p class="fx-aciklama">' + kacis(x.aciklama) + '</p></div>' +
-        (x.slogan ? '<div class="fx-slogan">' + kacis(x.slogan) + '</div>' : '') +
-        '</article>';
+        (x.slogan || x.link ? '<div class="fx-slogan">' + kacis(x.slogan || '') + (x.link ? '<span class="fx-git">İNCELE ›</span>' : '') + '</div>' : '') +
+        '</' + etiket + '>';
     }
     return '<article class="fx-kart' + (one ? ' one' : '') + '"' + stil + '>' +
       (one && x.durum ? '<span class="fx-damga">' + kacis(x.durum) + '</span>' : '') +

@@ -34,7 +34,9 @@ Cyberpunk RED'de herkesin cebinde bir Agent, yani akıllı telefon var. Bu proje
 - claude.ai bağlantıları (`https://claude.ai/artifact/...`) yeni sekmede açılır. Bu sayfalar iframe içinde açılmayabilir.
 - Site içi uygulamalar (`/citynet/`, `/ZAR-NET/`, `/bd-arsivi/` gibi) Agent'ın içinde tam ekran bir pencerede (iframe) açılır. Agent hiç kapanmaz, müzik çalmaya devam eder. Alttaki ev çubuğu ya da telefonun geri tuşu ana ekrana döndürür.
 - `url` değeri `#ad` olan uygulamalar Agent'ın kendi iç ekranlarıdır (şimdilik `#muzik`).
-- Fixerinden (iş panosu, uygulama id'si `is-panosu`): ilanlar `data/isler.json` içinde, her ilan bir satır. `bolum` alanı ilanın yerini seçer: `alinan` (şu anki iş), `acik` (Yiğit'in yeni işleri; boşken "Yeni iş yok. Fixer'ını bekle." yazar), `biten`, `sehir` (şaka ilanlar). `risk`: `dusuk`, `orta`, `yuksek`, `olumcul`. `"tur": "reklam"` olan satırlar sponsorlu reklam kartıdır. Kod `fixerinden.js`.
+- Fixerinden (iş panosu, uygulama id'si `is-panosu`): ilanlar `data/isler.json` içinde, her ilan bir satır. `bolum` alanı ilanın yerini seçer: `alinan` (şu anki iş), `acik` (Yiğit'in yeni işleri; boşken "Yeni iş yok. Fixer'ını bekle." yazar), `biten`, `sehir` (şaka ilanlar). `risk`: `dusuk`, `orta`, `yuksek`, `olumcul`. `"tur": "reklam"` olan satırlar sponsorlu reklam kartıdır. Reklama `"link"` verilirse kart o sayfayı açar (SMASH! reklamı `/smash/`, ReBoot reklamı `/reboot/` sayfasına gider). Kod `fixerinden.js`.
+- SMASH! sayfası `smash/` klasöründe (kendi görselleriyle). Kanona göre SMASH! bir inhaler markası, içecek değil: pembe duman, pembe bıyık, "Constant City'nin nefesi / tadı". Kaynak: CityNet `kanon.md` "CC-TV ve reklamlar".
+- ReBoot sayfası `reboot/` klasöründe. Kanona göre ReBoot, Constant City Sağlık Kooperatifi'nin bağımlılık programı: "Kafanızı sıfırlayın", "SADECE 1000 eb", beyaz duvar ve ılık çay. Tarzı SMASH!'in tam tersi: beyaz, sakin, yavaş.
 - Müzik: şarkılar ve Top 10 listesi `data/muzik.json` içinde. Yeni şarkı eklemek `sarkilar` listesine bir satır eklemek demek. Ses ve kapak dosyaları `bd-arsivi/audio/` içinde. Çalar kodu `muzik.js`.
 
 ## Kilit ekranı
