@@ -1,0 +1,13 @@
+[
+  {"id": "citynet", "ad": "CityNet", "aciklama": "Şehrin sosyal ağı", "url": "/citynet/", "durum": "acik", "renk": "#22e3f0"},
+  {"id": "bd-arsivi", "ad": "BD Arşivi", "aciklama": "Kayıtlı anılar: hikâye, karakterler, bölümler", "url": "https://claude.ai/artifact/UwUQWCsc7q3pwiBz8Pn7jt", "durum": "acik", "renk": "#ff3d9a"},
+  {"id": "kacis", "ad": "Kaçış", "aciklama": "Gece şehrinde sonsuz koşu", "url": "https://claude.ai/artifact/YcN8YB3kACXDyqBexbLzj2", "durum": "acik", "renk": "#e01e37"},
+  {"id": "cenaze-isi", "ad": "Cenaze İşi", "aciklama": "Fil'in işini kendi başına dene", "url": "https://claude.ai/artifact/6TADTwojecHpAjA6Qkyqbx", "durum": "acik", "renk": "#a29c95"},
+  {"id": "zarnet", "ad": "ZAR//NET", "aciklama": "Zar atıcı", "url": "https://claude.ai/artifact/BF5dx6YndWEbqBCvJ2cPhp", "durum": "acik", "renk": "#fce20a"},
+  {"id": "is-panosu", "ad": "İş Panosu", "aciklama": "Fixer ilanları", "url": null, "durum": "yakinda", "renk": "#c8a165"},
+  {"id": "harita", "ad": "Harita", "aciklama": "Constant City'de gidilen yerler", "url": null, "durum": "yakinda", "renk": "#3be8b0"},
+  {"id": "mesajlar", "ad": "Mesajlar", "aciklama": "Karakterler arası yazışmalar", "url": null, "durum": "yakinda", "renk": "#7de0c2"},
+  {"id": "muzik", "ad": "Müzik", "aciklama": "Ateşböcekleri ve şehrin listeleri", "url": null, "durum": "yakinda", "renk": "#ff9f1c"},
+  {"id": "terminal", "ad": "Terminal", "aciklama": "...", "url": null, "durum": "yakinda", "renk": "#9d4edd"},
+  {"id": "cuzdan", "ad": "Cüzdan", "aciklama": "eb hesap dökümü", "url": null, "durum": "yakinda", "renk": "#e6e6e6"}
+]
