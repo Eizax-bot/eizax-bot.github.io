@@ -351,6 +351,7 @@
     'cenaze-isi': S('<path d="M9 2h6l3 6-2 14H8L6 8z"/><path d="M12 8v7M9.5 10.5h5"/>'),
     'zarnet': S('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/>'),
     'is-panosu': '<span class="ikon-harf">F</span>',
+    'neyine': S('<rect x="2.5" y="8" width="10.5" height="10.5" rx="2" transform="rotate(-14 7.75 13.25)"/><circle cx="6" cy="11.6" r=".9" fill="currentColor"/><circle cx="9.4" cy="14.8" r=".9" fill="currentColor"/><circle cx="17" cy="8.5" r="4.5"/><circle cx="17" cy="8.5" r="2"/><path d="M17 4v1.6M17 11.4V13M12.5 8.5h1.6M19.9 8.5h1.6"/>'),
     'harita': S('<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'),
     'mesajlar': S('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
     'muzik': S('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
