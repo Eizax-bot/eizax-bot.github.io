@@ -4,7 +4,7 @@
   {"id": "kacis", "ad": "Kaçış", "aciklama": "Gece şehrinde sonsuz koşu", "url": "/kacis/", "durum": "acik", "renk": "#e01e37"},
   {"id": "cenaze-isi", "ad": "Cenaze İşi", "aciklama": "Fil'in işini kendi başına dene", "url": "/ZAR-NET/cenaze/", "durum": "acik", "renk": "#a29c95"},
   {"id": "zarnet", "ad": "ZAR//NET", "aciklama": "Zar atıcı", "url": "/ZAR-NET/", "durum": "acik", "renk": "#fce20a"},
-  {"id": "is-panosu", "ad": "İş Panosu", "aciklama": "Fixer ilanları", "url": null, "durum": "yakinda", "renk": "#c8a165"},
+  {"id": "is-panosu", "ad": "Fixerinden", "aciklama": "Fixer ilanları: alınan, açık ve biten işler", "url": "#fixerinden", "durum": "acik", "renk": "#fce20a"},
   {"id": "harita", "ad": "Harita", "aciklama": "Constant City'de gidilen yerler", "url": null, "durum": "yakinda", "renk": "#3be8b0"},
   {"id": "mesajlar", "ad": "Mesajlar", "aciklama": "Karakterler arası yazışmalar", "url": null, "durum": "yakinda", "renk": "#7de0c2"},
   {"id": "muzik", "ad": "Müzik", "aciklama": "Ateşböcekleri ve şehrin listeleri", "url": "#muzik", "durum": "acik", "renk": "#ff9f1c"},

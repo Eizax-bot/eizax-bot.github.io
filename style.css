@@ -406,7 +406,7 @@ a.bildirim:active { transform: scale(.98); }
 .ekran[hidden], .pencere[hidden] { display: none; }
 @keyframes ekran-gel { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 .telefon.kilitli .ekran, .telefon.kilitli .pencere { visibility: hidden; }
-.telefon.pencerede .durum { background: #000; }
+.telefon.pencerede .durum, .telefon:has(.ekran:not([hidden])):not(.kilitli) .durum { background: #06070d; }
 .pencere { padding-top: calc(var(--ust) + 30px); }
 .pencere iframe { flex: 1; width: 100%; border: 0; background: #06070d; display: block; }
 .ev-cubugu {
@@ -491,3 +491,87 @@ a.bildirim:active { transform: scale(.98); }
 .mz-top li.dip { opacity: .65; }
 .mz-top li.dip .sira { font-size: 14px; color: var(--muted); }
 .mz-dipnot { font-size: 10px; color: var(--muted); margin: 14px 0 0; line-height: 1.5; }
+
+/* ================= FIXERINDEN ================= */
+/* Simge: sarı dolu zemin, siyah Anton F */
+.uyg[data-id="is-panosu"] .uyg-ikon {
+  background: var(--yellow); border-color: var(--yellow); color: #06070d;
+  box-shadow: 0 0 16px rgba(252,226,10,.55), inset 0 -4px 0 rgba(0,0,0,.18);
+}
+.ikon-harf { font-family: var(--display); font-size: 40px; line-height: 1; color: #06070d; transform: translateY(1px); }
+
+.fixerinden-ekran {
+  background:
+    radial-gradient(420px 300px at 10% 0%, rgba(252,226,10,.12), transparent 70%),
+    radial-gradient(420px 320px at 100% 40%, rgba(255,61,154,.08), transparent 70%),
+    #06070d;
+}
+.fx-ust { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.fx-logo { font-family: var(--display); font-size: 30px; letter-spacing: .06em; color: #fff; }
+.fx-logo b { font-weight: 400; display: inline-block; background: var(--yellow); color: #06070d; padding: 0 6px; margin-right: 2px; box-shadow: 0 0 14px rgba(252,226,10,.5); }
+.fx-alt { font-size: 10px; letter-spacing: .18em; color: var(--yellow); }
+
+.fx-bolum { margin-top: 24px; }
+.fx-baslik { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 400; font-size: 17px; letter-spacing: .1em; margin: 0 0 10px; color: var(--cyan); }
+.fx-baslik::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(34,227,240,.4), transparent); }
+.fx-baslik .sayi { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: #06070d; background: var(--cyan); border-radius: 8px; padding: 1px 7px; }
+.fx-bolum.alinan .fx-baslik { color: var(--yellow); }
+.fx-bolum.alinan .fx-baslik .sayi { background: var(--yellow); }
+.fx-bolum.alinan .fx-baslik::after { background: linear-gradient(90deg, rgba(252,226,10,.45), transparent); }
+.fx-bolum.biten .fx-baslik { color: var(--muted); }
+.fx-bolum.biten .fx-baslik .sayi { background: var(--muted); }
+.fx-bolum.sehir .fx-baslik { color: var(--pink); }
+.fx-bolum.sehir .fx-baslik .sayi { background: var(--pink); }
+.fx-liste { display: flex; flex-direction: column; gap: 10px; }
+.fx-bos { margin: 0; padding: 22px 14px; text-align: center; font-size: 12px; letter-spacing: .1em; color: var(--muted); border: 1px dashed rgba(34,227,240,.3); border-radius: 14px; }
+.fx-bos b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; letter-spacing: .06em; color: var(--text); margin-bottom: 4px; }
+
+.fx-kart {
+  position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 10px 12px;
+  padding: 12px; border-radius: 14px;
+  background: rgba(13, 16, 32, .85);
+  border: 1px solid rgba(255,255,255,.07); border-left: 3px solid var(--renk, var(--cyan));
+}
+.fx-portre { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--renk); border: 1px solid var(--renk); display: grid; place-items: center; font-family: var(--display); font-size: 22px; color: #06070d; overflow: hidden; }
+.fx-portre.simge { font-size: 26px; background: rgba(255,255,255,.06); }
+.fx-govde { min-width: 0; }
+.fx-fixer { font-size: 10.5px; letter-spacing: .12em; color: var(--renk, var(--muted)); text-transform: uppercase; }
+.fx-kart h4 { margin: 1px 0 4px; font-family: var(--display); font-weight: 400; font-size: 20px; letter-spacing: .03em; line-height: 1.1; color: #fff; }
+.fx-aciklama { margin: 0; font-size: 12px; line-height: 1.45; color: #c9cdea; }
+.fx-not { margin: 8px 0 0; font-size: 11.5px; color: var(--yellow); }
+.fx-not::before { content: "⚠ "; }
+.fx-alt-satir { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,.08); }
+.fx-odul { font-weight: 600; font-size: 12px; color: var(--yellow); margin-right: auto; }
+.fx-odul::before { content: "ÖDÜL "; font-weight: 400; font-size: 9.5px; letter-spacing: .14em; color: var(--muted); }
+.fx-risk { font-size: 9.5px; letter-spacing: .12em; padding: 3px 7px; border-radius: 6px; border: 1px solid currentColor; }
+.fx-risk.dusuk { color: #3be8b0; }
+.fx-risk.orta { color: var(--yellow); }
+.fx-risk.yuksek { color: #ff9f1c; }
+.fx-risk.olumcul { color: #ff2a3d; background: rgba(255,42,61,.12); text-shadow: 0 0 8px rgba(255,42,61,.6); }
+.fx-durum { font-family: var(--display); font-size: 12px; letter-spacing: .1em; padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,.08); color: var(--text); }
+
+/* Alınan iş: öne çıkan kart, damga */
+.fx-kart.one { grid-template-columns: 72px 1fr; padding: 16px; border: 1px solid rgba(252,226,10,.5); border-left: 4px solid var(--yellow); background: linear-gradient(135deg, rgba(252,226,10,.1), rgba(13,16,32,.9) 55%); box-shadow: 0 0 24px rgba(252,226,10,.12); }
+.fx-kart.one .fx-portre { width: 72px; height: 72px; }
+.fx-kart.one h4 { font-size: 26px; }
+.fx-kart.one .fx-durum { background: var(--yellow); color: #06070d; }
+.fx-damga {
+  position: absolute; right: 10px; top: 10px; transform: rotate(8deg);
+  font-family: var(--display); font-size: 15px; letter-spacing: .12em; color: var(--yellow);
+  border: 2px solid var(--yellow); border-radius: 4px; padding: 1px 8px; opacity: .85;
+  box-shadow: 0 0 10px rgba(252,226,10,.4);
+}
+.fx-kart.one h4 { padding-right: 76px; }
+/* Biten işler soluk, damgalı */
+.fx-bolum.biten .fx-kart:not(.reklam) { opacity: .82; }
+.fx-bolum.biten .fx-kart:not(.reklam) .fx-portre { filter: grayscale(.6); }
+.fx-bolum.biten .fx-durum { background: none; border: 1px solid var(--muted); color: var(--muted); }
+
+/* Reklam kartı */
+.fx-kart.reklam { grid-template-columns: 44px 1fr; border: 1px solid var(--renk); border-left-width: 1px; background: linear-gradient(120deg, color-mix(in srgb, var(--renk) 18%, transparent), rgba(13,16,32,.92) 60%); box-shadow: 0 0 18px color-mix(in srgb, var(--renk) 25%, transparent); }
+.fx-kart.reklam .fx-portre { width: 44px; height: 44px; border-radius: 50%; }
+.fx-kart.reklam h4 { color: var(--renk); text-shadow: 0 0 10px color-mix(in srgb, var(--renk) 55%, transparent); }
+.fx-sponsor { position: absolute; right: 10px; top: 8px; font-size: 8.5px; letter-spacing: .2em; color: var(--muted); border: 1px solid rgba(255,255,255,.15); border-radius: 3px; padding: 1px 5px; }
+.fx-slogan { grid-column: 1 / -1; font-size: 10px; letter-spacing: .12em; color: var(--renk); opacity: .8; }
+
+.fx-dipnot { font-size: 10px; color: var(--muted); margin: 26px 0 0; line-height: 1.5; }
