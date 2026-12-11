@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEYİNE? // Constant City bahis</title>
+<meta name="theme-color" content="#06070d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{--gece:#06070d;--kart:#0e1018;--cizgi:#1d2130;--yesil:#3bff8a;--sari:#fce20a;--pembe:#ff3d9a;--cam:#22e3f0;--yazi:#e8e6f0;--soluk:#8a8ea3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--gece);color:var(--yazi)}
+body{font:14px/1.45 "IBM Plex Mono",ui-monospace,monospace;-webkit-tap-highlight-color:transparent;padding-bottom:calc(30px + env(safe-area-inset-bottom));min-height:100vh}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;letter-spacing:.02em}
+button{font:inherit;color:inherit;cursor:pointer}
+.ust{position:sticky;top:0;z-index:20;background:rgba(6,7,13,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--cizgi);padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+.ust-satir{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:34px;line-height:1;color:var(--yesil);text-shadow:0 0 14px rgba(59,255,138,.55);transform:skewX(-8deg)}
+.logo b{color:var(--sari);font-weight:400}
+.bakiye{text-align:right}
+.bakiye small{display:block;font-size:10px;letter-spacing:.18em;color:var(--soluk)}
+.bakiye strong{font-family:Anton,sans-serif;font-weight:400;font-size:24px;color:var(--sari);text-shadow:0 0 10px rgba(252,226,10,.4)}
+.bakiye strong.oynadi{animation:zipla .5s}
+@keyframes zipla{40%{transform:scale(1.18);color:var(--yesil)}}
+.bant{margin:10px -16px 0;background:var(--sari);color:#06070d;font-weight:600;font-size:11px;letter-spacing:.08em;white-space:nowrap;overflow:hidden}
+.bant span{display:inline-block;padding:5px 0;animation:kay 38s linear infinite}
+@keyframes kay{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sekmeler{display:flex;gap:4px;margin:10px 0 0}
+.sekmeler button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:10px 4px;font-size:11px;letter-spacing:.12em;color:var(--soluk);text-transform:uppercase}
+.sekmeler button[aria-selected="true"]{color:var(--yesil);border-color:var(--yesil)}
+.sekmeler .sayi[hidden]{display:none}
+.sekmeler .sayi{display:inline-block;min-width:18px;margin-left:4px;padding:0 4px;border-radius:9px;background:var(--pembe);color:#fff;font-size:10px}
+main{padding:14px 14px 0;max-width:560px;margin:0 auto}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:14px;margin-bottom:12px}
+.kart .kat{font-size:10px;letter-spacing:.18em;color:var(--cam);text-transform:uppercase}
+.kart h3{font-size:19px;line-height:1.2;margin:4px 0 0}
+.kart .not{font-size:12px;color:var(--soluk);margin:6px 0 0}
+.secenekler{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.oran{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#141826;border:1px solid #262b3d;border-radius:10px;padding:10px 12px;text-align:left;min-height:46px}
+.oran span{font-size:12px}
+.oran b{font-family:Anton,sans-serif;font-weight:400;font-size:17px;color:var(--yesil);white-space:nowrap}
+.oran.secili{border-color:var(--yesil);background:rgba(59,255,138,.12);box-shadow:0 0 14px rgba(59,255,138,.25)}
+.oran:disabled{opacity:.45;cursor:default}
+.kart.kapali{opacity:.75}
+.etiket{display:inline-block;font-size:10px;letter-spacing:.14em;padding:2px 7px;border-radius:5px;border:1px solid currentColor;margin-top:10px}
+.etiket.bek{color:var(--sari)}.etiket.kaz{color:var(--yesil)}.etiket.kay{color:var(--pembe)}.etiket.iade{color:var(--cam)}
+.kupon-kart{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.kupon-kart .tutar{text-align:right;white-space:nowrap}
+.kupon-kart .tutar b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:20px}
+.kupon-kart .tutar small{color:var(--soluk);font-size:11px}
+.kaz b{color:var(--yesil)}.kay b{color:var(--pembe);text-decoration:line-through}
+.bos{text-align:center;color:var(--soluk);padding:34px 10px}
+.bos b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--yazi);margin-bottom:6px}
+.ara{font-size:11px;letter-spacing:.18em;color:var(--soluk);margin:18px 2px 10px;text-transform:uppercase}
+.sonuc-satir{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:10px 0;border-top:1px dashed var(--cizgi)}
+.sonuc-satir:first-child{border-top:0}
+.sonuc-satir b{color:var(--yesil);white-space:nowrap}
+.destek{background:#f4f7f5;color:#22302a;border-radius:14px;padding:16px;margin-bottom:12px;text-align:center}
+.destek h3{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;letter-spacing:.04em}
+.destek p{margin:6px 0 12px;font-size:12px;color:#4a5a52}
+.destek button{background:#7fd1b0;border:0;border-radius:22px;padding:10px 18px;font-weight:600;color:#10241b}
+.uyari{max-width:560px;margin:26px auto 0;padding:16px 18px;border-top:1px solid var(--cizgi);font-size:10.5px;line-height:1.6;color:var(--soluk)}
+.uyari b{color:var(--sari)}
+.sifirla{background:none;border:0;color:#4b5066;text-decoration:underline;font-size:10px;padding:8px 0}
+/* Kupon paneli */
+.kupon{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0b0d15;border-top:2px solid var(--yesil);box-shadow:0 -10px 30px rgba(0,0,0,.6);padding:14px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease}
+.kupon.acik{transform:none}
+.kupon-ic{max-width:560px;margin:0 auto}
+.kupon-ust{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.kupon-ust small{font-size:10px;letter-spacing:.18em;color:var(--yesil)}
+.kupon-ust p{margin:2px 0 0;font-size:13px}
+.kupon-ust p b{color:var(--sari)}
+.kapat{background:none;border:0;font-size:22px;line-height:1;color:var(--soluk);padding:0 4px}
+.tutarlar{display:flex;gap:6px;margin:12px 0}
+.tutarlar button{flex:1;background:#141826;border:1px solid #262b3d;border-radius:8px;padding:9px 0;font-size:13px}
+.tutarlar button.secili{border-color:var(--sari);color:var(--sari)}
+.kupon-alt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kupon-alt small{display:block;font-size:10px;color:var(--soluk);letter-spacing:.12em}
+.kupon-alt strong{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--yesil)}
+.oyna{background:var(--yesil);color:#06070d;border:0;border-radius:10px;padding:12px 26px;font-family:Anton,sans-serif;font-size:20px;letter-spacing:.06em;box-shadow:0 0 18px rgba(59,255,138,.45)}
+.oyna:disabled{background:#2a2f40;color:#666b80;box-shadow:none}
+.mesaj{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));z-index:40;transform:translate(-50%,calc(-100% - 60px));visibility:hidden;transition:transform .3s,visibility .3s;max-width:92vw;background:#10131d;border:1px solid var(--yesil);border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.mesaj.kotu{border-color:var(--pembe)}
+.mesaj.goster{transform:translate(-50%,0);visibility:visible}
+.agent-geri{display:none}
+@media (display-mode: standalone){.agent-geri{display:flex;position:fixed;z-index:25;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));align-items:center;min-height:36px;padding:0 14px;border-radius:18px;background:rgba(6,7,13,.82);border:1px solid var(--cam);color:var(--cam);font:600 12px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-decoration:none}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <div class="ust-satir">
+    <h1 class="logo">NEYİNE<b>?</b></h1>
+    <div class="bakiye"><small>BAKİYE</small><strong id="bakiye">1.000 eb</strong></div>
+  </div>
+  <div class="bant" aria-hidden="true"><span id="bant"></span></div>
+  <nav class="sekmeler" role="tablist">
+    <button role="tab" data-sekme="bahisler" aria-selected="true">Bahisler</button>
+    <button role="tab" data-sekme="kuponlar" aria-selected="false">Kuponlarım<span class="sayi" id="kupon-sayi" hidden></span></button>
+    <button role="tab" data-sekme="sonuclar" aria-selected="false">Sonuçlar</button>
+  </nav>
+</header>
+
+<main id="icerik"><p class="bos">Oranlar yükleniyor…</p></main>
+
+<footer class="uyari">
+  <p><b>NEYİNE?</b> gerçek para kabul etmez, çünkü sizde gerçek para yok. Bütün eb'ler sahtedir ve sadece bu telefonda yaşar. Kumar bağımlılık yapabilir. Rockçılara tavsiye edilmez. Sibernetik kol garantisi kapsamında değildir. Kaybettiğiniz eb'ler Fil'in cebine gider, kazandıklarınız da büyük ihtimalle oradan gelir. Oranlar GM'nin keyfine göre değişebilir. Akbaba'nın konuşmasına bahis oynamak etik değildir ama yasak da değildir.</p>
+  <button class="sifirla" id="sifirla" type="button">Her şeyi sıfırla (bakiye ve kuponlar silinir)</button>
+</footer>
+
+<div class="kupon" id="kupon" aria-hidden="true">
+  <div class="kupon-ic">
+    <div class="kupon-ust">
+      <div><small>KUPON</small><p id="kupon-baslik"></p></div>
+      <button class="kapat" id="kupon-kapat" type="button" aria-label="Kuponu kapat">×</button>
+    </div>
+    <div class="tutarlar" id="tutarlar">
+      <button type="button" data-tutar="50">50</button>
+      <button type="button" data-tutar="100">100</button>
+      <button type="button" data-tutar="250">250</button>
+      <button type="button" data-tutar="hepsi">HEPSİ</button>
+    </div>
+    <div class="kupon-alt">
+      <div><small>OLASI KAZANÇ</small><strong id="olasi">0 eb</strong></div>
+      <button class="oyna" id="oyna" type="button" disabled>OYNA</button>
+    </div>
+  </div>
+</div>
+<div class="mesaj" id="mesaj" role="status"></div>
+
+<a class="agent-geri" href="/" aria-label="Agent ana ekranına dön">◂ AGENT</a>
+
+<script>
+(function () {
+  var ANAHTAR = 'neyine-v1';
+  var BASLANGIC = 1000;
+  var bahisler = [];
+  var durum = oku();
+  var sekme = 'bahisler';
+  var secim = null; // {bahis, secenek}
+  var tutar = 0;
+
+  function oku() {
+    try {
+      var d = JSON.parse(localStorage.getItem(ANAHTAR));
+      if (d && typeof d.bakiye === 'number' && Array.isArray(d.kuponlar)) return d;
+    } catch (e) {}
+    return { bakiye: BASLANGIC, kuponlar: [], destek: 0 };
+  }
+  function yaz() { try { localStorage.setItem(ANAHTAR, JSON.stringify(durum)); } catch (e) {} }
+
+  function eb(n) { return Math.round(n).toLocaleString('tr-TR') + ' eb'; }
+  function oranYazi(o) { return '1:' + String(o).replace('.', ','); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function bul(id) { for (var i = 0; i < bahisler.length; i++) if (bahisler[i].id === id) return bahisler[i]; return null; }
+  function secenekBul(b, id) { if (!b) return null; for (var i = 0; i < b.secenekler.length; i++) if (b.secenekler[i].id === id) return b.secenekler[i]; return null; }
+
+  var mesajZaman;
+  function mesaj(metin, kotu) {
+    var m = document.getElementById('mesaj');
+    m.textContent = metin; m.classList.toggle('kotu', !!kotu); m.classList.add('goster');
+    clearTimeout(mesajZaman); mesajZaman = setTimeout(function () { m.classList.remove('goster'); }, 3200);
+  }
+  function bakiyeGoster(zipla) {
+    var el = document.getElementById('bakiye');
+    el.textContent = eb(durum.bakiye);
+    if (zipla) { el.classList.remove('oynadi'); void el.offsetWidth; el.classList.add('oynadi'); }
+    var bek = durum.kuponlar.filter(function (k) { return k.durum === 'bekliyor'; }).length;
+    var s = document.getElementById('kupon-sayi');
+    s.hidden = !bek; s.textContent = bek;
+  }
+
+  // GM data/bahisler.json'a sonuç yazınca bekleyen kuponlar burada kapanır.
+  // Her kupon bir kez kapanır: durumu "bekliyor"dan çıkınca bir daha ödenmez.
+  function sonuclandir() {
+    var kazanc = 0, kayip = 0, iade = 0;
+    durum.kuponlar.forEach(function (k) {
+      if (k.durum !== 'bekliyor') return;
+      var b = bul(k.bahis);
+      if (!b) return; // bahis dosyadan geçici olarak kalktıysa bekle
+      if (b.sonuc == null || b.sonuc === '') return;
+      k.kapanis = Date.now();
+      if (b.sonuc === 'iptal') { k.durum = 'iade'; durum.bakiye += k.tutar; iade += k.tutar; }
+      else if (b.sonuc === k.secenek) { k.durum = 'kazandi'; k.odeme = Math.round(k.tutar * k.oran); durum.bakiye += k.odeme; kazanc += k.odeme; }
+      else { k.durum = 'kaybetti'; kayip += k.tutar; }
+    });
+    if (kazanc || kayip || iade) {
+      yaz();
+      var parca = [];
+      if (kazanc) parca.push('+' + eb(kazanc) + ' kazandın');
+      if (kayip) parca.push(eb(kayip) + ' Fil\'in cebine gitti');
+      if (iade) parca.push(eb(iade) + ' iade');
+      setTimeout(function () { mesaj('Sonuçlar geldi: ' + parca.join(', ') + '.', !kazanc); bakiyeGoster(true); }, 400);
+    }
+  }
+
+  function bahisKarti(b) {
+    var kapali = b.durum !== 'acik' || b.sonuc != null;
+    var h = '<article class="kart' + (kapali ? ' kapali' : '') + '">';
+    h += '<div class="kat">' + esc(b.kategori || 'Constant City') + '</div><h3>' + esc(b.soru) + '</h3>';
+    if (b.not) h += '<p class="not">' + esc(b.not) + '</p>';
+    h += '<div class="secenekler">';
+    b.secenekler.forEach(function (s) {
+      var sec = secim && secim.bahis === b.id && secim.secenek === s.id;
+      h += '<button type="button" class="oran' + (sec ? ' secili' : '') + '" data-bahis="' + esc(b.id) + '" data-secenek="' + esc(s.id) + '"' + (kapali ? ' disabled' : '') + '><span>' + esc(s.ad) + '</span><b>' + oranYazi(s.oran) + '</b></button>';
+    });
+    h += '</div>';
+    if (b.sonuc != null) { var ks = secenekBul(b, b.sonuc); h += '<span class="etiket kaz">SONUÇ: ' + esc(ks ? ks.ad : b.sonuc).toLocaleUpperCase('tr-TR') + '</span>'; }
+    else if (kapali) h += '<span class="etiket bek">BAHİSLER KAPANDI · SONUÇ BEKLENİYOR</span>';
+    return h + '</article>';
+  }
+
+  function kuponKarti(k) {
+    var b = bul(k.bahis), s = secenekBul(b, k.secenek);
+    var soru = b ? b.soru : (k.soru || 'Silinmiş bahis');
+    var ad = s ? s.ad : (k.secenekAd || k.secenek);
+    var etk = { bekliyor: ['bek', 'BEKLİYOR'], kazandi: ['kaz', 'KAZANDI'], kaybetti: ['kay', 'KAYBETTİ'], iade: ['iade', 'İADE'] }[k.durum];
+    var sag;
+    if (k.durum === 'kazandi') sag = '<div class="tutar kaz"><b>+' + eb(k.odeme) + '</b><small>' + eb(k.tutar) + ' × ' + oranYazi(k.oran) + '</small></div>';
+    else if (k.durum === 'kaybetti') sag = '<div class="tutar kay"><b>' + eb(k.tutar) + '</b><small>Fil teşekkür eder</small></div>';
+    else if (k.durum === 'iade') sag = '<div class="tutar"><b>' + eb(k.tutar) + '</b><small>geri döndü</small></div>';
+    else sag = '<div class="tutar"><b>' + eb(k.tutar) + '</b><small>olası ' + eb(k.tutar * k.oran) + '</small></div>';
+    return '<article class="kart kupon-kart"><div><div class="kat">' + oranYazi(k.oran) + '</div><h3>' + esc(soru) + '</h3><p class="not">Seçimin: <b style="color:var(--yazi)">' + esc(ad) + '</b></p><span class="etiket ' + etk[0] + '">' + etk[1] + '</span></div>' + sag + '</article>';
+  }
+
+  function destekKarti() {
+    var bek = durum.kuponlar.some(function (k) { return k.durum === 'bekliyor'; });
+    if (durum.bakiye >= 50 || bek) return '';
+    return '<div class="destek"><h3>Paran bitti, choom.</h3><p>Kafanızı sıfırlayın. Bakiyenizi değil.<br>Constant City Sağlık Kooperatifi sana bir kereliğine yardım ediyor.' + (durum.destek ? ' (Bu, ' + (durum.destek + 1) + '. "bir kerelik".)' : '') + '</p><button type="button" id="destek">ReBoot\'tan 100 eb destek al</button></div>';
+  }
+
+  function ciz() {
+    var el = document.getElementById('icerik'), h = '';
+    if (sekme === 'bahisler') {
+      h += destekKarti();
+      var acik = bahisler.filter(function (b) { return b.durum === 'acik' && b.sonuc == null; });
+      var bekleyen = bahisler.filter(function (b) { return b.durum !== 'acik' && b.sonuc == null; });
+      if (!acik.length && !bekleyen.length) h += '<p class="bos"><b>Şu an açık bahis yok.</b>GM yeni oranları yazınca burada.</p>';
+      acik.forEach(function (b) { h += bahisKarti(b); });
+      if (bekleyen.length) { h += '<p class="ara">Kapandı, sonuç bekleniyor</p>'; bekleyen.forEach(function (b) { h += bahisKarti(b); }); }
+    } else if (sekme === 'kuponlar') {
+      var bek = durum.kuponlar.filter(function (k) { return k.durum === 'bekliyor'; }).reverse();
+      if (!bek.length) h += '<p class="bos"><b>Bekleyen kuponun yok.</b>Korkma, kimse görmüyor. Bir şeye oyna.</p>';
+      bek.forEach(function (k) { h += kuponKarti(k); });
+    } else {
+      var biten = durum.kuponlar.filter(function (k) { return k.durum !== 'bekliyor'; }).sort(function (a, b) { return (b.kapanis || 0) - (a.kapanis || 0); });
+      h += '<p class="ara">Senin kuponların</p>';
+      if (!biten.length) h += '<p class="bos" style="padding:14px">Henüz sonuçlanan kuponun yok.</p>';
+      biten.forEach(function (k) { h += kuponKarti(k); });
+      var cikan = bahisler.filter(function (b) { return b.sonuc != null; });
+      if (cikan.length) {
+        h += '<p class="ara">Şehirde sonuçlananlar</p><div class="kart">';
+        cikan.forEach(function (b) { var s = secenekBul(b, b.sonuc); h += '<div class="sonuc-satir"><span>' + esc(b.soru) + '</span><b>' + esc(b.sonuc === 'iptal' ? 'İPTAL' : (s ? s.ad : b.sonuc)) + '</b></div>'; });
+        h += '</div>';
+      }
+    }
+    el.innerHTML = h;
+    bakiyeGoster(false);
+  }
+
+  // ---- Kupon paneli ----
+  var kupon = document.getElementById('kupon');
+  function kuponAc(bahisId, secId) {
+    var b = bul(bahisId), s = secenekBul(b, secId);
+    if (!b || !s) return;
+    secim = { bahis: bahisId, secenek: secId };
+    document.getElementById('kupon-baslik').innerHTML = esc(b.soru) + '<br><b>' + esc(s.ad) + ' · ' + oranYazi(s.oran) + '</b>';
+    if (!tutar || tutar > durum.bakiye) tutar = Math.min(100, durum.bakiye);
+    kupon.classList.add('acik'); kupon.setAttribute('aria-hidden', 'false');
+    kuponGuncelle(); ciz();
+  }
+  function kuponKapat() { secim = null; kupon.classList.remove('acik'); kupon.setAttribute('aria-hidden', 'true'); ciz(); }
+  function kuponGuncelle() {
+    var s = secim && secenekBul(bul(secim.bahis), secim.secenek);
+    document.querySelectorAll('#tutarlar button').forEach(function (bt) {
+      var t = bt.dataset.tutar === 'hepsi' ? durum.bakiye : +bt.dataset.tutar;
+      bt.disabled = t > durum.bakiye || t <= 0;
+      bt.classList.toggle('secili', bt.dataset.tutar === 'hepsi' ? (tutar === durum.bakiye && tutar > 250) : t === tutar);
+    });
+    document.getElementById('olasi').textContent = s ? eb(tutar * s.oran) : '0 eb';
+    document.getElementById('oyna').disabled = !s || tutar <= 0 || tutar > durum.bakiye;
+  }
+
+  document.getElementById('tutarlar').addEventListener('click', function (e) {
+    var bt = e.target.closest('button'); if (!bt || bt.disabled) return;
+    tutar = bt.dataset.tutar === 'hepsi' ? durum.bakiye : +bt.dataset.tutar;
+    kuponGuncelle();
+  });
+  document.getElementById('kupon-kapat').addEventListener('click', kuponKapat);
+  document.getElementById('oyna').addEventListener('click', function () {
+    var b = bul(secim && secim.bahis), s = secenekBul(b, secim && secim.secenek);
+    if (!b || !s || b.durum !== 'acik' || b.sonuc != null || tutar <= 0 || tutar > durum.bakiye) return;
+    durum.bakiye -= tutar;
+    durum.kuponlar.push({ id: Date.now().toString(36), bahis: b.id, secenek: s.id, soru: b.soru, secenekAd: s.ad, oran: s.oran, tutar: tutar, zaman: Date.now(), durum: 'bekliyor' });
+    yaz();
+    if (navigator.vibrate) navigator.vibrate(30);
+    var sozler = ['Kupon yatırıldı. Fil şimdiden gülümsüyor.', 'Oynandı! Geri dönüş yok, choom.', 'Kayıtlara geçti. Annene söyleme.', 'Kupon alındı. Şansın Akbaba kadar sessiz olsun.'];
+    mesaj(sozler[Math.floor(Math.random() * sozler.length)]);
+    secim = null; kupon.classList.remove('acik'); kupon.setAttribute('aria-hidden', 'true');
+    bakiyeGoster(true); ciz();
+  });
+
+  document.getElementById('icerik').addEventListener('click', function (e) {
+    var o = e.target.closest('.oran');
+    if (o && !o.disabled) {
+      if (secim && secim.bahis === o.dataset.bahis && secim.secenek === o.dataset.secenek) kuponKapat();
+      else kuponAc(o.dataset.bahis, o.dataset.secenek);
+      return;
+    }
+    if (e.target.id === 'destek') {
+      durum.destek = (durum.destek || 0) + 1; durum.bakiye += 100; yaz();
+      mesaj('ReBoot 100 eb yolladı. Yanında bir bardak ılık çay da var.');
+      bakiyeGoster(true); ciz();
+    }
+  });
+
+  document.querySelector('.sekmeler').addEventListener('click', function (e) {
+    var bt = e.target.closest('button'); if (!bt) return;
+    sekme = bt.dataset.sekme;
+    document.querySelectorAll('.sekmeler button').forEach(function (x) { x.setAttribute('aria-selected', x === bt ? 'true' : 'false'); });
+    if (secim) kuponKapat(); else ciz();
+    window.scrollTo(0, 0);
+  });
+
+  document.getElementById('sifirla').addEventListener('click', function () {
+    if (!confirm('Bakiye 1000 eb\'ye döner, bütün kuponlar silinir. Emin misin?')) return;
+    durum = { bakiye: BASLANGIC, kuponlar: [], destek: 0 }; yaz();
+    secim = null; kupon.classList.remove('acik');
+    mesaj('Sıfırlandı. Temiz bir sayfa, temiz bir 1000 eb.'); ciz();
+  });
+
+  function bantDoldur() {
+    var acik = bahisler.filter(function (b) { return b.durum === 'acik' && b.sonuc == null; });
+    var parca = acik.map(function (b) {
+      var enYuksek = b.secenekler.reduce(function (a, s) { return s.oran > a.oran ? s : a; });
+      return b.soru.toLocaleUpperCase('tr-TR') + ' ' + enYuksek.ad.toLocaleUpperCase('tr-TR') + ' ' + oranYazi(enYuksek.oran);
+    });
+    parca.unshift('★ BUGÜNÜN FAVORİSİ');
+    var t = parca.join('  ///  ') + '  ///  ';
+    document.getElementById('bant').textContent = t + t;
+  }
+
+  bakiyeGoster(false);
+  fetch('/data/bahisler.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { bahisler = Array.isArray(d) ? d : []; sonuclandir(); bantDoldur(); ciz(); })
+    .catch(function () { document.getElementById('icerik').innerHTML = '<p class="bos"><b>Oranlar gelmedi.</b>Bahis sunucusu Piranalar tarafından spreylendi. Biraz sonra yine dene.</p>'; });
+})();
+</script>
+</body>
+</html>

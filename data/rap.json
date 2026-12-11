@@ -1,0 +1,50 @@
+[
+  {"mor": "Sprey bizde, parti bizde, sahne bizim bu gece, / Sesini kes, kal evinde, sen kalırsın bilmece.", "cevaplar": [
+    {"dize": "Bilmece değil, ben bu sokağın cevabıyım, / Spreyin bitince gel, ben duvarın sahibiyim.", "puan": 2},
+    {"dize": "Sen spreyle yazarsın, ben sesimle yazarım, / Belki bu gece değil ama yarın kazanırım.", "puan": 1},
+    {"dize": "Evet, sprey sizde, haklısın aslında, / Ben de eve gideyim, annem merak eder.", "puan": 0}]},
+  {"mor": "Konteyner duvarı bizim tuvalimiz, / Silsen de yazarız, budur kaderimiz.", "cevaplar": [
+    {"dize": "Tuvaline ne çizdin? Bir balık, iki diş, / Ben bir dize attım, sürüde kalmadı iş.", "puan": 2},
+    {"dize": "Siz duvara yazarsınız, ben yazarım kâğıda, / Herkesin bir yeri var bu koca dünyada.", "puan": 1},
+    {"dize": "Duvara yazmak suç, belediye ceza keser, / Lütfen çöpünüzü çöp kutusuna atın.", "puan": 0}]},
+  {"mor": "Sürüyle geliriz, kafiyeyle gideriz, / Senin gibi solistleri bir lokmada yeriz.", "cevaplar": [
+    {"dize": "Sürüyle gelirsin, çünkü yalnız korkarsın, / Bir lokmada yersen beni, boğazında kalırsın.", "puan": 2},
+    {"dize": "Kafiyen güzel, kabul, alkışı hak ediyor, / Ama benim kafiyem de fena gitmiyor.", "puan": 1},
+    {"dize": "Ben vejetaryenim, beni yemeyin lütfen, / Hem bugün hiç hazır değilim.", "puan": 0}]},
+  {"mor": "Bir kardeş düştü, defterde adı, / Unutmaz Pirana, sorulur hesabı.", "cevaplar": [
+    {"dize": "Defterini kalın tut, sayfalar yetmeyecek, / Hesap soran çok geldi, hiçbiri dönmeyecek.", "puan": 2},
+    {"dize": "Kardeşin için üzgünüm, inan bana, / Ama bu düello başka, gel bak ortaya.", "puan": 1},
+    {"dize": "Hesap makinem var, istersen ödünç vereyim, / Defter lazımsa kırtasiye de yakında.", "puan": 0}]},
+  {"mor": "Konserin bir şakaydı, ekran bile güldü, / Mikrofonu tutan elin titredi, düştü.", "cevaplar": [
+    {"dize": "Ekran güldü, ben de güldüm, gece yine benimdi, / Senin sürün partimde dans etti, o kalabalık kimindi?", "puan": 2},
+    {"dize": "Ekran bozuldu diye konser mi bozuldu? / Melda kızdı, maaşım da biraz azaldı.", "puan": 1},
+    {"dize": "Titreyen el değildi, kahve içmiştim, / Ayrıca o gece biraz soğuktu.", "puan": 0}]},
+  {"mor": "Smash çekip sahneye çıkan rockçı bozuntusu, / Pembe bıyığın kalsın, sende yok rap duygusu.", "cevaplar": [
+    {"dize": "Pembe bıyık bende, evet, saklamam hiç, / Sende ne var peki? Sprey, bir de sahte diş.", "puan": 2},
+    {"dize": "Smash'i bıraktım sayılır, ReBoot'a gideceğim, / Bin eb bulunca hemen kafamı sıfırlayacağım.", "puan": 1},
+    {"dize": "Rap duygusu nedir, onu pek bilmiyorum, / Ben genelde rock yaparım.", "puan": 0}]},
+  {"mor": "Konteyner evin dağıldı, kapın menteşesiz, / Sokakta uyursun artık, hem evsiz hem sessiz.", "cevaplar": [
+    {"dize": "Menteşe mi? Ben zaten kapıyı kırıp girerim, / Evsiz kalsam da sokakta, senin evine yerleşirim.", "puan": 2},
+    {"dize": "Evimi dağıttınız, bu hiç hoş değildi, / Duvarlar bile ağladı, halı da kirlendi.", "puan": 1},
+    {"dize": "Ev sahibine söyledim, depozitomu geri alacağım, / Bu konuyu avukatımla görüşeceğiz.", "puan": 0}]},
+  {"mor": "Ekibinde biri susar, öbürü hep ateşte, / Sen de sahnede bağırırsın, kimse yok ki peşinde.", "cevaplar": [
+    {"dize": "Biri susar, doğru, ama sustuğunda korkarsın, / Akbaba bir kez bakarsa kendi gölgenden kaçarsın.", "puan": 2},
+    {"dize": "Ekibim az ama öz, bilir bunu herkes, / Üç kişi yeteriz, gelin bakın, çıkmaz ses.", "puan": 1},
+    {"dize": "Akbaba aslında çok konuşur, sadece sizinle değil, / Bir de grup sohbetimiz var.", "puan": 0}]},
+  {"mor": "Davulcun kaçtı gitti, bagetleri yerde, / Grubun dağılıyor, sen kaldın tek perde.", "cevaplar": [
+    {"dize": "Bagetler yerde kalsın, ben yumrukla çalarım, / Davulcu kaçsa ne olur, şehri kalbinden yakalarım.", "puan": 2},
+    {"dize": "Cemil gitti, Joey geldi, bunda sorun yok, / Davulcu dediğin bulunur, bu şehirde çok.", "puan": 1},
+    {"dize": "Aslında Cemil'le aram iyi sayılır, / Ufak bir yanlış anlaşılma oldu sadece.", "puan": 0}]},
+  {"mor": "Benim sürüm yüz kişi, seninki ancak üç, / Matematik ortada, choom, sende kalmaz güç.", "cevaplar": [
+    {"dize": "Yüz kişiyle gelirsin, çünkü tek kişi yetmez, / Benim üç kişim yeter, senin yüz kişin etmez.", "puan": 2},
+    {"dize": "Üç kişi az değil, Fil var, bir de Batu var, / Bir arasam gelirler, bizde de dostlar var.", "puan": 1},
+    {"dize": "Matematikte iyi değilim, hesap makinesi lazım, / Neyse, sıradaki soru gelsin.", "puan": 0}]},
+  {"mor": "Melda kesti maaşını, cebinde kalmadı para, / Rap'e geçtin şimdi de, bu da açılmaz bir yara.", "cevaplar": [
+    {"dize": "Yaram var, kabul, ama yaralı kurt tehlikeli olur, / Senin sürün bu gece benim kafiyemde boğulur.", "puan": 2},
+    {"dize": "Para gelir, para gider, ben kalırım sahnede, / Melda kızar, barışırız, kalmaz bir şey kalbimde.", "puan": 1},
+    {"dize": "Maaşım kesildi, doğru, bunu nereden duydun? / CityNet'te mi yazdı? Sildireceğim.", "puan": 0}]},
+  {"mor": "Smash satışları tavan, hepsi senin burnunda, / Şehir seni değil, choom, bıyığını tanır sonunda.", "cevaplar": [
+    {"dize": "Bıyığımı tanısınlar, yüzümü de görecekler, / Senin adın unutulur, benim şarkımı söyleyecekler.", "puan": 2},
+    {"dize": "Smash'i övmek lazım, çok güzel bir ürün, / Ama bana para vermiyorlar, bir düşün.", "puan": 1},
+    {"dize": "Satış rakamlarını bilmiyorum, ben sadece müşteriyim, / Pazarlama departmanına sorun.", "puan": 0}]}
+]
