@@ -1,0 +1,337 @@
+/* Agent // Constant City 2045: masanın ortak telefonu */
+(function () {
+  'use strict';
+
+  // ---- Ayarlar: değiştirmesi kolay olsun diye en üstte ----
+  var YIL = 2045;
+  var DOCK = ['citynet', 'zarnet', 'bd-arsivi']; // dock'taki uygulamaların id'leri (sonuna Kilit düğmesi eklenir)
+  var DUVARLAR = [
+    { dosya: 'neon-sokak.jpg', ad: 'Neon Sokak' },
+    { dosya: 'atesbocekleri.jpg', ad: 'Ateşböcekleri' },
+    { dosya: 'pirana.jpg', ad: 'Pirana' }
+  ];
+  var CITYNET = '/citynet/';
+  var ACIK_KAL_DK = 15; // açtıktan sonra bu kadar dakika içinde geri dönülürse kilit ekranı atlanır
+
+  var $ = function (id) { return document.getElementById(id); };
+  var telefon = $('telefon');
+
+  function kacis(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function depo(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+
+  // ---- Saat ve tarih: gerçek zaman, yıl hep 2045 ----
+  function saatGuncelle() {
+    var d = new Date();
+    var hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    var gunAy = d.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+    $('kilit-saat').textContent = hm;
+    $('durum-saat').textContent = hm;
+    $('kilit-tarih').textContent = gunAy + ' ' + YIL;
+    $('ana-alt').textContent = d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }).toLocaleUpperCase('tr-TR') + ' ' + YIL + ' // CONSTANT CITY';
+  }
+  saatGuncelle();
+  setInterval(saatGuncelle, 1000);
+
+  // Pil: cihaz söylüyorsa gerçek seviye, yoksa kurmaca
+  if (navigator.getBattery) {
+    navigator.getBattery().then(function (b) {
+      function g() { var y = Math.round(b.level * 100); $('pil-yuzde').textContent = y; $('pil-ic').style.width = y + '%'; }
+      g(); b.addEventListener('levelchange', g);
+    }).catch(function () {});
+  }
+
+  // ---- Duvar kâğıdı ----
+  function duvarAyarla(dosya) {
+    if (!DUVARLAR.some(function (d) { return d.dosya === dosya; })) dosya = DUVARLAR[0].dosya;
+    $('duvar').style.backgroundImage = 'url("gorseller/duvar/' + dosya + '")';
+    depo('agent-duvar', dosya);
+    Array.prototype.forEach.call($('duvar-secim').children, function (b) {
+      b.classList.toggle('secili', b.dataset.dosya === dosya);
+    });
+  }
+  DUVARLAR.forEach(function (d) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.dosya = d.dosya;
+    b.style.backgroundImage = 'url("gorseller/duvar/' + d.dosya + '")';
+    b.innerHTML = '<span>' + kacis(d.ad) + '</span>';
+    b.addEventListener('click', function () { duvarAyarla(d.dosya); });
+    $('duvar-secim').appendChild(b);
+  });
+  duvarAyarla(depo('agent-duvar'));
+
+  $('ayar-dugme').addEventListener('click', function () { $('ayarlar').hidden = false; });
+  $('ayar-kapat').addEventListener('click', function () { $('ayarlar').hidden = true; });
+  $('ayarlar').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+
+  // ---- Bildirimler: CityNet'in son 3 gönderisi ----
+  function avatarHTML(h, sinif) {
+    var renk = h && h.renk ? h.renk : '#7d84ad';
+    if (h && h.avatar) {
+      return '<img class="' + sinif + '" src="' + kacis(CITYNET + h.avatar) + '" alt="" loading="lazy" style="--renk:' + kacis(renk) + '">';
+    }
+    var harf = h && h.ad ? h.ad.charAt(0) : '?';
+    return '<span class="' + sinif + '" style="--renk:' + kacis(renk) + '">' + kacis(harf) + '</span>';
+  }
+
+  function bildirimleriYukle() {
+    var liste = $('bildirim-liste');
+    Promise.all([
+      fetch(CITYNET + 'data/gonderiler.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }),
+      fetch(CITYNET + 'data/hesaplar.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); })
+    ]).then(function (sonuc) {
+      var gonderiler = sonuc[0], hesaplar = {};
+      sonuc[1].forEach(function (h) { hesaplar[h.id] = h; });
+      var son = gonderiler.slice(-3).reverse();
+      if (!son.length) { liste.innerHTML = '<div class="bildirim bos">Yeni bildirim yok.</div>'; return; }
+      liste.innerHTML = son.map(function (g) {
+        var h = hesaplar[g.hesap] || { id: g.hesap, ad: g.hesap };
+        var metin = String(g.metin || '').replace(/\s+/g, ' ').trim();
+        return '<a class="bildirim" href="' + CITYNET + '#/' + encodeURIComponent(h.id) + '" style="--renk:' + kacis(h.renk || '#22e3f0') + '">' +
+          avatarHTML(h, 'avatar') +
+          '<div class="bildirim-govde">' +
+            '<div class="bildirim-ust"><span class="bildirim-ad">' + kacis(h.ad) + (h.dogrulanmis ? ' <span class="tik">✔</span>' : '') + '</span>' +
+            '<span class="bildirim-zaman">' + kacis(g.zaman || '') + '</span></div>' +
+            '<div class="bildirim-uygulama">CITYNET · @' + kacis(h.kullanici || h.id) + '</div>' +
+            '<div class="bildirim-metin">' + kacis(metin) + '</div>' +
+          '</div></a>';
+      }).join('');
+    }).catch(function () {
+      liste.innerHTML = '<div class="bildirim bos">CityNet\'e bağlanılamadı. Sinyal zayıf.</div>';
+    });
+  }
+  bildirimleriYukle();
+
+  // ---- Kilit / açma ----
+  var kilitli = true;
+  function ac() {
+    if (!kilitli) return;
+    kilitli = false;
+    pinKapat();
+    telefon.classList.add('aciliyor');
+    telefon.classList.remove('kilitli');
+    $('kilit').style.transform = '';
+    $('kilit').setAttribute('aria-hidden', 'true');
+    $('ana').setAttribute('aria-hidden', 'false');
+    try { sessionStorage.setItem('agent-acik', String(Date.now())); } catch (e) {}
+    setTimeout(function () { telefon.classList.remove('aciliyor'); }, 500);
+    sistemBildirimiPlanla();
+  }
+  function kilitle() {
+    kilitli = true;
+    telefon.classList.add('kilitli');
+    $('kilit').setAttribute('aria-hidden', 'false');
+    $('ana').setAttribute('aria-hidden', 'true');
+    $('uyari').hidden = true;
+    $('ayarlar').hidden = true;
+    try { sessionStorage.removeItem('agent-acik'); } catch (e) {}
+    bildirimleriYukle();
+  }
+
+  // Uygulamadan kısa süre içinde geri dönüldüyse kilit ekranını atla
+  (function () {
+    var t = 0;
+    try { t = Number(sessionStorage.getItem('agent-acik')) || 0; } catch (e) {}
+    if (t && Date.now() - t < ACIK_KAL_DK * 60000) {
+      telefon.classList.add('anlik');
+      ac();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { telefon.classList.remove('anlik'); }); });
+    }
+  })();
+
+  // Yukarı kaydırma
+  (function () {
+    var kilit = $('kilit'), basY = null, basT = 0, dy = 0;
+    function engel(e) {
+      return e.target.closest('a, button, .pin');
+    }
+    kilit.addEventListener('pointerdown', function (e) {
+      if (!kilitli || engel(e)) return;
+      basY = e.clientY; basT = Date.now(); dy = 0;
+      kilit.classList.add('surukle');
+      try { kilit.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    kilit.addEventListener('pointermove', function (e) {
+      if (basY === null) return;
+      dy = Math.min(0, e.clientY - basY);
+      kilit.style.transform = 'translateY(' + dy + 'px)';
+      kilit.style.opacity = String(1 + dy / (kilit.clientHeight * 0.8));
+    });
+    function birak() {
+      if (basY === null) return;
+      var hiz = -dy / Math.max(1, Date.now() - basT);
+      kilit.classList.remove('surukle');
+      kilit.style.opacity = '';
+      if (-dy > kilit.clientHeight * 0.22 || (hiz > 0.6 && -dy > 40)) ac();
+      else kilit.style.transform = '';
+      basY = null;
+    }
+    kilit.addEventListener('pointerup', birak);
+    kilit.addEventListener('pointercancel', birak);
+  })();
+
+  // Klavye: Enter/boşluk açar (masaüstünde denemek için)
+  document.addEventListener('keydown', function (e) {
+    if (!kilitli) return;
+    if (!$('pin').hidden) {
+      if (/^[0-9]$/.test(e.key)) tusBas(e.key);
+      else if (e.key === 'Backspace') tusBas('sil');
+      else if (e.key === 'Escape') tusBas('vazgec');
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); ac(); }
+  });
+
+  // ---- PIN: her 4 haneli kod açar, 2045 biraz özel ----
+  var pin = '';
+  var PIN_MESAJ = {
+    '2045': 'HOŞ GELDİN, CHOOMBA',
+    '0000': 'CİDDİ Mİ? ...GEÇ BAKALIM',
+    '1234': 'ARASAKA BUNU 0.3 SN\'DE KIRAR',
+    '6969': 'NICE. // ERİŞİM VERİLDİ',
+    '2077': 'YANLIŞ ŞEHİR, YANLIŞ YIL. AMA GEÇ'
+  };
+  function pinCiz() {
+    Array.prototype.forEach.call($('pin-noktalar').children, function (n, i) { n.classList.toggle('dolu', i < pin.length); });
+  }
+  function pinAc() { pin = ''; pinCiz(); $('pin-mesaj').innerHTML = '&nbsp;'; $('pin').hidden = false; }
+  function pinKapat() { $('pin').hidden = true; pin = ''; pinCiz(); }
+  function tusBas(t) {
+    if (t === 'vazgec') { pinKapat(); return; }
+    if (t === 'sil') { pin = pin.slice(0, -1); pinCiz(); return; }
+    if (pin.length >= 4) return;
+    pin += t; pinCiz();
+    if (pin.length === 4) {
+      var m = PIN_MESAJ[pin] || 'KİMLİK DOĞRULANDI';
+      $('pin-mesaj').textContent = m;
+      setTimeout(ac, PIN_MESAJ[pin] ? 650 : 350);
+    }
+  }
+  $('pin-ac').addEventListener('click', pinAc);
+  $('tuslar').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (b) tusBas(b.dataset.t);
+  });
+
+  // ---- Uygulama ikonları ----
+  var S = function (ic) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg>'; };
+  var IKON = {
+    'citynet': S('<circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M6.4 7.2 10 10.3M17.6 7.2 14 10.3M6.4 16.8 10 13.7M17.6 16.8 14 13.7"/>'),
+    'bd-arsivi': S('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1M3 9h2M19 9h2M3 15h2M19 15h2"/>'),
+    'kacis': S('<circle cx="14.5" cy="4.5" r="1.8"/><path d="m9 21 2.5-6 3 2.5V22M7 11l3-3.5 4 1 2.5 3.5H20M11.5 15l1.5-6.5"/>'),
+    'cenaze-isi': S('<path d="M9 2h6l3 6-2 14H8L6 8z"/><path d="M12 8v7M9.5 10.5h5"/>'),
+    'zarnet': S('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/>'),
+    'is-panosu': S('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18M11 12v2h2v-2"/>'),
+    'harita': S('<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'),
+    'mesajlar': S('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
+    'muzik': S('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
+    'terminal': S('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/>'),
+    'cuzdan': S('<path d="M4 7h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h2"/>'),
+    'kilit': S('<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/>')
+  };
+  var KILIT_ROZET = '<span class="kilit-rozet"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="4.5" y="10" width="15" height="11" rx="2" fill="currentColor"/></svg></span>';
+  var DIS_ROZET = '<span class="dis-rozet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M8 16 16 8M10 8h6v6"/></svg></span>';
+
+  function harfIkonu(ad) {
+    return '<svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="15" fill="currentColor">' + kacis((ad || '?').charAt(0)) + '</text></svg>';
+  }
+  function disMi(url) { return /^https?:\/\//i.test(url) && url.indexOf(location.origin) !== 0; }
+
+  function uygElemani(u) {
+    var acik = u.durum === 'acik' && u.url;
+    var el = document.createElement(acik ? 'a' : 'button');
+    el.className = 'uyg' + (acik ? '' : ' yakinda');
+    el.style.setProperty('--renk', u.renk || '#22e3f0');
+    el.title = u.ad + (u.aciklama ? ' // ' + u.aciklama : '');
+    el.setAttribute('aria-label', u.ad + (acik ? '' : ', kilitli, yakında'));
+    if (acik) {
+      el.href = u.url;
+      if (disMi(u.url)) { el.target = '_blank'; el.rel = 'noopener'; }
+    } else {
+      el.type = 'button';
+      el.addEventListener('click', function () { erisimYok(u); });
+    }
+    el.innerHTML = '<span class="uyg-ikon">' + (IKON[u.id] || harfIkonu(u.ad)) +
+      (acik ? (disMi(u.url) ? DIS_ROZET : '') : KILIT_ROZET) + '</span>' +
+      '<span class="uyg-ad">' + kacis(u.ad) + '</span>';
+    return el;
+  }
+
+  var uyariZaman;
+  function erisimYok(u) {
+    $('uyari-alt').textContent = '// ' + u.ad.toLocaleUpperCase('tr-TR') + ' · yakında';
+    var w = $('uyari');
+    w.hidden = true; void w.offsetWidth; w.hidden = false;
+    if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+    clearTimeout(uyariZaman);
+    uyariZaman = setTimeout(function () { w.hidden = true; }, 1600);
+  }
+  $('uyari').addEventListener('click', function () { this.hidden = true; });
+
+  function uygulamalariCiz(liste) {
+    var izgara = $('izgara'), dock = $('dock');
+    izgara.innerHTML = ''; dock.innerHTML = '';
+    liste.forEach(function (u) { izgara.appendChild(uygElemani(u)); });
+    DOCK.forEach(function (id) {
+      var u = liste.filter(function (x) { return x.id === id; })[0];
+      if (u) dock.appendChild(uygElemani(u));
+    });
+    var k = document.createElement('button');
+    k.type = 'button'; k.className = 'uyg'; k.style.setProperty('--renk', '#ff3d9a');
+    k.setAttribute('aria-label', 'Kilitle');
+    k.innerHTML = '<span class="uyg-ikon">' + IKON.kilit + '</span><span class="uyg-ad">Kilitle</span>';
+    k.addEventListener('click', kilitle);
+    dock.appendChild(k);
+  }
+
+  fetch('data/uygulamalar.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw r; return r.json(); })
+    .then(uygulamalariCiz)
+    .catch(function () {
+      $('izgara').innerHTML = '<div class="bildirim bos" style="grid-column:1/-1">Uygulama listesi yüklenemedi.</div>';
+    });
+
+  // ---- Ara sıra sahte sistem bildirimleri ----
+  var SISTEM = [
+    { kim: 'SMASH!', avatar: 'gorseller/avatar/smash.jpg', renk: '#ff3e9e', metin: 'Susuz musun choom? SMASH! iç, şehri hisset. 💨 Şimdi 2 al 1 öde.' },
+    { kim: 'CC METRO', renk: '#fce20a', metin: 'HAT 204 gecikmeli. Raylarda "kimliği belirsiz bir cisim" var. Tahmini bekleme: 40 dk.' },
+    { kim: 'ReBoot', avatar: 'gorseller/avatar/reboot.jpg', renk: '#7de0c2', metin: 'Kafanızı sıfırlayın. Bu hafta krom bakımında %15 indirim.' },
+    { kim: 'AGENT OS', renk: '#22e3f0', metin: 'Güncelleme 20.45.7 hazır. Yeni: daha az reklam. (yalan)' },
+    { kim: 'NCPD', renk: '#e01e37', metin: 'Bölgenizde sokağa çıkma uyarısı: 02:00 sonrası devriye yoğun.' },
+    { kim: 'CC-TV', avatar: 'gorseller/avatar/cc-tv.jpg', renk: '#00d1ff', metin: 'Asit yağmuru uyarısı: şemsiyesiz dışarı çıkmayın. Krom parlatın.' }
+  ];
+  var sistemZaman, tostZaman;
+  function sistemBildirimiPlanla() {
+    clearTimeout(sistemZaman);
+    sistemZaman = setTimeout(sistemBildirimiGoster, 40000 + Math.random() * 70000);
+  }
+  function sistemBildirimiGoster() {
+    if (kilitli || document.hidden) { sistemBildirimiPlanla(); return; }
+    var s = SISTEM[Math.floor(Math.random() * SISTEM.length)];
+    var t = $('tost');
+    t.classList.remove('gidiyor');
+    t.innerHTML = avatarHTML({ ad: s.kim, avatar: s.avatar, renk: s.renk }, 'avatar') +
+      '<div class="tost-govde"><div class="tost-ust"><b>' + kacis(s.kim) + '</b> · şimdi</div>' + kacis(s.metin) + '</div>';
+    t.hidden = false;
+    clearTimeout(tostZaman);
+    tostZaman = setTimeout(tostKapat, 5000);
+    sistemBildirimiPlanla();
+  }
+  function tostKapat() {
+    var t = $('tost'); t.classList.add('gidiyor');
+    setTimeout(function () { t.hidden = true; t.classList.remove('gidiyor'); }, 300);
+  }
+  $('tost').addEventListener('click', tostKapat);
+
+  // ---- Service worker ----
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+    });
+  }
+})();
