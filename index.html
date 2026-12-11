@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agent // Constant City</title>
+  <meta name="description" content="Constant City 2045: masanın ortak Agent'ı.">
+  <meta name="theme-color" content="#06070d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Agent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="telefon" class="telefon kilitli">
+    <div class="duvar" id="duvar"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- Durum çubuğu: iki ekranda da görünür -->
+    <header class="durum" aria-hidden="true">
+      <span class="durum-saat" id="durum-saat">--:--</span>
+      <span class="durum-sag">
+        <span class="operator">CCNET 5G</span>
+        <span class="sinyal"><i></i><i></i><i></i><i></i></span>
+        <span class="pil"><span class="pil-ic" id="pil-ic"></span></span>
+        <span class="pil-yuzde" id="pil-yuzde">87</span>
+      </span>
+    </header>
+
+    <!-- KİLİT EKRANI -->
+    <section class="kilit" id="kilit" aria-label="Kilit ekranı">
+      <div class="kilit-ust">
+        <div class="kilit-simge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4.5" y="10" width="15" height="11" rx="2" fill="currentColor"/></svg>
+        </div>
+        <div class="kilit-tarih" id="kilit-tarih">&nbsp;</div>
+        <div class="kilit-saat" id="kilit-saat">--:--</div>
+      </div>
+
+      <div class="bildirimler" id="bildirimler">
+        <div class="bildirim-baslik">CITYNET // SON GÖNDERİLER</div>
+        <div id="bildirim-liste"><div class="bildirim bos">Ağ taranıyor…</div></div>
+      </div>
+
+      <div class="kilit-alt" id="kilit-alt">
+        <button class="pin-ac" id="pin-ac" type="button">PIN</button>
+        <div class="kaydir" id="kaydir">
+          <div class="kaydir-ok" aria-hidden="true">︿</div>
+          <div class="kaydir-yazi">AÇMAK İÇİN YUKARI KAYDIR</div>
+          <div class="kaydir-cubuk" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- PIN tuş takımı -->
+      <div class="pin" id="pin" hidden>
+        <div class="pin-baslik">KİMLİK DOĞRULAMA</div>
+        <div class="pin-noktalar" id="pin-noktalar"><i></i><i></i><i></i><i></i></div>
+        <div class="pin-mesaj" id="pin-mesaj">&nbsp;</div>
+        <div class="tuslar" id="tuslar">
+          <button type="button" data-t="1">1</button><button type="button" data-t="2">2</button><button type="button" data-t="3">3</button>
+          <button type="button" data-t="4">4</button><button type="button" data-t="5">5</button><button type="button" data-t="6">6</button>
+          <button type="button" data-t="7">7</button><button type="button" data-t="8">8</button><button type="button" data-t="9">9</button>
+          <button type="button" data-t="vazgec" class="kucuk">VAZGEÇ</button><button type="button" data-t="0">0</button><button type="button" data-t="sil" class="kucuk">SİL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANA EKRAN -->
+    <section class="ana" id="ana" aria-label="Ana ekran" aria-hidden="true">
+      <div class="ana-ust">
+        <div>
+          <div class="ana-baslik">AGENT</div>
+          <div class="ana-alt" id="ana-alt">CONSTANT CITY // 2045</div>
+        </div>
+        <button class="ayar-dugme" id="ayar-dugme" type="button" aria-label="Ayarlar">
+          <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="izgara" id="izgara"></div>
+
+      <nav class="dock" id="dock" aria-label="Sık kullanılanlar"></nav>
+    </section>
+
+    <!-- Ayarlar paneli -->
+    <div class="panel" id="ayarlar" hidden>
+      <div class="panel-kutu">
+        <div class="panel-baslik">AYARLAR <button type="button" class="panel-kapat" id="ayar-kapat" aria-label="Kapat">×</button></div>
+        <div class="panel-etiket">DUVAR KÂĞIDI</div>
+        <div class="duvar-secim" id="duvar-secim"></div>
+        <div class="panel-not">Agent OS 20.45 // Kiroshi Mobile<br>Seçim bu cihazda saklanır.</div>
+      </div>
+    </div>
+
+    <!-- Erişim yok uyarısı -->
+    <div class="uyari" id="uyari" hidden>
+      <div class="uyari-kutu">
+        <div class="uyari-baslik" data-text="ERİŞİM YOK">ERİŞİM YOK</div>
+        <div class="uyari-alt" id="uyari-alt">// yakında</div>
+      </div>
+    </div>
+
+    <!-- Sistem bildirimi (üstten düşen) -->
+    <div class="tost" id="tost" hidden></div>
+  </div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
