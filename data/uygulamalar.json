@@ -7,6 +7,7 @@
   {"id": "is-panosu", "ad": "Fixerinden", "aciklama": "Fixer ilanları: alınan, açık ve biten işler", "url": "#fixerinden", "durum": "acik", "renk": "#fce20a"},
   {"id": "neyine", "ad": "NEYİNE?", "aciklama": "Kampanyaya sahte eb ile bahis", "url": "/neyine/", "durum": "acik", "renk": "#3bff8a"},
   {"id": "rap", "ad": "Rap Düellosu", "aciklama": "Mor Minder'a karşı Pirana rap kapışması", "url": "/rap/", "durum": "acik", "renk": "#b04dff"},
+  {"id": "selfie", "ad": "Krom Selfie", "aciklama": "Ön kamera, krom çıkartmalar ve karakter filtreleri", "url": "/selfie/", "durum": "acik", "renk": "#22e3f0"},
   {"id": "harita", "ad": "Harita", "aciklama": "Constant City'de gidilen yerler", "url": null, "durum": "yakinda", "renk": "#3be8b0"},
   {"id": "mesajlar", "ad": "Mesajlar", "aciklama": "Karakterler arası yazışmalar", "url": null, "durum": "yakinda", "renk": "#7de0c2"},
   {"id": "muzik", "ad": "Müzik", "aciklama": "Ateşböcekleri ve şehrin listeleri", "url": "#muzik", "durum": "acik", "renk": "#ff9f1c"},
