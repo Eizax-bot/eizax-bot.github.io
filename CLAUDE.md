@@ -16,6 +16,7 @@ Cyberpunk RED'de herkesin cebinde bir Agent, yani akıllı telefon var. Bu proje
 - PWA: `manifest.json` + service worker, telefonda ana ekrana eklenebilsin.
 - Service worker sadece bu sitenin kendi dosyalarını yönetsin, `/citynet/` altındaki yollara karışmasın. CityNet'in kendi service worker'ı var.
 - Yerelde denerken basit bir yerel sunucu kullan (`python -m http.server`).
+- BD Arşivi (`/bd-arsivi/`) ve Kaçış (`/kacis/`) claude.ai'den bu repoya taşındı. Kaçış görsellerini ve müziğini `bd-arsivi/` klasöründen kullanıyor. Büyük bölüm videoları (`ep1`, `ep2`, `bolum2`, `fragman`, `fragman3` .mp4) henüz `bd-arsivi/vid/` içinde yok, eklenene kadar sayfa eski claude.ai sürümüne yönlendiriyor.
 
 ## Diğer repolar ve `referans/` klasörü
 

@@ -1,7 +1,7 @@
 /* Agent service worker. Sadece bu sitenin kendi dosyalarını yönetir.
    /citynet/ ve /ZAR-NET/ altındaki yollara hiç dokunmaz: onların kendi service worker'ları var.
    Uygulama dosyalarını değiştirince SURUM'ü artır. */
-var SURUM = 'agent-v1';
+var SURUM = 'agent-v2';
 var KABUK = [
   '/',
   '/index.html',
@@ -51,6 +51,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (!bizimMi(url)) return; // CityNet, ZAR//NET ve dış siteler: tarayıcıya bırak
+  if (/\.(mp4|mp3|webm|m4a)$/i.test(url.pathname)) return; // video ve müzik: önbelleğe alma, tarayıcı parça parça çeksin
 
   // Sayfa ve veri: önce internet (yeni uygulamalar hemen görünsün), yoksa önbellek
   if (req.mode === 'navigate' || url.pathname.indexOf('/data/') === 0) {
