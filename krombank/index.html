@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KROMBANK // eddie'niz krom kasada</title>
+<meta name="theme-color" content="#07090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* KROMBANK: Constant City'nin parlak, kurumsal bankası. Bakiyeler data/cuzdan.json'dan gelir (masadaki gerçek rakamlar).
+   "eb gönder" sadece gösteri: animasyon ve dekont var, bakiye değişmez. */
+:root{
+  --zemin:#07090c;--panel:#0f1318;--panel2:#151a21;--cizgi:#252c36;
+  --yazi:#e8ecf1;--soluk:#7f8a98;--yesil:#3bff8a;--kirmizi:#ff4d6a;
+  --krom:linear-gradient(135deg,#f6f8fb 0%,#9aa4b1 20%,#eef1f5 36%,#68717d 54%,#dce2e9 72%,#8a94a2 100%);
+  --logo:"Michroma",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --vurgu:#5aa9ff
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;color:var(--yazi);font:400 15px/1.5 "IBM Plex Sans",system-ui,sans-serif;
+  background:
+    radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--vurgu) 14%,transparent),transparent 60%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),
+    var(--zemin);
+  -webkit-tap-highlight-color:transparent;transition:background .4s
+}
+button{font:inherit;color:inherit}
+.sar{max-width:480px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom))}
+
+/* Başlık */
+.ust{display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 0 14px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+.logo b{font:400 17px/1 var(--logo);letter-spacing:.14em;background:var(--krom);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;margin-top:4px;font:10px/1 var(--mono);letter-spacing:.12em;color:var(--soluk)}
+.guvenli{font:10px/1 var(--mono);letter-spacing:.12em;color:var(--yesil);display:flex;align-items:center;gap:6px}
+.guvenli::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yesil);box-shadow:0 0 8px var(--yesil)}
+
+/* Hesap seçici */
+.hesaplar{display:flex;gap:8px;margin:6px 0 18px}
+.hesap{flex:1;display:flex;align-items:center;gap:8px;padding:7px 10px 7px 7px;border:1px solid var(--cizgi);border-radius:40px;background:var(--panel);cursor:pointer;min-width:0}
+.hesap img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;filter:grayscale(.6)}
+.hesap span{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soluk)}
+.hesap.secili{border-color:var(--r);background:color-mix(in srgb,var(--r) 12%,var(--panel));box-shadow:0 0 14px -6px var(--r)}
+.hesap.secili img{filter:none;box-shadow:0 0 0 2px var(--r)}
+.hesap.secili span{color:var(--yazi)}
+
+/* Kart */
+.kart{
+  position:relative;aspect-ratio:1.586;border-radius:18px;padding:18px 20px;overflow:hidden;color:#151a21;
+  background:var(--krom);box-shadow:0 18px 40px -18px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.25) inset,0 0 30px -12px var(--vurgu)
+}
+.kart::before{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.65) 50%,transparent 60%);animation:parilti 6s ease-in-out infinite}
+.kart::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--vurgu);box-shadow:0 0 12px var(--vurgu)}
+@keyframes parilti{0%,60%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.kart > *{position:relative;z-index:1}
+.kart-ust{display:flex;justify-content:space-between;align-items:flex-start}
+.kart-ust b{font:400 13px/1 var(--logo);letter-spacing:.16em}
+.kart-ust small{display:block;margin-top:5px;font:10px/1 var(--mono);letter-spacing:.14em;opacity:.7}
+.kart-ust img{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #151a21,0 0 0 3px var(--vurgu)}
+.cip{width:40px;height:30px;margin-top:10px;border-radius:6px;background:linear-gradient(135deg,#b8bfc8,#eef1f4 45%,#9099a4);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.cip i{display:block;margin:7px 9px;height:16px;border:1px solid rgba(0,0,0,.3);border-radius:3px}
+.kart-no{margin-top:12px;font:500 17px/1 var(--mono);letter-spacing:.14em}
+.kart-alt{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;font:11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.kart-alt b{display:block;font:400 15px/1 var(--logo);letter-spacing:.1em;margin-top:4px}
+
+/* Bakiye */
+.bakiye{margin:22px 0 4px;text-align:center}
+.bakiye small{font:10px/1 var(--mono);letter-spacing:.2em;color:var(--soluk)}
+.bakiye strong{display:block;margin-top:8px;font:400 40px/1.1 var(--logo);letter-spacing:.02em}
+.bakiye strong em{font-style:normal;font-size:18px;color:var(--soluk);margin-left:6px}
+.bakiye .tarih{margin-top:6px;font:11px/1 var(--mono);color:var(--soluk)}
+
+.tuslar{display:flex;gap:10px;margin:20px 0 26px}
+.tus{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--cizgi);background:var(--panel2);font-weight:600;letter-spacing:.04em;cursor:pointer}
+.tus svg{width:18px;height:18px}
+.tus.ana{border:0;color:#0b0e12;background:var(--krom);box-shadow:0 0 18px -6px var(--vurgu)}
+.tus:active{transform:scale(.97)}
+
+/* Döküm */
+.bolum{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
+.bolum h2{margin:0;font:400 12px/1 var(--logo);letter-spacing:.18em;color:var(--soluk)}
+.bolum span{font:11px/1 var(--mono);color:var(--soluk)}
+.dokum{list-style:none;margin:0;padding:0;border:1px solid var(--cizgi);border-radius:14px;background:var(--panel);overflow:hidden}
+.dokum li{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--cizgi)}
+.dokum li:first-child{border-top:0}
+.dokum .ik{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--panel2);font:600 16px/1 var(--mono)}
+.dokum .gelen .ik{color:var(--yesil)}
+.dokum .giden .ik{color:var(--kirmizi)}
+.dokum .devir .ik{color:var(--soluk)}
+.dokum .ac{flex:1;min-width:0}
+.dokum .ac b{display:block;font-weight:500;font-size:14px}
+.dokum .ac small{font:11px/1.3 var(--mono);color:var(--soluk)}
+.dokum .tt{font:500 14px/1 var(--mono);white-space:nowrap}
+.dokum .gelen .tt{color:var(--yesil)}
+.dokum .giden .tt{color:var(--kirmizi)}
+.dokum .bos{justify-content:center;color:var(--soluk);font:13px var(--mono)}
+.dipnot{margin:22px 4px 0;font:10.5px/1.6 var(--mono);color:#59636f;text-align:center}
+
+/* Gönder paneli */
+.ort{position:fixed;inset:0;z-index:10;background:rgba(3,4,6,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
+.ort[hidden]{display:none}
+.panel{width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;background:var(--panel);border:1px solid var(--cizgi);border-bottom:0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:yuksel .28s ease-out}
+@keyframes yuksel{from{transform:translateY(40px);opacity:0}}
+.panel-ust{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel-ust h3{margin:0;font:400 14px/1 var(--logo);letter-spacing:.16em}
+.kapat{width:34px;height:34px;border-radius:50%;border:1px solid var(--cizgi);background:var(--panel2);cursor:pointer;font-size:18px;line-height:1}
+.etiket{display:block;margin:14px 0 8px;font:10px/1 var(--mono);letter-spacing:.18em;color:var(--soluk)}
+.alicilar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.alici{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border:1px solid transparent;border-radius:12px;background:none;cursor:pointer}
+.alici img{width:48px;height:48px;border-radius:50%;object-fit:cover;filter:grayscale(.5)}
+.alici span{font-size:11.5px;line-height:1.2;text-align:center;color:var(--soluk)}
+.alici.secili{border-color:var(--vurgu);background:color-mix(in srgb,var(--vurgu) 10%,transparent)}
+.alici.secili img{filter:none;box-shadow:0 0 0 2px var(--vurgu)}
+.alici.secili span{color:var(--yazi)}
+.tutar{display:flex;align-items:baseline;gap:8px;padding:12px 14px;border:1px solid var(--cizgi);border-radius:14px;background:var(--panel2)}
+.tutar input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--yazi);font:400 28px/1.1 var(--logo)}
+.tutar span{font:16px var(--mono);color:var(--soluk)}
+.hizli{display:flex;gap:8px;margin-top:8px}
+.hizli button{flex:1;padding:8px;border:1px solid var(--cizgi);border-radius:10px;background:none;font:13px var(--mono);color:var(--soluk);cursor:pointer}
+.not{width:100%;padding:12px 14px;border:1px solid var(--cizgi);border-radius:14px;background:var(--panel2);color:var(--yazi);font:inherit;outline:0}
+.uyari{min-height:20px;margin:12px 2px 0;font:12px/1.4 var(--mono);color:var(--kirmizi)}
+.panel .tus.ana{width:100%;margin-top:6px}
+
+/* İşleniyor ve dekont */
+.isleniyor{text-align:center;padding:26px 0 10px}
+.halka{width:96px;height:96px;margin:0 auto 22px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 30%,#eef1f5 45%,var(--vurgu) 60%,transparent 75%);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%);animation:don 1s linear infinite}
+@keyframes don{to{transform:rotate(1turn)}}
+.adimlar{list-style:none;margin:0;padding:0;font:12.5px/2 var(--mono);color:var(--soluk)}
+.adimlar li{opacity:.25;transition:opacity .3s}
+.adimlar li.oldu{opacity:1;color:var(--yazi)}
+.adimlar li.oldu::after{content:"  ✓";color:var(--yesil)}
+.dekont{text-align:center;padding:10px 0 4px}
+.tik{width:70px;height:70px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--yesil) 14%,transparent);box-shadow:0 0 0 2px var(--yesil),0 0 24px -4px var(--yesil);color:var(--yesil);font-size:34px;animation:pat .4s ease-out}
+@keyframes pat{from{transform:scale(.4);opacity:0}}
+.dekont h4{margin:0;font:400 16px/1 var(--logo);letter-spacing:.16em;color:var(--yesil)}
+.dekont .miktar{margin:14px 0 4px;font:400 30px/1.1 var(--logo)}
+.satirlar{margin:16px 0 0;padding:12px 14px;border:1px dashed var(--cizgi);border-radius:12px;text-align:left;font:12px/2 var(--mono)}
+.satirlar div{display:flex;justify-content:space-between;gap:10px}
+.satirlar span{color:var(--soluk)}
+.dekont p{margin:14px 6px 16px;font:11px/1.6 var(--mono);color:var(--soluk)}
+
+.hata{padding:60px 20px;text-align:center;font:13px var(--mono);color:var(--soluk)}
+</style>
+</head>
+<body>
+<div class="sar">
+  <header class="ust">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="kr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8fb"/><stop offset=".35" stop-color="#8f99a6"/><stop offset=".6" stop-color="#eef1f5"/><stop offset="1" stop-color="#6d7682"/></linearGradient></defs><path d="M16 1.5 29 9v14l-13 7.5L3 23V9z" fill="none" stroke="url(#kr)" stroke-width="2"/><path d="M11.5 9v14M11.5 16.5 20.5 9M14.5 14l6.5 9" fill="none" stroke="url(#kr)" stroke-width="2.6" stroke-linecap="square"/></svg>
+      <div><b>KROMBANK</b><small>eddie'niz krom kasada</small></div>
+    </div>
+    <div class="guvenli">GÜVENLİ BAĞLANTI</div>
+  </header>
+
+  <main id="ana"><div class="hata">Kasaya bağlanılıyor…</div></main>
+</div>
+
+<div class="ort" id="ort" hidden>
+  <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="eb gönder"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var DEPO = 'krombank-hesap';
+  var veri = null, secili = null, alici = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function kacis(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function sayiMi(x) { return typeof x === 'number' && isFinite(x); }
+  function para(x) { return sayiMi(x) ? x.toLocaleString('tr-TR') : String(x); }
+  function hafizaOku() { try { return localStorage.getItem(DEPO); } catch (e) { return null; } }
+  function hafizaYaz(v) { try { localStorage.setItem(DEPO, v); } catch (e) {} }
+
+  var IKON_GONDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>';
+  var IKON_DOKUM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>';
+
+  /* ---------- ana ekran ---------- */
+  function ciz() {
+    var h = secili;
+    document.documentElement.style.setProperty('--vurgu', h.renk || '#5aa9ff');
+
+    var sekmeler = veri.hesaplar.map(function (x) {
+      return '<button type="button" class="hesap' + (x.id === h.id ? ' secili' : '') + '" data-hesap="' + kacis(x.id) + '" style="--r:' + kacis(x.renk) + '">' +
+        '<img src="' + kacis(x.avatar) + '" alt=""><span>' + kacis(x.ad) + '</span></button>';
+    }).join('');
+
+    var islemler = (h.islemler || []).slice().reverse();
+    var dokum = islemler.length ? islemler.map(function (i) {
+      var tur = i.tur === 'gelen' || i.tur === 'giden' ? i.tur : 'devir';
+      var isaret = tur === 'gelen' ? '+' : tur === 'giden' ? '−' : '';
+      var ik = tur === 'gelen' ? '↓' : tur === 'giden' ? '↑' : '⇄';
+      return '<li class="' + tur + '"><span class="ik">' + ik + '</span>' +
+        '<span class="ac"><b>' + kacis(i.aciklama) + '</b><small>' + kacis(i.tarih) + '</small></span>' +
+        '<span class="tt">' + isaret + kacis(para(i.tutar)) + (sayiMi(i.tutar) ? ' eb' : '') + '</span></li>';
+    }).join('') : '<li class="bos">Henüz işlem yok.</li>';
+
+    $('ana').innerHTML =
+      '<nav class="hesaplar" aria-label="Hesap seç">' + sekmeler + '</nav>' +
+      '<section class="kart" aria-label="Kart">' +
+        '<div class="kart-ust"><div><b>KROMBANK</b><small>KROM KART // ' + kacis(String(h.rol || '').toLocaleUpperCase('tr-TR')) + '</small></div>' +
+          '<img src="' + kacis(h.avatar) + '" alt=""></div>' +
+        '<div class="cip"><i></i></div>' +
+        '<div class="kart-no">•••• •••• •••• ' + kacis(h.kart || '2045') + '</div>' +
+        '<div class="kart-alt"><div>Kart sahibi<b>' + kacis(h.ad.toLocaleUpperCase('tr-TR')) + '</b></div><div>SKT 12/49</div></div>' +
+      '</section>' +
+      '<section class="bakiye"><small>KULLANILABİLİR BAKİYE</small>' +
+        '<strong>' + kacis(para(h.bakiye)) + (sayiMi(h.bakiye) ? '<em>eb</em>' : '') + '</strong>' +
+        '<div class="tarih">Son güncelleme: ' + kacis(veri.guncelleme || '-') + '</div></section>' +
+      '<div class="tuslar">' +
+        '<button type="button" class="tus ana" id="gonder-ac">' + IKON_GONDER + 'eb GÖNDER</button>' +
+        '<button type="button" class="tus" id="dokum-git">' + IKON_DOKUM + 'DÖKÜM</button>' +
+      '</div>' +
+      '<div class="bolum" id="dokum"><h2>HESAP DÖKÜMÜ</h2><span>' + islemler.length + ' işlem</span></div>' +
+      '<ul class="dokum">' + dokum + '</ul>' +
+      '<p class="dipnot">KROMBANK, Constant City Merkez Bankası güvencesinde değildir. Mevduatlar kurşun geçirmez değildir. Bakiyeler seans masasında güncellenir.</p>';
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var sekme = t.closest('[data-hesap]');
+    if (sekme) {
+      secili = bul(sekme.getAttribute('data-hesap')) || secili;
+      hafizaYaz(secili.id);
+      ciz();
+      return;
+    }
+    if (t.closest('#gonder-ac')) { panelAc(); return; }
+    if (t.closest('#dokum-git')) { $('dokum').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (t.closest('.kapat') || t === $('ort')) { panelKapat(); return; }
+    var a = t.closest('[data-alici]');
+    if (a) {
+      alici = a.getAttribute('data-alici');
+      var hepsi = document.querySelectorAll('.alici');
+      for (var i = 0; i < hepsi.length; i++) hepsi[i].classList.toggle('secili', hepsi[i] === a);
+      $('uyari').textContent = '';
+      return;
+    }
+    var hz = t.closest('[data-hizli]');
+    if (hz) { $('tutar').value = hz.getAttribute('data-hizli'); $('uyari').textContent = ''; return; }
+    if (t.closest('#gonder')) { gonder(); return; }
+  });
+
+  function bul(id) {
+    for (var i = 0; i < veri.hesaplar.length; i++) if (veri.hesaplar[i].id === id) return veri.hesaplar[i];
+    return null;
+  }
+  function aliciBul(id) {
+    var l = veri.alicilar || [];
+    for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+    return null;
+  }
+
+  /* ---------- eb gönder (gösteri) ---------- */
+  function panelAc() {
+    alici = null;
+    var kisiler = (veri.alicilar || []).filter(function (k) { return k.id !== secili.id; });
+    $('panel').innerHTML =
+      '<div class="panel-ust"><h3>eb GÖNDER</h3><button type="button" class="kapat" aria-label="Kapat">×</button></div>' +
+      '<span class="etiket">ALICI</span>' +
+      '<div class="alicilar">' + kisiler.map(function (k) {
+        return '<button type="button" class="alici" data-alici="' + kacis(k.id) + '"><img src="' + kacis(k.avatar) + '" alt=""><span>' + kacis(k.ad) + '</span></button>';
+      }).join('') + '</div>' +
+      '<span class="etiket">TUTAR</span>' +
+      '<label class="tutar"><input id="tutar" type="number" inputmode="numeric" min="1" step="1" placeholder="0" aria-label="Tutar"><span>eb</span></label>' +
+      '<div class="hizli"><button type="button" data-hizli="10">10</button><button type="button" data-hizli="50">50</button><button type="button" data-hizli="100">100</button><button type="button" data-hizli="500">500</button></div>' +
+      '<span class="etiket">AÇIKLAMA</span>' +
+      '<input class="not" id="not" maxlength="60" placeholder="Örn. iş payı, borç, bira parası">' +
+      '<div class="uyari" id="uyari" role="alert"></div>' +
+      '<button type="button" class="tus ana" id="gonder">' + IKON_GONDER + 'GÖNDER</button>';
+    $('ort').hidden = false;
+  }
+  function panelKapat() { $('ort').hidden = true; }
+
+  function gonder() {
+    var tutar = Math.floor(Number($('tutar').value));
+    var uyari = $('uyari');
+    if (!alici) { uyari.textContent = 'Önce bir alıcı seç.'; return; }
+    if (!tutar || tutar < 1) { uyari.textContent = 'Geçerli bir tutar gir.'; return; }
+    if (sayiMi(secili.bakiye) && tutar > secili.bakiye) {
+      uyari.textContent = 'Yetersiz bakiye. KROMBANK kredi vermez. Fil verir.';
+      return;
+    }
+    var k = aliciBul(alici);
+    var not = $('not').value.trim();
+    isleniyor(function () { dekont(k, tutar, not); });
+  }
+
+  function isleniyor(bitti) {
+    var adimlar = ['Şifreleniyor', 'Net üzerinden yönlendiriliyor', 'Alıcı doğrulanıyor', 'Krom kasaya yazılıyor'];
+    $('panel').innerHTML =
+      '<div class="isleniyor"><div class="halka" aria-hidden="true"></div>' +
+      '<ul class="adimlar">' + adimlar.map(function (a) { return '<li>' + a + '…</li>'; }).join('') + '</ul></div>';
+    var li = $('panel').querySelectorAll('.adimlar li'), n = 0;
+    var zaman = setInterval(function () {
+      if (n < li.length) { li[n].classList.add('oldu'); n++; return; }
+      clearInterval(zaman);
+      bitti();
+    }, 650);
+  }
+
+  function dekont(k, tutar, not) {
+    var ref = 'KB-2045-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    $('panel').innerHTML =
+      '<div class="dekont"><div class="tik" aria-hidden="true">✓</div><h4>GÖNDERİLDİ</h4>' +
+      '<div class="miktar">' + kacis(para(tutar)) + ' eb</div>' +
+      '<div class="satirlar">' +
+        '<div><span>Gönderen</span><b>' + kacis(secili.ad) + '</b></div>' +
+        '<div><span>Alıcı</span><b>' + kacis(k ? k.ad : '?') + '</b></div>' +
+        (not ? '<div><span>Açıklama</span><b>' + kacis(not) + '</b></div>' : '') +
+        '<div><span>Referans</span><b>' + ref + '</b></div>' +
+      '</div>' +
+      '<p>Bu işlem seans masasında onaylanana kadar bakiyene yansımaz. Onay merkezi: GM.</p>' +
+      '<button type="button" class="tus ana kapat-tus" onclick="document.getElementById(\'ort\').hidden=true">TAMAM</button></div>';
+  }
+
+  /* ---------- açılış ---------- */
+  fetch('/data/cuzdan.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      veri = d;
+      if (!veri.hesaplar || !veri.hesaplar.length) throw new Error('bos');
+      secili = bul(hafizaOku()) || veri.hesaplar[0];
+      ciz();
+    })
+    .catch(function () {
+      $('ana').innerHTML = '<div class="hata">Kasaya bağlanılamadı. Sinyal zayıf.</div>';
+    });
+})();
+</script>
+</body>
+</html>

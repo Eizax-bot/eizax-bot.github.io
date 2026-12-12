@@ -1,0 +1,40 @@
+{
+  "guncelleme": "2. seans sonu",
+  "hesaplar": [
+    {
+      "id": "aldaci", "ad": "Aldacı", "rol": "Solo", "renk": "#5aa9ff", "kart": "0666",
+      "avatar": "/bd-arsivi/img/aldaci.jpg",
+      "bakiye": 690,
+      "islemler": [
+        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": 690, "tur": "devir"}
+      ]
+    },
+    {
+      "id": "mehmet", "ad": "Mehmet", "rol": "Rockerboy", "renk": "#ffd23f", "kart": "1945",
+      "avatar": "/bd-arsivi/img/mehmet.jpg",
+      "bakiye": 520,
+      "islemler": [
+        {"tarih": "Konser gecesi", "aciklama": "Baygın bir hayranın cüzdanı (nakit)", "tutar": 10, "tur": "gelen"},
+        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": 520, "tur": "devir"}
+      ]
+    },
+    {
+      "id": "akbaba", "ad": "Akbaba", "rol": "Tech", "renk": "#9bbf6a", "kart": "🤟🤟",
+      "avatar": "/bd-arsivi/img/akbaba.jpg",
+      "bakiye": "💶💵💶",
+      "islemler": [
+        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": "💶💵💶", "tur": "devir"}
+      ]
+    }
+  ],
+  "alicilar": [
+    {"id": "aldaci", "ad": "Aldacı", "avatar": "/bd-arsivi/img/aldaci.jpg"},
+    {"id": "mehmet", "ad": "Mehmet", "avatar": "/bd-arsivi/img/mehmet.jpg"},
+    {"id": "akbaba", "ad": "Akbaba", "avatar": "/bd-arsivi/img/akbaba.jpg"},
+    {"id": "fil", "ad": "Fil", "avatar": "/bd-arsivi/img/fil.jpg"},
+    {"id": "batu", "ad": "Batu Yabanoğlu", "avatar": "/bd-arsivi/img/batu.jpg"},
+    {"id": "melda", "ad": "Melda", "avatar": "/bd-arsivi/img/melda.jpg"},
+    {"id": "caka", "ad": "Çaka Çüko", "avatar": "/bd-arsivi/img/caka.jpg"},
+    {"id": "ayhan", "ad": "Ayhan", "avatar": "/bd-arsivi/img/ayhan.jpg"}
+  ]
+}

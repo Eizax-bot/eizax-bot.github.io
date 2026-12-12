@@ -42,6 +42,8 @@ Cyberpunk RED'de herkesin cebinde bir Agent, yani akıllı telefon var. Bu proje
 - Krom Selfie (`/selfie/`): ön kamera, canlı filtreler (Neon, Glitch, Krom, Gece ve karakter filtreleri Aldacı, Akbaba, Mehmet), sürüklenip büyütülen çıkartmalar. Çıkartmalar sayfanın içinde SVG olarak çizili, karakter kafaları `bd-arsivi/img/*_kafa.png`. Fotoğraf hiçbir yere yüklenmez: her şey canvas üzerinde, indirme ya da telefonun paylaş menüsü. Agent'ın penceresi (`#pencere-cerceve`) bunun için `camera; web-share` izni taşıyor.
 - Müzik: şarkılar ve Top 10 listesi `data/muzik.json` içinde. Yeni şarkı eklemek `sarkilar` listesine bir satır eklemek demek. Liste sanatçıya göre gruplanır, her grubun başlığı sanatçı adı ve albümden gelir (aynı sanatçının şarkılarını alt alta yaz). Şu an Ateşböcekleri'nin iki şarkısı ve NEON KİRAZ'ın "Şifresi Sensin"i var. Ses ve kapak dosyaları `bd-arsivi/audio/` içinde. Çalar kodu `muzik.js`.
 
+- KROMBANK (`/krombank/`, uygulama id'si `cuzdan`): karakterlerin banka uygulaması. Parlak, kurumsal krom tarzı. Aldacı, Mehmet ve Akbaba'nın ayrı hesapları var, üstteki sekmelerden seçiliyor (son seçilen telefonda hatırlanır). Bakiyeler ve hesap dökümü `data/cuzdan.json` içinde, masadaki gerçek rakamlar: seanstan sonra her karakterin `bakiye` alanını güncelle, `islemler` listesine satır ekle (`tur`: `gelen`, `giden` ya da `devir`; liste eskiden yeniye yazılır, ekranda en yeni üstte). `guncelleme` alanı "Son güncelleme" yazısıdır. Akbaba'nın bakiyesi şaka olarak emoji (`"💶💵💶"`); sayı olmayan bakiye ve tutarlar olduğu gibi gösterilir. "eb gönder" sadece gösteri: alıcı ve tutar seçilir, animasyon ve dekont çıkar ama bakiye değişmez. Alıcı listesi `alicilar` içinde.
+
 ## Kilit ekranı
 
 - Saat ve gün gerçek zamanlı, yıl her zaman 2045.

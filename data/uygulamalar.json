@@ -12,5 +12,5 @@
   {"id": "mesajlar", "ad": "Mesajlar", "aciklama": "Karakterler arası yazışmalar", "url": null, "durum": "yakinda", "renk": "#7de0c2"},
   {"id": "muzik", "ad": "Müzik", "aciklama": "Ateşböcekleri ve şehrin listeleri", "url": "#muzik", "durum": "acik", "renk": "#ff9f1c"},
   {"id": "terminal", "ad": "Terminal", "aciklama": "...", "url": null, "durum": "yakinda", "renk": "#9d4edd"},
-  {"id": "cuzdan", "ad": "Cüzdan", "aciklama": "eb hesap dökümü", "url": null, "durum": "yakinda", "renk": "#e6e6e6"}
+  {"id": "cuzdan", "ad": "KROMBANK", "aciklama": "Banka: bakiye, hesap dökümü, eb gönder", "url": "/krombank/", "durum": "acik", "renk": "#cfd8e3"}
 ]
