@@ -1,0 +1,46 @@
+{
+  "katalog": [
+    {"id": "krom-kol", "ad": "Krom Kol (Standart)", "kategori": "Kol", "aciklama": "Tutar, kaldırır, selam verir. Kampanyalı ürün.", "fiyat": 500, "insanlik": 3, "rozet": "2. kol yarı fiyatına"},
+    {"id": "solo-kol", "ad": "Krom Kol: Solo Paketi", "kategori": "Kol", "aciklama": "Gizli bölmeli, güçlendirilmiş tutuş. Korumaların tercihi.", "fiyat": 1000, "insanlik": 4},
+    {"id": "gece-gozu", "ad": "Gece Görüşü Gözü", "kategori": "Göz", "aciklama": "Karanlık sokaklar artık gündüz gibi. Neon tabelalara direkt bakmayın.", "fiyat": 500, "insanlik": 2},
+    {"id": "refleks", "ad": "Refleks Hızlandırıcı", "kategori": "Sinir", "aciklama": "Tehlikeyi görmeden kaçarsınız. Bazen kahveyi de.", "fiyat": 1000, "insanlik": 4, "rozet": "çok satan"},
+    {"id": "ses-teli", "ad": "Ses Teli Güçlendirici", "kategori": "Boğaz", "aciklama": "Rockerboy'lara özel: kalabalığa bağırın, bardak gelmeden önce.", "fiyat": 500, "insanlik": 1},
+    {"id": "deri-zirh", "ad": "Alt Deri Zırhı", "kategori": "Gövde", "aciklama": "Kurşun mu? Gıdıklar. Bıçak mı? Biraz daha gıdıklar.", "fiyat": 1000, "insanlik": 3},
+    {"id": "noral", "ad": "Nöral Bağlantı", "kategori": "Sinir", "aciklama": "Netrunner arayüzü. Ağa bağlanın, ağ da size bağlansın.", "fiyat": 500, "insanlik": 2},
+    {"id": "toksin", "ad": "Toksin Filtresi", "kategori": "Gövde", "aciklama": "İçtiğiniz, çektiğiniz, soluduğunuz her şey… biraz daha az.", "fiyat": 500, "insanlik": 1},
+    {"id": "biyomonitor", "ad": "Biyomonitör", "kategori": "Gövde", "aciklama": "Kalbiniz durursa Hayat Hattı'na haber verir. Aboneyseniz gelirler.", "fiyat": 100, "insanlik": 1},
+    {"id": "krom-dis", "ad": "Krom Diş", "kategori": "Estetik", "aciklama": "Gülüşünüz krom gibi parlasın. Altın kaplama seçeneğiyle.", "fiyat": 100, "insanlik": 0}
+  ],
+  "taramalar": [
+    {
+      "id": "aldaci", "ad": "Aldacı", "rol": "Solo", "avatar": "/bd-arsivi/img/aldaci.jpg",
+      "implantlar": [{"bolge": "sol-kol", "ad": "Krom sibernetik sol kol"}],
+      "bulgular": [],
+      "oneri": "Yükseltme önerisi: Krom Kol: Solo Paketi. Bir kolunuz zaten krom, ikincisi yarı fiyatına."
+    },
+    {
+      "id": "mehmet", "ad": "Mehmet", "rol": "Rockerboy", "avatar": "/bd-arsivi/img/mehmet.jpg",
+      "implantlar": [],
+      "bulgular": [
+        {"bolge": "kafa", "ad": "Künt travma", "not": "Konser gecesi, cam bardak"},
+        {"bolge": "boyun", "ad": "Boğulma izleri", "not": "Konteyner önündeki kavga"},
+        {"bolge": "govde", "ad": "Yüksek uyarıcı seviyesi", "not": "Coşturucu"}
+      ],
+      "oneri": "Önerilen paket: Ses Teli Güçlendirici + Toksin Filtresi + Alt Deri Zırhı. Bardaklara karşı."
+    },
+    {
+      "id": "akbaba", "ad": "Akbaba", "rol": "Tech", "avatar": "/bd-arsivi/img/akbaba.jpg",
+      "implantlar": [{"bolge": "sol-kol", "ad": "Metal sibernetik sol kol"}],
+      "bulgular": [],
+      "oneri": "Yükseltme önerisi: Nöral Bağlantı. Konuşmanıza gerek kalmaz. Zaten konuşmuyorsunuz."
+    }
+  ],
+  "kampanyalar": [
+    {"baslik": "Bir kol al, ikincisi yarı fiyatına", "alt": "Simetri artık bir lüks değil.", "kucuk": "İkinci kol aynı kişiye takılmalıdır. Üç kollu müşterilerimizle ayrıca görüşülür.", "vurgu": true},
+    {"baslik": "12 ay taksit, sıfır faiz*", "alt": "Bugün takın, ödemeyi kolunuz düşünsün.", "kucuk": "Taksit gecikirse implant iade alınır. Nasıl alınacağını sormayın."},
+    {"baslik": "Eski kolunu getir, 50 eb indirim", "alt": "Organik ya da krom, fark etmez.", "kucuk": "Organik kollar geri dönüşüme gider. Nereye gittiğini sormayın."},
+    {"baslik": "Krom Sadakat Kartı", "alt": "Her 5. implantta randevu ücreti bizden.", "kucuk": "İnsanlık puanınız sıfıra düşerse kartınız iptal edilir. Siz de."},
+    {"baslik": "Hayat Hattı abonelerine %10", "alt": "Sizi getirsinler, biz yenileyelim.", "kucuk": "Bronz üyeler indirimden yararlanamaz. Bronz üyeler genelde gelemez de."}
+  ],
+  "saatler": ["09:00", "11:30", "14:00", "16:30", "23:00"]
+}

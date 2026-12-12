@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krom Klinik // Lisanslı sibernetik merkezi</title>
+<meta name="theme-color" content="#eef3f7">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Krom Klinik: parlak, pahalı, steril sibernetik merkezi. Veriler data/krom-klinik.json'da.
+   Kanon: CityNet kanon.md "CC-TV ve reklamlar". Vücut taramasında sadece kanonda geçen sibernetikler ve olaylar var. */
+:root{
+  --zemin:#eef3f7;--kart:#ffffff;--yazi:#0f1d2b;--soluk:#6b7c8c;--cizgi:#d6e1ea;
+  --buz:#7fdcff;--buz-koyu:#1d8fc0;--amber:#ff9f1c;--kirmizi:#e5484d;
+  --krom:linear-gradient(135deg,#ffffff 0%,#b9c4cf 22%,#f4f7fa 40%,#8d99a6 58%,#e4eaf0 76%,#a3aebb 100%);
+  --baslik:"Syncopate",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(90% 40% at 50% 0,#ffffff,transparent 70%),var(--zemin);color:var(--yazi);font:400 15px/1.5 "IBM Plex Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,select{font:inherit;color:inherit}
+.sar{max-width:520px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+
+/* Başlık */
+.ust{display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 0 12px}
+.ust img{width:46px;height:46px;border-radius:13px;box-shadow:0 6px 16px -8px rgba(15,29,43,.6),0 0 0 1px rgba(15,29,43,.08)}
+.ust b{display:block;font:700 15px/1 var(--baslik);letter-spacing:.12em}
+.ust small{display:block;margin-top:5px;font:11px/1 var(--mono);color:var(--soluk);letter-spacing:.06em}
+.acik{margin-left:auto;white-space:nowrap;flex:none;font:10px/1 var(--mono);letter-spacing:.14em;color:var(--buz-koyu);display:flex;align-items:center;gap:6px}
+.acik::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--buz);box-shadow:0 0 8px var(--buz)}
+
+/* Sekmeler */
+.sekmeler{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;margin:4px -4px 16px;border-radius:16px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--cizgi),0 8px 20px -14px rgba(15,29,43,.5)}
+.sekme{padding:10px 4px;border:0;border-radius:11px;background:none;font:600 12.5px/1 "IBM Plex Sans",sans-serif;color:var(--soluk);cursor:pointer}
+.sekme.secili{background:var(--yazi);color:#fff;box-shadow:0 4px 12px -6px rgba(15,29,43,.8)}
+.bolum[hidden]{display:none}
+h2{margin:0 0 4px;font:700 13px/1.2 var(--baslik);letter-spacing:.12em}
+.aciklama{margin:0 0 14px;font-size:13px;color:var(--soluk)}
+
+/* Katalog */
+.filtre{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.filtre::-webkit-scrollbar{display:none}
+.cip{flex:none;padding:7px 13px;border:1px solid var(--cizgi);border-radius:30px;background:var(--kart);font-size:12.5px;cursor:pointer;color:var(--soluk)}
+.cip.secili{border-color:var(--yazi);color:var(--yazi);font-weight:600}
+.urunler{display:grid;gap:10px}
+.urun{position:relative;padding:15px 15px 13px;border-radius:16px;background:var(--kart);box-shadow:0 0 0 1px var(--cizgi),0 10px 24px -20px rgba(15,29,43,.7)}
+.urun .ust-satir{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.urun h3{margin:0;font-size:15.5px;font-weight:600}
+.etiket{display:inline-block;margin-top:4px;font:10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--buz-koyu)}
+.fiyat{font:700 14px/1 var(--baslik);white-space:nowrap}
+.fiyat small{font:500 11px var(--mono);color:var(--soluk);margin-left:3px}
+.urun p{margin:8px 0 10px;font-size:13.5px;color:#3a4a59}
+.alt-satir{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.insanlik{font:11px/1 var(--mono);color:var(--soluk)}
+.insanlik i{display:inline-block;width:8px;height:8px;margin-left:3px;border-radius:50%;background:var(--cizgi);vertical-align:-1px}
+.insanlik i.dolu{background:var(--kirmizi)}
+.rozet{position:absolute;top:-8px;right:14px;padding:4px 9px;border-radius:20px;background:var(--krom);font:600 10.5px/1 var(--mono);letter-spacing:.04em;box-shadow:0 0 0 1px rgba(15,29,43,.12),0 4px 10px -4px rgba(15,29,43,.4)}
+.tus{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:0;border-radius:11px;background:var(--yazi);color:#fff;font-weight:600;font-size:13px;cursor:pointer}
+.tus.ince{background:none;color:var(--yazi);box-shadow:inset 0 0 0 1px var(--cizgi)}
+.tus.genis{width:100%;padding:15px;font-size:15px;border-radius:14px}
+.tus.krom{background:var(--krom);color:var(--yazi);box-shadow:0 0 0 1px rgba(15,29,43,.12),0 8px 18px -10px rgba(15,29,43,.6)}
+.tus:active{transform:scale(.97)}
+.tus:disabled{opacity:.4;pointer-events:none}
+
+/* Hasta seçici */
+.hastalar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.hasta{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:1px solid var(--cizgi);border-radius:14px;background:var(--kart);cursor:pointer}
+.hasta img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(.7);transition:filter .2s}
+.hasta span{font-size:13px;font-weight:600}
+.hasta small{font:10px/1 var(--mono);color:var(--soluk);letter-spacing:.08em;text-transform:uppercase}
+.hasta.secili{border-color:var(--buz-koyu);box-shadow:0 0 0 2px rgba(127,220,255,.55)}
+.hasta.secili img{filter:none}
+
+/* Tarama */
+.tarama{position:relative;display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
+.govde-kutu{position:relative;padding:10px 6px;border-radius:18px;background:linear-gradient(180deg,#0f1d2b,#17293b);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(127,220,255,.25)}
+.govde-kutu svg{display:block;width:100%;height:auto}
+.govde-kutu .izgara{position:absolute;inset:0;background:linear-gradient(rgba(127,220,255,.07) 1px,transparent 1px) 0 0/100% 14px,linear-gradient(90deg,rgba(127,220,255,.07) 1px,transparent 1px) 0 0/14px 100%;pointer-events:none}
+.bolge{fill:rgba(127,220,255,.07);stroke:rgba(127,220,255,.45);stroke-width:1.2;transition:fill .4s,stroke .4s}
+.tamam .bolge.implant{fill:rgba(127,220,255,.55);stroke:#bff0ff;filter:drop-shadow(0 0 5px #7fdcff);animation:nabiz 1.8s ease-in-out infinite}
+.tamam .bolge.bulgu{fill:rgba(255,159,28,.5);stroke:#ffd08a;filter:drop-shadow(0 0 5px #ff9f1c);animation:nabiz 1.2s ease-in-out infinite}
+@keyframes nabiz{50%{opacity:.6}}
+.yon{fill:rgba(191,240,255,.55);font:7px var(--mono);letter-spacing:.1em}
+.cizgi-tara{position:absolute;left:0;right:0;top:-20%;height:18%;background:linear-gradient(180deg,transparent,rgba(127,220,255,.5) 70%,#bff0ff 72%,transparent 74%);animation:tara 1.5s ease-in-out forwards;pointer-events:none}
+@keyframes tara{to{top:105%}}
+.durum{font:11px/1.4 var(--mono);letter-spacing:.08em;color:var(--buz-koyu);margin-bottom:8px}
+.sonuc h4{margin:12px 0 6px;font:10.5px/1 var(--mono);letter-spacing:.16em;color:var(--soluk)}
+.sonuc h4:first-child{margin-top:0}
+.kalem{padding:9px 11px;margin-bottom:6px;border-radius:11px;background:var(--kart);box-shadow:0 0 0 1px var(--cizgi);font-size:13px}
+.kalem b{display:block;font-weight:600}
+.kalem small{font:11px/1.3 var(--mono);color:var(--soluk)}
+.kalem.implant{border-left:3px solid var(--buz-koyu)}
+.kalem.bulgu{border-left:3px solid var(--amber)}
+.kalem.bos{color:var(--soluk);font:12px var(--mono)}
+.oneri{margin-top:12px;padding:12px 13px;border-radius:14px;background:var(--krom);font-size:13px;box-shadow:0 0 0 1px rgba(15,29,43,.1)}
+.oneri b{display:block;font:700 10px/1 var(--baslik);letter-spacing:.14em;margin-bottom:6px}
+.sonuc{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.sonuc.goster{opacity:1;transform:none}
+
+/* Randevu */
+.alan{margin-bottom:16px}
+.alan > label,.alan > span{display:block;margin-bottom:7px;font:10.5px/1 var(--mono);letter-spacing:.16em;color:var(--soluk)}
+select{width:100%;padding:13px 12px;border:1px solid var(--cizgi);border-radius:13px;background:var(--kart);font-size:14.5px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soluk) 50%),linear-gradient(135deg,var(--soluk) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.gunler{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.gunler::-webkit-scrollbar{display:none}
+.gun{flex:none;width:62px;padding:9px 4px;border:1px solid var(--cizgi);border-radius:13px;background:var(--kart);text-align:center;cursor:pointer}
+.gun small{display:block;font:10px/1 var(--mono);color:var(--soluk);letter-spacing:.08em;text-transform:uppercase}
+.gun b{display:block;margin:5px 0 3px;font:700 17px/1 var(--baslik)}
+.gun span{font:10px/1 var(--mono);color:var(--soluk)}
+.gun.secili{background:var(--yazi);border-color:var(--yazi);color:#fff}
+.gun.secili small,.gun.secili span{color:#b8c7d4}
+.saatler{display:flex;flex-wrap:wrap;gap:7px}
+.saat{padding:9px 13px;border:1px solid var(--cizgi);border-radius:11px;background:var(--kart);font:500 13px var(--mono);cursor:pointer}
+.saat.secili{background:var(--yazi);border-color:var(--yazi);color:#fff}
+.ozet{margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:var(--kart);box-shadow:0 0 0 1px var(--cizgi);font:12.5px/1.9 var(--mono)}
+.ozet div{display:flex;justify-content:space-between;gap:10px}
+.ozet span{color:var(--soluk)}
+
+.ort{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,29,43,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.ort[hidden]{display:none}
+.pencere{width:100%;max-width:400px;padding:24px 20px 20px;border-radius:22px;background:var(--kart);text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:belir .25s ease-out}
+@keyframes belir{from{transform:scale(.94);opacity:0}}
+.halka{width:84px;height:84px;margin:4px auto 18px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 35%,var(--buz) 60%,var(--yazi) 75%,transparent 85%);-webkit-mask:radial-gradient(circle,transparent 57%,#000 59%);mask:radial-gradient(circle,transparent 57%,#000 59%);animation:don .9s linear infinite}
+@keyframes don{to{transform:rotate(1turn)}}
+.adimlar{list-style:none;margin:0;padding:0;font:12.5px/2 var(--mono);color:var(--soluk)}
+.adimlar li{opacity:.3;transition:opacity .3s}
+.adimlar li.oldu{opacity:1;color:var(--yazi)}
+.adimlar li.oldu::after{content:"  ✓";color:var(--buz-koyu)}
+.onay-isaret{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--krom);font-size:28px;box-shadow:0 0 0 1px rgba(15,29,43,.12),0 0 22px -4px var(--buz)}
+.pencere h3{margin:0 0 4px;font:700 14px/1.2 var(--baslik);letter-spacing:.12em}
+.pencere .no{font:12px var(--mono);color:var(--soluk)}
+.pencere .ozet{text-align:left;margin-top:14px}
+.notlar{margin:12px 0 16px;padding:0;list-style:none;text-align:left;font-size:12.5px;color:#3a4a59}
+.notlar li{padding:4px 0 4px 18px;position:relative}
+.notlar li::before{content:"✦";position:absolute;left:0;color:var(--buz-koyu)}
+.gosterim{margin:0 0 14px;font:10.5px/1.5 var(--mono);color:var(--soluk)}
+
+/* Kampanyalar */
+.kampanyalar{display:grid;gap:10px}
+.kampanya{padding:16px 16px 14px;border-radius:18px;background:var(--kart);box-shadow:0 0 0 1px var(--cizgi)}
+.kampanya h3{margin:0 0 4px;font-size:16px;font-weight:600}
+.kampanya p{margin:0;font-size:13.5px;color:#3a4a59}
+.kampanya small{display:block;margin-top:10px;font:10.5px/1.5 var(--mono);color:var(--soluk)}
+.kampanya.vurgu{background:var(--krom);box-shadow:0 0 0 1px rgba(15,29,43,.12),0 14px 30px -18px rgba(15,29,43,.7)}
+.kampanya.vurgu h3{font:700 16px/1.35 var(--baslik);letter-spacing:.04em;text-transform:uppercase}
+.kampanya.vurgu p,.kampanya.vurgu small{color:#2a3a49}
+
+.dipnot{margin:26px 6px 0;font:10.5px/1.6 var(--mono);color:#8796a4;text-align:center}
+.hata{padding:60px 20px;text-align:center;font:13px var(--mono);color:var(--soluk)}
+</style>
+</head>
+<body>
+<div class="sar">
+  <header class="ust">
+    <img src="logo.jpg" alt="">
+    <div><b>KROM KLİNİK</b><small>Lisanslı sibernetik merkezi</small></div>
+    <span class="acik">AÇIK · 7/24</span>
+  </header>
+
+  <nav class="sekmeler" aria-label="Bölümler">
+    <button type="button" class="sekme secili" data-sekme="katalog">Katalog</button>
+    <button type="button" class="sekme" data-sekme="tarama">Tarama</button>
+    <button type="button" class="sekme" data-sekme="randevu">Randevu</button>
+    <button type="button" class="sekme" data-sekme="kampanya">Kampanya</button>
+  </nav>
+
+  <main id="ana"><div class="hata">Klinik sistemine bağlanılıyor…</div></main>
+
+  <p class="dipnot">Krom Klinik, Constant City Sağlık Kooperatifi üyesi değildir. İnsanlık kaybı garanti kapsamında değildir. Fiyatlara anestezi dahil değildir.</p>
+</div>
+
+<div class="ort" id="ort" hidden><div class="pencere" id="pencere" role="dialog" aria-modal="true"></div></div>
+
+<script>
+(function () {
+  'use strict';
+  var veri = null;
+  var durum = { sekme: 'katalog', filtre: 'Hepsi', taranan: null, hasta: null, islem: null, gun: null, saat: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var BOLGE_AD = { 'kafa': 'Kafa', 'gozler': 'Gözler', 'boyun': 'Boyun', 'govde': 'Gövde', 'sol-kol': 'Sol kol', 'sag-kol': 'Sağ kol', 'bacaklar': 'Bacaklar' };
+  var GUNLER = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+  var AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+
+  function kacis(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function para(n) { return Number(n).toLocaleString('tr-TR'); }
+  function urunBul(id) { for (var i = 0; i < veri.katalog.length; i++) if (veri.katalog[i].id === id) return veri.katalog[i]; return null; }
+  function hastaBul(id) { for (var i = 0; i < veri.taramalar.length; i++) if (veri.taramalar[i].id === id) return veri.taramalar[i]; return null; }
+
+  /* ---------- sekmeler ---------- */
+  function ciz() {
+    var b = document.querySelectorAll('.sekme');
+    for (var i = 0; i < b.length; i++) b[i].classList.toggle('secili', b[i].getAttribute('data-sekme') === durum.sekme);
+    var html = { katalog: katalogHTML, tarama: taramaHTML, randevu: randevuHTML, kampanya: kampanyaHTML }[durum.sekme]();
+    $('ana').innerHTML = html;
+    if (durum.sekme === 'tarama' && durum.taranan) taramayiBaslat();
+  }
+
+  /* ---------- katalog ---------- */
+  function katalogHTML() {
+    var kategoriler = ['Hepsi'];
+    veri.katalog.forEach(function (u) { if (kategoriler.indexOf(u.kategori) < 0) kategoriler.push(u.kategori); });
+    var liste = veri.katalog.filter(function (u) { return durum.filtre === 'Hepsi' || u.kategori === durum.filtre; });
+    return '<h2>SİBERNETİK KATALOĞU</h2><p class="aciklama">Size yakışan krom, steril salonlarımızda takılır.</p>' +
+      '<div class="filtre">' + kategoriler.map(function (k) {
+        return '<button type="button" class="cip' + (k === durum.filtre ? ' secili' : '') + '" data-filtre="' + kacis(k) + '">' + kacis(k) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="urunler">' + liste.map(function (u) {
+        var nokta = '';
+        for (var i = 0; i < 5; i++) nokta += '<i class="' + (i < u.insanlik ? 'dolu' : '') + '"></i>';
+        return '<article class="urun">' + (u.rozet ? '<span class="rozet">' + kacis(u.rozet) + '</span>' : '') +
+          '<div class="ust-satir"><div><h3>' + kacis(u.ad) + '</h3><span class="etiket">' + kacis(u.kategori) + '</span></div>' +
+          '<div class="fiyat">' + para(u.fiyat) + '<small>eb</small></div></div>' +
+          '<p>' + kacis(u.aciklama) + '</p>' +
+          '<div class="alt-satir"><span class="insanlik" title="İnsanlık kaybı">İnsanlık kaybı' + nokta + '</span>' +
+          '<button type="button" class="tus ince" data-randevu="' + kacis(u.id) + '">Randevu al</button></div></article>';
+      }).join('') + '</div>';
+  }
+
+  /* ---------- tarama ---------- */
+  function hastaSecici(secili, attr) {
+    return '<div class="hastalar">' + veri.taramalar.map(function (h) {
+      return '<button type="button" class="hasta' + (h.id === secili ? ' secili' : '') + '" ' + attr + '="' + kacis(h.id) + '">' +
+        '<img src="' + kacis(h.avatar) + '" alt=""><span>' + kacis(h.ad) + '</span><small>' + kacis(h.rol) + '</small></button>';
+    }).join('') + '</div>';
+  }
+
+  function govdeSVG(h) {
+    var sinif = {};
+    (h.implantlar || []).forEach(function (x) { sinif[x.bolge] = 'implant'; });
+    (h.bulgular || []).forEach(function (x) { if (!sinif[x.bolge]) sinif[x.bolge] = 'bulgu'; });
+    function b(ad) { return 'class="bolge ' + (sinif[ad] || '') + '"'; }
+    // İzleyiciye bakan figür: karakterin sol kolu ekranın sağında.
+    return '<svg viewBox="0 0 200 372" aria-hidden="true">' +
+      '<circle ' + b('kafa') + ' cx="100" cy="40" r="25"/>' +
+      '<ellipse ' + b('gozler') + ' cx="91" cy="38" rx="4" ry="2.6"/><ellipse ' + b('gozler') + ' cx="109" cy="38" rx="4" ry="2.6"/>' +
+      '<rect ' + b('boyun') + ' x="91" y="64" width="18" height="15" rx="5"/>' +
+      '<path ' + b('govde') + ' d="M64 84 Q100 74 136 84 L141 192 Q100 204 59 192 Z"/>' +
+      '<path ' + b('sag-kol') + ' d="M61 86 Q46 90 43 112 L31 198 Q30 208 40 208 L47 208 L58 120 Z"/>' +
+      '<path ' + b('sol-kol') + ' d="M139 86 Q154 90 157 112 L169 198 Q170 208 160 208 L153 208 L142 120 Z"/>' +
+      '<g ' + b('bacaklar') + '><path d="M64 194 L62 344 Q62 354 72 354 L88 354 L98 202 Z"/><path d="M136 194 L138 344 Q138 354 128 354 L112 354 L102 202 Z"/></g>' +
+      '<text class="yon" x="38" y="226" text-anchor="middle">SAĞ</text><text class="yon" x="162" y="226" text-anchor="middle">SOL</text>' +
+      '</svg>';
+  }
+
+  function taramaHTML() {
+    var h = durum.taranan ? hastaBul(durum.taranan) : null;
+    var ust = '<h2>VÜCUT TARAMA</h2><p class="aciklama">Hasta seçin. Takılı sibernetikler ve bulgular saniyeler içinde.</p>' + hastaSecici(durum.taranan, 'data-tara');
+    if (!h) return ust + '<div class="kalem bos">Taramak için bir hasta seçin.</div>';
+    var imp = (h.implantlar || []).map(function (x) {
+      return '<div class="kalem implant"><b>' + kacis(x.ad) + '</b><small>' + kacis(BOLGE_AD[x.bolge] || x.bolge) + '</small></div>';
+    }).join('') || '<div class="kalem bos">Kayıtlı implant yok.</div>';
+    var bul = (h.bulgular || []).map(function (x) {
+      return '<div class="kalem bulgu"><b>' + kacis(x.ad) + '</b><small>' + kacis(BOLGE_AD[x.bolge] || x.bolge) + (x.not ? ' · ' + kacis(x.not) : '') + '</small></div>';
+    }).join('') || '<div class="kalem bos">Bulgu yok. Şimdilik.</div>';
+    return ust +
+      '<div class="tarama"><div class="govde-kutu" id="govde-kutu"><div class="izgara"></div>' + govdeSVG(h) + '<div class="cizgi-tara"></div></div>' +
+      '<div><div class="durum" id="tara-durum">TARANIYOR…</div><div class="sonuc" id="sonuc">' +
+        '<h4>İMPLANTLAR</h4>' + imp + '<h4>BULGULAR</h4>' + bul +
+        (h.oneri ? '<div class="oneri"><b>KLİNİK ÖNERİSİ</b>' + kacis(h.oneri) + '</div>' : '') +
+      '</div></div></div>';
+  }
+
+  var taraZaman;
+  function taramayiBaslat() {
+    clearTimeout(taraZaman);
+    taraZaman = setTimeout(function () {
+      var k = $('govde-kutu'), s = $('sonuc'), d = $('tara-durum');
+      if (!k) return;
+      k.classList.add('tamam');
+      if (s) s.classList.add('goster');
+      if (d) d.textContent = 'TARAMA TAMAMLANDI ✓';
+    }, 1500);
+  }
+
+  /* ---------- randevu ---------- */
+  function gunListesi() {
+    var l = [], bugun = new Date();
+    for (var i = 1; i <= 7; i++) {
+      var g = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() + i);
+      l.push({ id: g.getMonth() + '-' + g.getDate(), gunAd: GUNLER[g.getDay()], sayi: g.getDate(), ay: AYLAR[g.getMonth()] });
+    }
+    return l;
+  }
+  function gunYazi(id) {
+    var g = gunListesi().filter(function (x) { return x.id === id; })[0];
+    return g ? g.gunAd + ' ' + g.sayi + ' ' + g.ay + ' 2045' : '';
+  }
+
+  function randevuHTML() {
+    var u = durum.islem ? urunBul(durum.islem) : null;
+    var h = durum.hasta ? hastaBul(durum.hasta) : null;
+    var hazir = u && h && durum.gun && durum.saat;
+    return '<h2>RANDEVU AL</h2><p class="aciklama">Ameliyat salonlarımız gece de açık. Krom beklemez.</p>' +
+      '<div class="alan"><span>HASTA</span>' + hastaSecici(durum.hasta, 'data-hasta') + '</div>' +
+      '<div class="alan"><label for="islem">İŞLEM</label><select id="islem"><option value="">İşlem seçin</option>' +
+        veri.katalog.map(function (x) {
+          return '<option value="' + kacis(x.id) + '"' + (x.id === durum.islem ? ' selected' : '') + '>' + kacis(x.ad) + ' · ' + para(x.fiyat) + ' eb</option>';
+        }).join('') + '</select></div>' +
+      '<div class="alan"><span>GÜN</span><div class="gunler">' + gunListesi().map(function (g) {
+        return '<button type="button" class="gun' + (g.id === durum.gun ? ' secili' : '') + '" data-gun="' + g.id + '"><small>' + g.gunAd + '</small><b>' + g.sayi + '</b><span>' + g.ay + '</span></button>';
+      }).join('') + '</div></div>' +
+      '<div class="alan"><span>SAAT</span><div class="saatler">' + (veri.saatler || []).map(function (s) {
+        return '<button type="button" class="saat' + (s === durum.saat ? ' secili' : '') + '" data-saat="' + kacis(s) + '">' + kacis(s) + (s === '23:00' ? ' · gece' : '') + '</button>';
+      }).join('') + '</div></div>' +
+      (hazir ? '<div class="ozet">' +
+        '<div><span>Hasta</span><b>' + kacis(h.ad) + '</b></div>' +
+        '<div><span>İşlem</span><b>' + kacis(u.ad) + '</b></div>' +
+        '<div><span>Tarih</span><b>' + kacis(gunYazi(durum.gun)) + ', ' + kacis(durum.saat) + '</b></div>' +
+        '<div><span>Tutar</span><b>' + para(u.fiyat) + ' eb</b></div></div>' : '') +
+      '<button type="button" class="tus genis krom" id="onayla"' + (hazir ? '' : ' disabled') + '>Randevuyu onayla</button>';
+  }
+
+  function onayla() {
+    var u = urunBul(durum.islem), h = hastaBul(durum.hasta);
+    if (!u || !h || !durum.gun || !durum.saat) return;
+    var adimlar = ['Hasta kaydı oluşturuluyor', 'Sigorta kontrol ediliyor', 'Krom hazırlanıyor', 'Cerrah uyandırılıyor'];
+    $('pencere').innerHTML = '<div class="halka" aria-hidden="true"></div><ul class="adimlar">' +
+      adimlar.map(function (a) { return '<li>' + a + '…</li>'; }).join('') + '</ul>';
+    $('ort').hidden = false;
+    var li = $('pencere').querySelectorAll('.adimlar li'), n = 0;
+    var z = setInterval(function () {
+      if (n < li.length) { li[n].classList.add('oldu'); n++; return; }
+      clearInterval(z);
+      var no = 'KK-' + Math.floor(1000 + Math.random() * 9000);
+      $('pencere').innerHTML = '<div class="onay-isaret" aria-hidden="true">🦾</div><h3>RANDEVUNUZ ALINDI</h3><div class="no">Randevu no: ' + no + '</div>' +
+        '<div class="ozet"><div><span>Hasta</span><b>' + kacis(h.ad) + '</b></div><div><span>İşlem</span><b>' + kacis(u.ad) + '</b></div>' +
+        '<div><span>Tarih</span><b>' + kacis(gunYazi(durum.gun)) + ', ' + kacis(durum.saat) + '</b></div><div><span>Tutar</span><b>' + para(u.fiyat) + ' eb</b></div></div>' +
+        '<ul class="notlar"><li>Ameliyattan 6 saat önce bir şey yemeyin.</li><li>Vasiyetinizi güncelleyin. Sadece prosedür gereği.</li><li>Hayat Hattı aboneliğiniz varsa yanınızda getirin. Yoksa da getirin.</li></ul>' +
+        '<p class="gosterim">Gösterimliktir: ameliyat masada GM onayıyla yapılır, bakiye değişmez.</p>' +
+        '<button type="button" class="tus genis" id="kapat">Tamam</button>';
+    }, 650);
+  }
+
+  /* ---------- kampanyalar ---------- */
+  function kampanyaHTML() {
+    return '<h2>KAMPANYALAR</h2><p class="aciklama">Bu ay krom, geçen aydan daha parlak.</p>' +
+      '<div class="kampanyalar">' + (veri.kampanyalar || []).map(function (k) {
+        return '<article class="kampanya' + (k.vurgu ? ' vurgu' : '') + '"><h3>' + kacis(k.baslik) + '</h3><p>' + kacis(k.alt) + '</p>' +
+          (k.kucuk ? '<small>*' + kacis(k.kucuk) + '</small>' : '') + '</article>';
+      }).join('') + '</div>';
+  }
+
+  /* ---------- dokunmalar ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target, el;
+    if ((el = t.closest('[data-sekme]'))) { durum.sekme = el.getAttribute('data-sekme'); ciz(); window.scrollTo(0, 0); return; }
+    if ((el = t.closest('[data-filtre]'))) { durum.filtre = el.getAttribute('data-filtre'); ciz(); return; }
+    if ((el = t.closest('[data-randevu]'))) { durum.islem = el.getAttribute('data-randevu'); durum.sekme = 'randevu'; ciz(); window.scrollTo(0, 0); return; }
+    if ((el = t.closest('[data-tara]'))) { durum.taranan = el.getAttribute('data-tara'); ciz(); return; }
+    if ((el = t.closest('[data-hasta]'))) { durum.hasta = el.getAttribute('data-hasta'); ciz(); return; }
+    if ((el = t.closest('[data-gun]'))) { durum.gun = el.getAttribute('data-gun'); ciz(); return; }
+    if ((el = t.closest('[data-saat]'))) { durum.saat = el.getAttribute('data-saat'); ciz(); return; }
+    if (t.closest('#onayla')) { onayla(); return; }
+    if (t.closest('#kapat')) { $('ort').hidden = true; durum.gun = null; durum.saat = null; ciz(); return; }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'islem') { durum.islem = e.target.value || null; ciz(); }
+  });
+
+  /* ---------- açılış ---------- */
+  fetch('/data/krom-klinik.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { veri = d; ciz(); })
+    .catch(function () { $('ana').innerHTML = '<div class="hata">Klinik sistemine ulaşılamadı. Lütfen kanamanızı kendiniz durdurun.</div>'; });
+})();
+</script>
+</body>
+</html>

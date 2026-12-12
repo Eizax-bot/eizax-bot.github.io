@@ -43,6 +43,12 @@ Cyberpunk RED'de herkesin cebinde bir Agent, yani akıllı telefon var. Bu proje
 - Müzik: şarkılar ve Top 10 listesi `data/muzik.json` içinde. Yeni şarkı eklemek `sarkilar` listesine bir satır eklemek demek. Liste sanatçıya göre gruplanır, her grubun başlığı sanatçı adı ve albümden gelir (aynı sanatçının şarkılarını alt alta yaz). Şu an Ateşböcekleri'nin iki şarkısı ve NEON KİRAZ'ın "Şifresi Sensin"i var. Ses ve kapak dosyaları `bd-arsivi/audio/` içinde. Çalar kodu `muzik.js`.
 
 - KROMBANK (`/krombank/`, uygulama id'si `cuzdan`): karakterlerin banka uygulaması. Parlak, kurumsal krom tarzı. Aldacı, Mehmet ve Akbaba'nın ayrı hesapları var, üstteki sekmelerden seçiliyor (son seçilen telefonda hatırlanır). Bakiyeler ve hesap dökümü `data/cuzdan.json` içinde, masadaki gerçek rakamlar: seanstan sonra her karakterin `bakiye` alanını güncelle, `islemler` listesine satır ekle (`tur`: `gelen`, `giden` ya da `devir`; liste eskiden yeniye yazılır, ekranda en yeni üstte). `guncelleme` alanı "Son güncelleme" yazısıdır. Akbaba'nın bakiyesi şaka olarak emoji (`"💶💵💶"`); sayı olmayan bakiye ve tutarlar olduğu gibi gösterilir. "eb gönder" sadece gösteri: alıcı ve tutar seçilir, animasyon ve dekont çıkar ama bakiye değişmez. Alıcı listesi `alicilar` içinde.
+- Krom Klinik (`/krom-klinik/`): CityNet'teki sibernetik markası Krom Klinik'in uygulaması. Açık, steril tema (buz mavisi ve krom), logo `krom-klinik/logo.jpg`. Dört sekme: Katalog, Tarama, Randevu, Kampanya. Veriler `data/krom-klinik.json` içinde:
+  - `katalog`: ürünler (`fiyat` eb, `insanlik` 0-5 nokta, isteğe bağlı `rozet`).
+  - `taramalar`: her karakterin vücut taraması. `implantlar` ve `bulgular` satırlarında `bolge`: `kafa`, `gozler`, `boyun`, `govde`, `sol-kol`, `sag-kol`, `bacaklar`. Sadece kanonda geçen ya da masada söylenen şeyleri yaz (şu an: Aldacı ve Akbaba'nın sol kolu, Mehmet'in bardak, boğulma ve coşturucu bulguları). `oneri` klinik satış önerisidir, uydurma serbest.
+  - `kampanyalar` ve `saatler` (randevu saatleri).
+  - Randevu gösterimliktir: onay animasyonu ve randevu kartı çıkar, hiçbir şey kaydedilmez, bakiye değişmez.
+- Kilit ekranındaki bildirimlerde CityNet gibi sadece saat görünür (`zaman` içindeki gün kısmı şimdilik gösterilmez).
 
 ## Kilit ekranı
 

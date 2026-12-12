@@ -92,6 +92,12 @@
       var gonderiler = sonuc[0], hesaplar = {};
       sonuc[1].forEach(function (h) { hesaplar[h.id] = h; });
       var son = gonderiler.slice(-3).reverse();
+      // CityNet gibi sadece saat (gün bilgisi şimdilik gösterilmiyor)
+      var saatAl = function (z) {
+        var m = String(z || '').match(/(\d{1,2})[:.](\d{2})/);
+        if (m) return (m[1].length < 2 ? '0' : '') + m[1] + ':' + m[2];
+        return /gece yar[ıi]s[ıi]/i.test(String(z || '')) ? '00:00' : '';
+      };
       if (!son.length) { liste.innerHTML = '<div class="bildirim bos">Yeni bildirim yok.</div>'; return; }
       liste.innerHTML = son.map(function (g) {
         var h = hesaplar[g.hesap] || { id: g.hesap, ad: g.hesap };
@@ -100,7 +106,7 @@
           avatarHTML(h, 'avatar') +
           '<div class="bildirim-govde">' +
             '<div class="bildirim-ust"><span class="bildirim-ad">' + kacis(h.ad) + (h.dogrulanmis ? ' <span class="tik">✔</span>' : '') + '</span>' +
-            '<span class="bildirim-zaman">' + kacis(g.zaman || '') + '</span></div>' +
+            '<span class="bildirim-zaman">' + kacis(saatAl(g.zaman)) + '</span></div>' +
             '<div class="bildirim-uygulama">CITYNET · @' + kacis(h.kullanici || h.id) + '</div>' +
             '<div class="bildirim-metin">' + kacis(metin) + '</div>' +
           '</div></a>';
@@ -357,6 +363,7 @@
     'harita': S('<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'),
     'muzik': S('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
     'terminal': S('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/>'),
+    'krom-klinik': S('<path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/><path d="M12 7.5v2M12 14.5v2M7.5 12h2M14.5 12h2" stroke-width="1.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>'),
     'cuzdan': S('<path d="M4 7h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h2"/>'),
     'kilit': S('<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/>')
   };

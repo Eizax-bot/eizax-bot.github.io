@@ -11,5 +11,6 @@
   {"id": "harita", "ad": "Harita", "aciklama": "Constant City'de gidilen yerler", "url": null, "durum": "yakinda", "renk": "#3be8b0"},
   {"id": "muzik", "ad": "Müzik", "aciklama": "Ateşböcekleri ve şehrin listeleri", "url": "#muzik", "durum": "acik", "renk": "#ff9f1c"},
   {"id": "terminal", "ad": "Terminal", "aciklama": "...", "url": null, "durum": "yakinda", "renk": "#9d4edd"},
+  {"id": "krom-klinik", "ad": "Krom Klinik", "aciklama": "Sibernetik kataloğu, vücut tarama, randevu, kampanyalar", "url": "/krom-klinik/", "durum": "acik", "renk": "#7fdcff"},
   {"id": "cuzdan", "ad": "KROMBANK", "aciklama": "Banka: bakiye, hesap dökümü, eb gönder", "url": "/krombank/", "durum": "acik", "renk": "#cfd8e3"}
 ]
