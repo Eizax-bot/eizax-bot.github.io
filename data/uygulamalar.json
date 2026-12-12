@@ -9,7 +9,6 @@
   {"id": "rap", "ad": "Rap Düellosu", "aciklama": "Mor Minder'a karşı Pirana rap kapışması", "url": "/rap/", "durum": "acik", "renk": "#b04dff"},
   {"id": "selfie", "ad": "Krom Selfie", "aciklama": "Ön kamera, krom çıkartmalar ve karakter filtreleri", "url": "/selfie/", "durum": "acik", "renk": "#22e3f0"},
   {"id": "harita", "ad": "Harita", "aciklama": "Constant City'de gidilen yerler", "url": null, "durum": "yakinda", "renk": "#3be8b0"},
-  {"id": "mesajlar", "ad": "Mesajlar", "aciklama": "Karakterler arası yazışmalar", "url": null, "durum": "yakinda", "renk": "#7de0c2"},
   {"id": "muzik", "ad": "Müzik", "aciklama": "Ateşböcekleri ve şehrin listeleri", "url": "#muzik", "durum": "acik", "renk": "#ff9f1c"},
   {"id": "terminal", "ad": "Terminal", "aciklama": "...", "url": null, "durum": "yakinda", "renk": "#9d4edd"},
   {"id": "cuzdan", "ad": "KROMBANK", "aciklama": "Banka: bakiye, hesap dökümü, eb gönder", "url": "/krombank/", "durum": "acik", "renk": "#cfd8e3"}
