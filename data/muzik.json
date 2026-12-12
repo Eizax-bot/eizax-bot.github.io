@@ -2,7 +2,8 @@
   "sarkilar": [
     {"id": "only-fire-remains", "ad": "Only Fire Remains", "sanatci": "Ateşböcekleri", "album": "Kül ve Neon", "ses": "/bd-arsivi/audio/only-fire-remains.mp3", "kapak": "/bd-arsivi/audio/only-fire-remains.jpg"},
     {"id": "a-vow-written-in-ash", "ad": "A Vow Written in Ash", "sanatci": "Ateşböcekleri", "album": "Kül ve Neon", "ses": "/bd-arsivi/audio/a-vow-written-in-ash.mp3", "kapak": "/bd-arsivi/audio/a-vow-written-in-ash.jpg"},
-    {"id": "sifresi-sensin", "ad": "Şifresi Sensin", "sanatci": "NEON KİRAZ", "album": "Şifresi Sensin (Single)", "ses": "/bd-arsivi/audio/sifresi-sensin.mp3", "kapak": "/bd-arsivi/audio/sifresi-sensin.jpg"}
+    {"id": "sifresi-sensin", "ad": "Şifresi Sensin", "sanatci": "NEON KİRAZ", "album": "Şifresi Sensin (Single)", "ses": "/bd-arsivi/audio/sifresi-sensin.mp3", "kapak": "/bd-arsivi/audio/sifresi-sensin.jpg"},
+    {"id": "kravatli-kopekbaligi", "ad": "Kravatlı Köpekbalığı", "sanatci": "Rastavrit", "album": "Kravatlı Köpekbalığı (Single)", "ses": "/bd-arsivi/audio/kravatli-kopekbaligi.mp3", "kapak": "/bd-arsivi/audio/kravatli-kopekbaligi.jpg"}
   ],
   "top10": [
     {"sira": 1, "ad": "Şifresi Sensin", "sanatci": "NEON KİRAZ", "not": "ilk haftasında zirvede", "degisim": "yeni", "sarki": "sifresi-sensin"},
@@ -15,6 +16,8 @@
     {"sira": 8, "ad": "Motorum Sessiz Olmaz", "sanatci": "Çaka Çüko feat. Batu", "degisim": "yeni"},
     {"sira": 9, "ad": "Kıran Öder", "sanatci": "Melda'nın Barı Ev Grubu", "degisim": "-3"},
     {"sira": 10, "ad": "Son Dakika (Remix)", "sanatci": "CC-TV", "degisim": "0"},
+    {"ara": true},
+    {"sira": 23, "ad": "Kravatlı Köpekbalığı", "sanatci": "Rastavrit", "not": "limanda kulaktan kulağa", "degisim": "yeni", "sarki": "kravatli-kopekbaligi"},
     {"ara": true},
     {"sira": 47, "ad": "Only Fire Remains", "sanatci": "Ateşböcekleri", "degisim": "-12", "sarki": "only-fire-remains"},
     {"ara": true},
