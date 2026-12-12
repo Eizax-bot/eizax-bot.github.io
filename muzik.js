@@ -226,8 +226,15 @@
 
   // ---- Listeler ----
   function listeCiz(veri) {
+    // Şarkılar sanatçıya göre gruplanır, her grubun başında sanatçı ve albüm adı
+    var buyuk = function (t) { return String(t || '').toLocaleUpperCase('tr-TR'); };
     $('mz-liste').innerHTML = sarkilar.map(function (s, i) {
-      return '<li><button type="button" data-i="' + i + '">' +
+      var onceki = sarkilar[i - 1];
+      var baslik = (!onceki || onceki.sanatci !== s.sanatci)
+        ? '<li class="mz-grup"><h3 class="mz-baslik">' + kacis(buyuk(s.sanatci)) +
+          (s.album ? ' <small>// ' + kacis(buyuk(s.album)) + '</small>' : '') + '</h3></li>'
+        : '';
+      return baslik + '<li><button type="button" data-i="' + i + '">' +
         '<img src="' + kacis(s.kapak) + '" alt="" loading="lazy">' +
         '<span><span class="ad">' + kacis(s.ad) + '</span><span class="alt">' + kacis(s.sanatci) + (s.album ? ' · ' + kacis(s.album) : '') + '</span></span>' +
         '<span class="sag"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>' +
