@@ -1,0 +1,123 @@
+/* Agent OS 2.0 — isolated enhancement module. No changes to existing app logic. */
+(function () {
+  'use strict';
+  if (window.__agentOS2Loaded) return;
+  window.__agentOS2Loaded = true;
+  var $ = function (s, root) { return (root || document).querySelector(s); };
+  var KEY = 'agent-os2-settings';
+  var defaults = { accent: 'yellow', motion: 'cinematic', sound: true, notifications: true, night: false };
+  var settings;
+  try { settings = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || '{}')); }
+  catch (e) { settings = Object.assign({}, defaults); }
+  var secretsKey = 'agent-os2-discoveries';
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) {} }
+  function discoveries() { try { return JSON.parse(localStorage.getItem(secretsKey) || '[]'); } catch (e) { return []; } }
+  function discover(id, title, body) {
+    var list = discoveries();
+    if (list.some(function (x) { return x.id === id; })) return;
+    list.push({ id: id, title: title, body: body, at: new Date().toISOString() });
+    try { localStorage.setItem(secretsKey, JSON.stringify(list)); } catch (e) {}
+    toast('GİZLİ KAYIT BULUNDU // ' + title);
+  }
+  function toast(message) {
+    var old = $('#agent-os2-toast');
+    if (!old) { old = document.createElement('div'); old.id = 'agent-os2-toast'; old.className = 'os2-toast'; document.getElementById('telefon').appendChild(old); }
+    old.textContent = message; old.classList.add('show');
+    clearTimeout(toast.timer); toast.timer = setTimeout(function () { old.classList.remove('show'); }, 2600);
+  }
+  function applySettings() {
+    var root = document.documentElement;
+    var colors = { yellow: '#fcee09', cyan: '#00e5ff', pink: '#ff2e9f' };
+    root.style.setProperty('--os2-accent', colors[settings.accent] || colors.yellow);
+    document.body.classList.toggle('os2-night', !!settings.night);
+    document.body.classList.toggle('os2-static', settings.motion === 'minimal');
+    document.body.classList.toggle('os2-subtle', settings.motion === 'subtle');
+    save();
+  }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function openPanel(kind) {
+    var modal = $('#agent-os2-modal');
+    if (!modal) return;
+    modal.hidden = false;
+    modal.querySelectorAll('[data-os2-view]').forEach(function (v) { v.hidden = v.dataset.os2View !== kind; });
+    modal.querySelector('.os2-title').textContent = kind === 'ai' ? 'AGENT CORE // ASİSTAN' : kind === 'control' ? 'SYSTEM CONTROL' : 'GİZLİ KAYITLAR';
+    if (kind === 'secrets') renderSecrets();
+  }
+  function closePanel() { var m = $('#agent-os2-modal'); if (m) m.hidden = true; }
+  function renderSecrets() {
+    var list = $('#os2-secret-list'); if (!list) return;
+    var found = discoveries();
+    list.replaceChildren();
+    if (!found.length) list.appendChild(el('p', 'os2-muted', 'Henüz gizli kayıt bulunamadı. Şehir seni izliyor.'));
+    found.forEach(function (x) { var card = el('article', 'os2-secret'); card.appendChild(el('b', '', x.title)); card.appendChild(el('p', '', x.body)); list.appendChild(card); });
+  }
+  function answerLocal(q) {
+    var s = q.toLowerCase();
+    if (s.indexOf('not ') === 0 || s.indexOf('not:') === 0) {
+      var notes; try { notes = JSON.parse(localStorage.getItem('agent-os2-notes') || '[]'); } catch (e) { notes = []; }
+      notes.push(q.replace(/^not\s*:?\s*/i, '').slice(0, 240));
+      try { localStorage.setItem('agent-os2-notes', JSON.stringify(notes)); } catch (e) {}
+      return 'Not yerel cihaza kaydedildi. Şimdilik yalnızca bu cihazda saklanıyor.';
+    }
+    if (s.indexOf('notlar') >= 0) {
+      var saved; try { saved = JSON.parse(localStorage.getItem('agent-os2-notes') || '[]'); } catch (e) { saved = []; }
+      return saved.length ? 'Kayıtlı notların:\n' + saved.map(function (n, i) { return (i + 1) + '. ' + n; }).join('\n') : 'Henüz kayıtlı notun yok. “Not: ...” yazarak ekleyebilirsin.';
+    }
+    if (s.indexOf('saat') >= 0) return 'Yerel saat: ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + '. Şehir takvimi 2045.';
+    if (s.indexOf('constant city') >= 0 || s.indexOf('şehir') >= 0) return 'Constant City // 2045. CCNET bağlantısı mevcut Agent ana ekranındaki şehir akışından sağlanıyor. Şehir verileri şu anda simüle ediliyor.';
+    return 'Agent Core yerel modda. Not eklemek için “Not: ...”, notlarını görmek için “Notlar” yaz. Gerçek yapay zekâ bağlantısı henüz yapılandırılmadı; bu sürüm güvenli arayüz ve yerel komut prototipidir.';
+  }
+  function sendChat() {
+    var input = $('#os2-chat-input'), log = $('#os2-chat-log');
+    var q = input.value.trim(); if (!q) return;
+    log.appendChild(el('div', 'os2-bubble user', q));
+    input.value = '';
+    log.appendChild(el('div', 'os2-bubble agent', answerLocal(q)));
+    log.scrollTop = log.scrollHeight;
+  }
+  function build() {
+    var phone = $('#telefon'), head = $('.ana-ust');
+    if (!phone || !head || $('#agent-os2-launchers')) return;
+    var launchers = el('div', 'os2-launchers'); launchers.id = 'agent-os2-launchers';
+    [['ai','AGENT AI'],['control','SYSTEM'],['secrets','GİZLİ']].forEach(function (x) {
+      var b = el('button', 'os2-launch', x[1]); b.type = 'button'; b.addEventListener('click', function () { openPanel(x[0]); }); launchers.appendChild(b);
+    });
+    head.insertAdjacentElement('afterend', launchers);
+    var modal = el('section', 'os2-modal'); modal.id = 'agent-os2-modal'; modal.hidden = true;
+    var box = el('div', 'os2-box'), top = el('header', 'os2-modal-head');
+    top.appendChild(el('b', 'os2-title', 'AGENT CORE'));
+    var close = el('button', 'os2-close', '×'); close.type = 'button'; close.addEventListener('click', closePanel); top.appendChild(close); box.appendChild(top);
+    var ai = el('div', 'os2-view'); ai.dataset.os2View = 'ai';
+    ai.appendChild(el('p', 'os2-muted', 'PERSONAL SYSTEM // LOCAL CORE'));
+    var log = el('div', 'os2-chat-log'); log.id = 'os2-chat-log'; log.appendChild(el('div', 'os2-bubble agent', 'Bağlantı hazır. Şimdilik yerel komut modundayım; gerçek AI servisi henüz bağlanmadı.'));
+    var form = el('form', 'os2-chat-form'), input = document.createElement('input'); input.id = 'os2-chat-input'; input.placeholder = 'Agent’a yaz…'; input.maxLength = 500; input.autocomplete = 'off';
+    var send = el('button', '', 'GÖNDER'); send.type = 'submit'; form.appendChild(input); form.appendChild(send); form.addEventListener('submit', function (e) { e.preventDefault(); sendChat(); });
+    ai.appendChild(log); ai.appendChild(form); box.appendChild(ai);
+    var control = el('div', 'os2-view'); control.dataset.os2View = 'control';
+    function selectRow(label, key, options) {
+      var row = el('label', 'os2-setting'); row.appendChild(el('span', '', label));
+      var select = document.createElement('select'); options.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; select.appendChild(op); });
+      select.value = settings[key]; select.addEventListener('change', function () { settings[key] = select.value; applySettings(); }); row.appendChild(select); return row;
+    }
+    control.appendChild(selectRow('Vurgu rengi', 'accent', [['yellow','Neon sarı'],['cyan','Elektrik mavisi'],['pink','Neon pembe']]));
+    control.appendChild(selectRow('Animasyon', 'motion', [['cinematic','Cinematic'],['subtle','Subtle'],['minimal','Minimal']]));
+    [['night','Gece modu'],['sound','Ses efektleri'],['notifications','Bildirimler']].forEach(function (x) {
+      var row = el('label', 'os2-setting'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!settings[x[0]];
+      cb.addEventListener('change', function () { settings[x[0]] = cb.checked; applySettings(); });
+      row.appendChild(el('span', '', x[1])); row.appendChild(cb); control.appendChild(row);
+    });
+    control.appendChild(el('p', 'os2-muted', 'Ayarlar yalnızca Agent OS arayüzünü etkiler; iOS sistem ayarlarını değiştirmez.'));
+    box.appendChild(control);
+    var secrets = el('div', 'os2-view'); secrets.dataset.os2View = 'secrets'; secrets.id = 'os2-secret-list'; box.appendChild(secrets);
+    modal.appendChild(box); phone.appendChild(modal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closePanel(); });
+    applySettings();
+    var title = $('.ana-baslik'), taps = 0, tapTimer;
+    if (title) title.addEventListener('click', function () {
+      taps++; clearTimeout(tapTimer); tapTimer = setTimeout(function () { taps = 0; }, 1600);
+      if (taps >= 7) { taps = 0; discover('agent-origin', 'AGENT // ORİJİN', 'İlk kayıt: Bu cihaz şehrin hafızasını taşıyor. Güvenme. Doğrula.'); }
+    });
+    phone.addEventListener('agent:katman', function (e) { if (e.detail === null && !$('#ana').hidden) { /* home returned */ } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
