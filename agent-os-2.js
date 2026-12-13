@@ -5,13 +5,13 @@
   window.__agentOS2Loaded = true;
   var $ = function (s, root) { return (root || document).querySelector(s); };
   var KEY = 'agent-os2-settings';
-  var defaults = { accent: 'yellow', motion: 'cinematic', sound: true, notifications: true, night: false };
+  var defaults = { accent: 'yellow', motion: 'cinematic', night: false };
   var settings;
   try { settings = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || '{}')); }
   catch (e) { settings = Object.assign({}, defaults); }
   var secretsKey = 'agent-os2-discoveries';
   function save() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) {} }
-  function discoveries() { try { return JSON.parse(localStorage.getItem(secretsKey) || '[]'); } catch (e) { return []; } }
+  function discoveries() { try { var value = JSON.parse(localStorage.getItem(secretsKey) || '[]'); return Array.isArray(value) ? value : []; } catch (e) { return []; } }
   function discover(id, title, body) {
     var list = discoveries();
     if (list.some(function (x) { return x.id === id; })) return;
@@ -35,15 +35,35 @@
     save();
   }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  var lastFocus = null;
   function openPanel(kind) {
+    var phone = $('#telefon');
+    if (!phone || phone.classList.contains('kilitli')) return;
     var modal = $('#agent-os2-modal');
     if (!modal) return;
+    lastFocus = document.activeElement;
     modal.hidden = false;
     modal.querySelectorAll('[data-os2-view]').forEach(function (v) { v.hidden = v.dataset.os2View !== kind; });
     modal.querySelector('.os2-title').textContent = kind === 'ai' ? 'AGENT CORE // ASİSTAN' : kind === 'control' ? 'SYSTEM CONTROL' : 'GİZLİ KAYITLAR';
     if (kind === 'secrets') renderSecrets();
+    var first = modal.querySelector('button, input, select, [tabindex]:not([tabindex="-1"])');
+    if (first) first.focus();
   }
-  function closePanel() { var m = $('#agent-os2-modal'); if (m) m.hidden = true; }
+  function closePanel() {
+    var m = $('#agent-os2-modal');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  function guardLockedHome(phone) {
+    var home = $('#ana');
+    if (!home) return;
+    var locked = phone.classList.contains('kilitli');
+    home.inert = locked;
+    home.setAttribute('aria-hidden', locked ? 'true' : 'false');
+    var modal = $('#agent-os2-modal');
+    if (locked && modal && !modal.hidden) closePanel();
+  }
   function renderSecrets() {
     var list = $('#os2-secret-list'); if (!list) return;
     var found = discoveries();
@@ -54,13 +74,23 @@
   function answerLocal(q) {
     var s = q.toLowerCase();
     if (s.indexOf('not ') === 0 || s.indexOf('not:') === 0) {
+      var note = q.replace(/^not\s*:?\s*/i, '').trim().slice(0, 240);
+      if (!note) return 'Boş not kaydedemem. “Not: ...” şeklinde bir metin yaz.';
       var notes; try { notes = JSON.parse(localStorage.getItem('agent-os2-notes') || '[]'); } catch (e) { notes = []; }
-      notes.push(q.replace(/^not\s*:?\s*/i, '').slice(0, 240));
-      try { localStorage.setItem('agent-os2-notes', JSON.stringify(notes)); } catch (e) {}
-      return 'Not yerel cihaza kaydedildi. Şimdilik yalnızca bu cihazda saklanıyor.';
+      if (!Array.isArray(notes)) notes = [];
+      notes.push(note);
+      if (notes.length > 50) notes = notes.slice(-50);
+      try { localStorage.setItem('agent-os2-notes', JSON.stringify(notes)); }
+      catch (e) { return 'Not kaydedilemedi. Cihaz depolaması dolu veya kullanılamıyor.'; }
+      return 'Not yerel cihaza kaydedildi. En fazla 50 not saklanıyor.';
+    }
+    if (s === 'notları sil' || s === 'notlari sil' || s === 'notları temizle' || s === 'notlari temizle') {
+      try { localStorage.removeItem('agent-os2-notes'); return 'Bu cihazdaki yerel notlar silindi.'; }
+      catch (e) { return 'Notlar silinemedi. Cihaz depolaması kullanılamıyor.'; }
     }
     if (s.indexOf('notlar') >= 0) {
       var saved; try { saved = JSON.parse(localStorage.getItem('agent-os2-notes') || '[]'); } catch (e) { saved = []; }
+      if (!Array.isArray(saved)) saved = [];
       return saved.length ? 'Kayıtlı notların:\n' + saved.map(function (n, i) { return (i + 1) + '. ' + n; }).join('\n') : 'Henüz kayıtlı notun yok. “Not: ...” yazarak ekleyebilirsin.';
     }
     if (s.indexOf('saat') >= 0) return 'Yerel saat: ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + '. Şehir takvimi 2045.';
@@ -83,10 +113,10 @@
       var b = el('button', 'os2-launch', x[1]); b.type = 'button'; b.addEventListener('click', function () { openPanel(x[0]); }); launchers.appendChild(b);
     });
     head.insertAdjacentElement('afterend', launchers);
-    var modal = el('section', 'os2-modal'); modal.id = 'agent-os2-modal'; modal.hidden = true;
+    var modal = el('section', 'os2-modal'); modal.id = 'agent-os2-modal'; modal.hidden = true; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Agent OS paneli');
     var box = el('div', 'os2-box'), top = el('header', 'os2-modal-head');
     top.appendChild(el('b', 'os2-title', 'AGENT CORE'));
-    var close = el('button', 'os2-close', '×'); close.type = 'button'; close.addEventListener('click', closePanel); top.appendChild(close); box.appendChild(top);
+    var close = el('button', 'os2-close', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Paneli kapat'); close.addEventListener('click', closePanel); top.appendChild(close); box.appendChild(top);
     var ai = el('div', 'os2-view'); ai.dataset.os2View = 'ai';
     ai.appendChild(el('p', 'os2-muted', 'PERSONAL SYSTEM // LOCAL CORE'));
     var log = el('div', 'os2-chat-log'); log.id = 'os2-chat-log'; log.appendChild(el('div', 'os2-bubble agent', 'Bağlantı hazır. Şimdilik yerel komut modundayım; gerçek AI servisi henüz bağlanmadı.'));
@@ -101,7 +131,7 @@
     }
     control.appendChild(selectRow('Vurgu rengi', 'accent', [['yellow','Neon sarı'],['cyan','Elektrik mavisi'],['pink','Neon pembe']]));
     control.appendChild(selectRow('Animasyon', 'motion', [['cinematic','Cinematic'],['subtle','Subtle'],['minimal','Minimal']]));
-    [['night','Gece modu'],['sound','Ses efektleri'],['notifications','Bildirimler']].forEach(function (x) {
+    [['night','Gece modu']].forEach(function (x) {
       var row = el('label', 'os2-setting'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!settings[x[0]];
       cb.addEventListener('change', function () { settings[x[0]] = cb.checked; applySettings(); });
       row.appendChild(el('span', '', x[1])); row.appendChild(cb); control.appendChild(row);
@@ -111,13 +141,27 @@
     var secrets = el('div', 'os2-view'); secrets.dataset.os2View = 'secrets'; secrets.id = 'os2-secret-list'; box.appendChild(secrets);
     modal.appendChild(box); phone.appendChild(modal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closePanel(); });
+    modal.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closePanel(); return; }
+      if (e.key !== 'Tab') return;
+      var items = Array.prototype.slice.call(modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (n) { return n.offsetParent !== null; });
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     applySettings();
+    guardLockedHome(phone);
+    if (window.MutationObserver) {
+      var lockObserver = new MutationObserver(function () { guardLockedHome(phone); });
+      lockObserver.observe(phone, { attributes: true, attributeFilter: ['class'] });
+    }
     var title = $('.ana-baslik'), taps = 0, tapTimer;
     if (title) title.addEventListener('click', function () {
       taps++; clearTimeout(tapTimer); tapTimer = setTimeout(function () { taps = 0; }, 1600);
       if (taps >= 7) { taps = 0; discover('agent-origin', 'AGENT // ORİJİN', 'İlk kayıt: Bu cihaz şehrin hafızasını taşıyor. Güvenme. Doğrula.'); }
     });
-    phone.addEventListener('agent:katman', function (e) { if (e.detail === null && !$('#ana').hidden) { /* home returned */ } });
+    phone.addEventListener('agent:katman', function () { guardLockedHome(phone); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
