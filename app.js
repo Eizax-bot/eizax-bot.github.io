@@ -5,10 +5,18 @@
   // ---- Ayarlar: değiştirmesi kolay olsun diye en üstte ----
   var YIL = 2045;
   var DOCK = ['citynet', 'zarnet', 'bd-arsivi']; // dock'taki uygulamaların id'leri (sonuna Kilit düğmesi eklenir)
+  // Duvar kâğıtları. İlk sıradaki varsayılandır. `kucuk`: System Control önizlemesi, `konum`: cover
+  // kırpılırken yüzün kadrajda kalması için odak noktası (x% y%), `paket`: Constant City paketi
+  // (sadece System Control'de listelenir, ayar dişlisindeki eski panel 3 eski duvarla kalır).
   var DUVARLAR = [
-    { dosya: 'neon-sokak.jpg', ad: 'Neon Sokak' },
-    { dosya: 'atesbocekleri.jpg', ad: 'Ateşböcekleri' },
-    { dosya: 'pirana.jpg', ad: 'Pirana' }
+    { dosya: 'cc-yumruk.webp', ad: 'Yumruk', kucuk: 'cc-yumruk-k.webp', konum: '50% 38%', paket: true },
+    { dosya: 'cc-humvee.webp', ad: 'Humvee', kucuk: 'cc-humvee-k.webp', konum: '35% 38%', paket: true },
+    { dosya: 'cc-sahne.webp', ad: 'Sahne', kucuk: 'cc-sahne-k.webp', konum: '50% 40%', paket: true },
+    { dosya: 'cc-drift.webp', ad: 'Drift', kucuk: 'cc-drift-k.webp', konum: '70% 40%', paket: true },
+    { dosya: 'cc-sokak.webp', ad: 'Sokak', kucuk: 'cc-sokak-k.webp', konum: '70% 38%', paket: true },
+    { dosya: 'neon-sokak.jpg', ad: 'Neon Sokak', kucuk: 'neon-sokak-k.webp' },
+    { dosya: 'atesbocekleri.jpg', ad: 'Ateşböcekleri', kucuk: 'atesbocekleri-k.webp' },
+    { dosya: 'pirana.jpg', ad: 'Pirana', kucuk: 'pirana-k.webp' }
   ];
   var CITYNET = '/citynet/';
   var ADMIN_RUMUZLAR = ['ask']; // admin girişleri: karakter seçmez, KROMBANK ve Krom Klinik'te her şeyi eski hâli gibi görür
@@ -51,15 +59,39 @@
   }
 
   // ---- Duvar kâğıdı ----
+  var duvarSecili = null;
+  function duvarBul(dosya) {
+    for (var i = 0; i < DUVARLAR.length; i++) if (DUVARLAR[i].dosya === dosya) return DUVARLAR[i];
+    return null;
+  }
   function duvarAyarla(dosya) {
-    if (!DUVARLAR.some(function (d) { return d.dosya === dosya; })) dosya = DUVARLAR[0].dosya;
+    var d = duvarBul(dosya) || DUVARLAR[0];
+    dosya = d.dosya;
+    duvarSecili = dosya;
     $('duvar').style.backgroundImage = 'url("gorseller/duvar/' + dosya + '")';
+    $('duvar').style.backgroundPosition = d.konum || 'center';
     depo('agent-duvar', dosya);
     Array.prototype.forEach.call($('duvar-secim').children, function (b) {
       b.classList.toggle('secili', b.dataset.dosya === dosya);
     });
+    telefon.dispatchEvent(new CustomEvent('agent:duvar', { detail: { dosya: dosya } }));
   }
+  // System Control gibi dış modüller için: önce resmi yükler, yüklenemezse (çevrimdışı ve önbellekte yok)
+  // mevcut duvarı ve kaydı bozmaz. bitti(true|false) ile sonucu bildirir.
+  window.AgentDuvar = {
+    liste: DUVARLAR.map(function (d) { return { dosya: d.dosya, ad: d.ad, kucuk: d.kucuk, paket: !!d.paket }; }),
+    secili: function () { return duvarSecili; },
+    sec: function (dosya, bitti) {
+      var d = duvarBul(dosya);
+      if (!d) { if (bitti) bitti(false); return; }
+      var img = new Image();
+      img.onload = function () { duvarAyarla(d.dosya); if (bitti) bitti(true); };
+      img.onerror = function () { if (bitti) bitti(false); };
+      img.src = 'gorseller/duvar/' + d.dosya;
+    }
+  };
   DUVARLAR.forEach(function (d) {
+    if (d.paket) return; // paket sadece System Control'de; bu eski panel 3 eski duvarla aynı kalır
     var b = document.createElement('button');
     b.type = 'button';
     b.dataset.dosya = d.dosya;
@@ -68,7 +100,14 @@
     b.addEventListener('click', function () { duvarAyarla(d.dosya); });
     $('duvar-secim').appendChild(b);
   });
-  duvarAyarla(depo('agent-duvar'));
+  // Tek seferlik geçiş: eski sürüm açılışta Neon Sokak'ı otomatik kaydediyordu. Seçilmemiş olan bu kayıt
+  // yeni varsayılana (ilk paket duvarı) döner; Pirana ya da Ateşböcekleri seçenlere dokunulmaz.
+  var duvarKayit = depo('agent-duvar');
+  if (depo('agent-duvar-paket') !== '1') {
+    depo('agent-duvar-paket', '1');
+    if (duvarKayit === 'neon-sokak.jpg') duvarKayit = null;
+  }
+  duvarAyarla(duvarKayit);
 
   $('ayar-dugme').addEventListener('click', function () { $('ayarlar').hidden = false; });
   $('ayar-kapat').addEventListener('click', function () { $('ayarlar').hidden = true; });

@@ -36,6 +36,44 @@
   }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   var lastFocus = null;
+  var wallRefresh = null;
+  // Duvar kâğıdı seçici: liste ve seçim app.js'teki window.AgentDuvar'dan gelir (tek kaynak, tek kayıt anahtarı).
+  function buildWallpaperPicker() {
+    var api = window.AgentDuvar;
+    if (!api || !api.liste || !api.liste.length) return null;
+    var wrap = el('div', 'os2-wall-wrap');
+    wrap.appendChild(el('p', 'os2-wall-title', 'DUVAR KÂĞIDI'));
+    var grid = el('div', 'os2-wall-grid'); grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Duvar kâğıdı seçimi');
+    var caption = el('p', 'os2-muted os2-wall-caption'); caption.setAttribute('aria-live', 'polite');
+    var buttons = {};
+    function refresh() {
+      var cur = api.secili();
+      api.liste.forEach(function (w) {
+        var on = w.dosya === cur, b = buttons[w.dosya];
+        b.classList.toggle('secili', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) caption.textContent = 'Seçili: ' + w.ad;
+      });
+    }
+    api.liste.forEach(function (w) {
+      var b = el('button', 'os2-wall'); b.type = 'button'; b.dataset.dosya = w.dosya; b.setAttribute('aria-label', w.ad + ' duvar kâğıdı');
+      var img = document.createElement('img');
+      img.src = 'gorseller/duvar/' + (w.kucuk || w.dosya); img.alt = ''; img.width = 162; img.height = 288; img.loading = 'lazy'; img.decoding = 'async'; img.draggable = false;
+      b.appendChild(img); b.appendChild(el('span', 'os2-wall-ad', w.ad));
+      b.addEventListener('click', function () {
+        if (api.secili() === w.dosya) return;
+        b.classList.add('yukleniyor');
+        api.sec(w.dosya, function (ok) {
+          b.classList.remove('yukleniyor');
+          if (!ok) toast('Duvar kâğıdı yüklenemedi. Çevrimdışı olabilir.');
+          refresh();
+        });
+      });
+      buttons[w.dosya] = b; grid.appendChild(b);
+    });
+    wrap.appendChild(grid); wrap.appendChild(caption);
+    wallRefresh = refresh; refresh();
+    return wrap;
+  }
   function openPanel(kind) {
     var phone = $('#telefon');
     if (!phone || phone.classList.contains('kilitli')) return;
@@ -47,6 +85,7 @@
     modal.querySelectorAll('[data-os2-view]').forEach(function (v) { v.hidden = v.dataset.os2View !== kind; });
     modal.querySelector('.os2-title').textContent = kind === 'ai' ? 'AGENT CORE // ASİSTAN' : kind === 'control' ? 'SYSTEM CONTROL' : 'GİZLİ KAYITLAR';
     if (kind === 'secrets') renderSecrets();
+    if (kind === 'control' && wallRefresh) wallRefresh();
     var first = modal.querySelector('button, input, select, [tabindex]:not([tabindex="-1"])');
     if (first) first.focus();
   }
@@ -121,7 +160,7 @@
     var modal = el('section', 'os2-modal'); modal.id = 'agent-os2-modal'; modal.hidden = true; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Agent OS paneli');
     var box = el('div', 'os2-box'), top = el('header', 'os2-modal-head');
     top.appendChild(el('b', 'os2-title', 'AGENT CORE'));
-    var close = el('button', 'os2-close', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Paneli kapat'); close.addEventListener('click', closePanel); top.appendChild(close); box.appendChild(top);
+    var close = el('button', 'os2-close', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Paneli kapat'); close.addEventListener('click', function () { closePanel(); }); top.appendChild(close); box.appendChild(top);
     var ai = el('div', 'os2-view'); ai.dataset.os2View = 'ai';
     ai.appendChild(el('p', 'os2-muted', 'PERSONAL SYSTEM // LOCAL CORE'));
     var log = el('div', 'os2-chat-log'); log.id = 'os2-chat-log'; log.appendChild(el('div', 'os2-bubble agent', 'Bağlantı hazır. Şimdilik yerel komut modundayım; gerçek AI servisi henüz bağlanmadı.'));
@@ -141,6 +180,7 @@
       cb.addEventListener('change', function () { settings[x[0]] = cb.checked; applySettings(); });
       row.appendChild(el('span', '', x[1])); row.appendChild(cb); control.appendChild(row);
     });
+    var wall = buildWallpaperPicker(); if (wall) control.appendChild(wall);
     control.appendChild(el('p', 'os2-muted', 'Ayarlar yalnızca Agent OS arayüzünü etkiler; iOS sistem ayarlarını değiştirmez.'));
     box.appendChild(control);
     var secrets = el('div', 'os2-view'); secrets.dataset.os2View = 'secrets'; secrets.id = 'os2-secret-list'; box.appendChild(secrets);
@@ -170,6 +210,7 @@
       if (taps >= 7) { taps = 0; discover('agent-origin', 'AGENT // ORİJİN', 'İlk kayıt: Bu cihaz şehrin hafızasını taşıyor. Güvenme. Doğrula.'); }
     });
     phone.addEventListener('agent:katman', function () { guardLockedHome(phone); });
+    phone.addEventListener('agent:duvar', function () { if (wallRefresh) wallRefresh(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
