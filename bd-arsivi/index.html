@@ -269,6 +269,9 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 104px;color:var(--
     <h2 class="nh">Fragmanlar</h2>
     <p class="nsub">Sıradaki bölümden ilk görüntüler.</p>
     <div class="eps" id="frs"></div>
+    <h2 class="nh">Özel</h2>
+    <p class="nsub">Bölüm dışı videolar.</p>
+    <div class="eps" id="ozs"></div>
   </section>
   <section id="v-minigames" hidden>
     <h2 class="nh">Minigames</h2>
@@ -681,14 +684,16 @@ const eps=[
 {t:"ep",k:"Episode 1.1",n:"İki Gün",len:"1:36",vid:"vid/ep2.mp4",vp:"vid/ep2.jpg",d:"Seanslar arasında Aldacı ile Mehmet: birinci gün keşif, ikinci gün plan."},
 {t:"ep",k:"Episode 2",n:"Tren Soygunu",len:"2:01",vid:"vid/bolum2.mp4",vp:"vid/bolum2.jpg",d:"Konteynerde Pirana kavgası, Akbaba ekibe katılıyor, Batu'nun garajında pazarlık, hareket hâlindeki trene baskın."},
 {t:"fr",k:"Fragman",n:"2. Bölüm Fragmanı",len:"0:45",vid:"vid/fragman.mp4",vp:"vid/fragman.jpg",d:"CC-TV haberleri, bir Smash reklamı, tünelde Aldacı ile Akbaba, sokakta Mehmet ile Ayhan."},
+{t:"oz",k:"Özel",n:"Ayhan Anısına",len:"0:49",vid:"vid/ayhan-anisina.mp4",vp:"vid/ayhan-anisina.jpg",d:"Ateşböcekleri'nin gitaristi için. Çatıdaki güzel gün, \"Söz Ayhan'ım\" ve yarım kalan röportaj. Ayhan cenaze işinde geride kaldı; ölü mü diri mi, kimse bilmiyor."},
 {t:"fr",k:"Fragman",n:"3. Bölüm Fragmanı",len:"0:44",vid:"vid/fragman3.mp4",vp:"vid/fragman3.jpg",d:"CC-TV'de tren soygunu haberi, huzurlu bir ReBoot reklamı, dağıtılan konteynerde Aldacı'nın yemini ve Mehmet'in Pirana partisi."}
 ];
 const epCard=(e,i)=>e.soon
   ?`<article class="ep"><div class="thumb soon"><span class="soonl">YAKINDA</span></div><p class="tag">${e.k}</p><h2>${e.n}</h2><p class="epd">${e.d}</p></article>`
   :`<article class="ep"><button type="button" class="thumb" data-i="${i}" aria-label="${e.k}: ${e.n} oynat"><img src="${e.vp}" alt="" loading="lazy"><span class="bp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span><span class="len">${e.len}</span></button><p class="tag">${e.k}</p><h2>${e.n}</h2><p class="epd">${e.d}</p></article>`;
-const epsEl=document.getElementById("eps"),frsEl=document.getElementById("frs");
+const epsEl=document.getElementById("eps"),frsEl=document.getElementById("frs"),ozsEl=document.getElementById("ozs");
 epsEl.innerHTML=eps.map((e,i)=>e.t==="ep"?epCard(e,i):"").join("");
 frsEl.innerHTML=eps.map((e,i)=>e.t==="fr"?epCard(e,i):"").join("");
+ozsEl.innerHTML=eps.map((e,i)=>e.t==="oz"?epCard(e,i):"").join("");
 let filt="hepsi";
 const chipsEl=document.getElementById("chips"),cardsEl=document.getElementById("cards");
 const drawChips=()=>{chipsEl.innerHTML=groups.map(([k,l])=>`<button type="button" id="f-${k}" data-k="${k}" aria-pressed="${k===filt}">${l}<small>${k==="hepsi"?chars.length:chars.filter(c=>c.g===k).length}</small></button>`).join("")};
@@ -802,7 +807,7 @@ vv.addEventListener("error",()=>{if(vm.hidden||!vv.getAttribute("src"))return;vv
 const closeV=()=>{if(vm.hidden)return;vv.pause();vv.removeAttribute("src");vv.load();vm.hidden=true;document.body.style.overflow="";if(musicWas)go();if(lastBtn)lastBtn.focus()};
 cardsEl.addEventListener("click",e=>{const b=e.target.closest(".pic");if(!b)return;const c=chars.find(x=>x.n===b.dataset.n);if(c)openV(c,b)});
 const epClick=e=>{const b=e.target.closest("button.thumb");if(!b)return;const x=eps[+b.dataset.i];openV({n:x.k+": "+x.n,vid:x.vid,vp:x.vp},b)};
-epsEl.addEventListener("click",epClick);frsEl.addEventListener("click",epClick);
+epsEl.addEventListener("click",epClick);frsEl.addEventListener("click",epClick);ozsEl.addEventListener("click",epClick);
 vX.addEventListener("click",closeV);
 vm.addEventListener("click",e=>{if(e.target===vm)closeV()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeV()});
