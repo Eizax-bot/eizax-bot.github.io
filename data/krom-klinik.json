@@ -36,7 +36,8 @@
     }
   ],
   "kampanyalar": [
-    {"baslik": "Bir kol al, ikincisi yarı fiyatına", "alt": "Simetri artık bir lüks değil.", "kucuk": "İkinci kol aynı kişiye takılmalıdır. Üç kollu müşterilerimizle ayrıca görüşülür.", "vurgu": true},
+    {"baslik": "Ücretsiz izleyici taraması", "alt": "Vücudunuzda sizden başkası da yaşıyor olabilir.", "kucuk": "Tarama ücretsizdir. Bulunan izleyicinin sökümü 300 eb. Bıçakla kendiniz sökmeyin, garanti dışıdır.", "vurgu": true},
+    {"baslik": "Bir kol al, ikincisi yarı fiyatına", "alt": "Simetri artık bir lüks değil.", "kucuk": "İkinci kol aynı kişiye takılmalıdır. Üç kollu müşterilerimizle ayrıca görüşülür."},
     {"baslik": "12 ay taksit, sıfır faiz*", "alt": "Bugün takın, ödemeyi kolunuz düşünsün.", "kucuk": "Taksit gecikirse implant iade alınır. Nasıl alınacağını sormayın."},
     {"baslik": "Eski kolunu getir, 50 eb indirim", "alt": "Organik ya da krom, fark etmez.", "kucuk": "Organik kollar geri dönüşüme gider. Nereye gittiğini sormayın."},
     {"baslik": "Krom Sadakat Kartı", "alt": "Her 5. implantta randevu ücreti bizden.", "kucuk": "İnsanlık puanınız sıfıra düşerse kartınız iptal edilir. Siz de."},

@@ -1,29 +1,35 @@
 {
-  "guncelleme": "2. seans sonu",
+  "guncelleme": "3. seans sonu",
   "hesaplar": [
     {
       "id": "aldaci", "ad": "Aldacı", "rol": "Solo", "renk": "#5aa9ff", "kart": "0666",
       "avatar": "/bd-arsivi/img/aldaci.jpg",
-      "bakiye": 690,
+      "bakiye": 1690,
       "islemler": [
-        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": 690, "tur": "devir"}
+        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": 690, "tur": "devir"},
+        {"tarih": "3. seans", "aciklama": "Takımcı: pantolon, gömlek, kravat", "tutar": 500, "tur": "giden"},
+        {"tarih": "3. seans", "aciklama": "Fil: Cenaze İşi ödemesi (kalan)", "tutar": 1500, "tur": "gelen"}
       ]
     },
     {
       "id": "mehmet", "ad": "Mehmet", "rol": "Rockerboy", "renk": "#ffd23f", "kart": "1945",
       "avatar": "/bd-arsivi/img/mehmet.jpg",
-      "bakiye": 520,
+      "bakiye": 1520,
       "islemler": [
         {"tarih": "Konser gecesi", "aciklama": "Baygın bir hayranın cüzdanı (nakit)", "tutar": 10, "tur": "gelen"},
-        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": 520, "tur": "devir"}
+        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": 520, "tur": "devir"},
+        {"tarih": "3. seans", "aciklama": "Takımcı: pantolon, gömlek, kravat", "tutar": 500, "tur": "giden"},
+        {"tarih": "3. seans", "aciklama": "Fil: Cenaze İşi ödemesi (kalan)", "tutar": 1500, "tur": "gelen"}
       ]
     },
     {
       "id": "akbaba", "ad": "Akbaba", "rol": "Tech", "renk": "#9bbf6a", "kart": "🤟🤟",
       "avatar": "/bd-arsivi/img/akbaba.jpg",
-      "bakiye": "💶💵💶",
+      "bakiye": "💶💵💶💶💵💶",
       "islemler": [
-        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": "💶💵💶", "tur": "devir"}
+        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": "💶💵💶", "tur": "devir"},
+        {"tarih": "3. seans", "aciklama": "Cenaze grubunun takımı (sahibine sorulmadı)", "tutar": "1 takım", "tur": "gelen"},
+        {"tarih": "3. seans", "aciklama": "Fil: Cenaze İşi ödemesi", "tutar": "💶💵💶", "tur": "gelen"}
       ]
     }
   ],
