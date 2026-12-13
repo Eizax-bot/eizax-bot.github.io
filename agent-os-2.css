@@ -1,8 +1,5 @@
 /* Agent OS 2.0 isolated layer */
 :root { --os2-accent: #fcee09; }
-.os2-launchers { display:flex; gap:7px; padding:0 0 10px; }
-.os2-launch { flex:1; min-width:0; min-height:44px; padding:10px 5px; border:1px solid color-mix(in srgb,var(--os2-accent) 55%,transparent); border-radius:9px; color:var(--os2-accent); background:rgba(5,8,18,.82); font:600 10px/1.2 "IBM Plex Mono",monospace; letter-spacing:.08em; }
-.os2-launch:active { transform:scale(.97); background:color-mix(in srgb,var(--os2-accent) 18%,#080a12); }
 .os2-modal { position:absolute; inset:0; z-index:45; display:grid; place-items:center; padding:calc(env(safe-area-inset-top) + 20px) 14px calc(env(safe-area-inset-bottom) + 20px); background:rgba(0,0,0,.78); backdrop-filter:blur(12px); }
 .os2-modal[hidden],.os2-view[hidden] { display:none; }
 .os2-box { width:100%; max-width:440px; max-height:100%; overflow:auto; padding:17px; border:1px solid color-mix(in srgb,var(--os2-accent) 55%,transparent); border-radius:17px; background:linear-gradient(145deg,rgba(17,21,39,.98),rgba(5,7,14,.98)); box-shadow:0 0 34px color-mix(in srgb,var(--os2-accent) 17%,transparent); }
@@ -28,7 +25,7 @@
 .os2-static *::before,body.os2-static *::before,.os2-static *::after,body.os2-static *::after { animation:none!important; transition:none!important; }
 .os2-subtle *,body.os2-subtle * { transition-duration:.18s!important; }
 body.os2-night .ana { filter:brightness(.82); }
-@media(prefers-reduced-motion:reduce){.os2-launch,.os2-modal,.os2-toast{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.os2-modal,.os2-toast{transition:none!important;animation:none!important}}
 
 
 /* Agent OS 2.0 — Constant City home interface refresh */
@@ -42,11 +39,6 @@ body.os2-night .ana { filter:brightness(.82); }
 .ana-baslik { font-size: 38px; letter-spacing: .11em; text-shadow: 2px 0 0 var(--os2-pink), -2px 0 0 var(--os2-cyan), 0 0 22px rgba(0,229,255,.22); }
 .ana-alt { font-size: 9px; letter-spacing: .22em; color: var(--os2-accent); opacity: .9; }
 .ayar-dugme { width: 42px; height: 42px; border-radius: 14px; color: var(--os2-cyan); border-color: rgba(0,229,255,.35); background: linear-gradient(145deg,rgba(0,229,255,.10),rgba(8,10,20,.82)); box-shadow: 0 0 18px rgba(0,229,255,.09), inset 0 0 12px rgba(0,229,255,.06); }
-.os2-launchers { gap: 8px; padding: 9px 0 15px; }
-.os2-launch { min-height: 42px; border-radius: 10px; letter-spacing: .12em; font-size: 9px; background: linear-gradient(135deg,rgba(15,20,35,.96),rgba(5,7,14,.9)); box-shadow: inset 0 0 16px rgba(255,255,255,.025), 0 5px 18px rgba(0,0,0,.22); }
-.os2-launch:nth-child(1) { color: var(--os2-cyan); border-color: rgba(0,229,255,.45); }
-.os2-launch:nth-child(2) { color: var(--os2-accent); border-color: rgba(252,238,9,.45); }
-.os2-launch:nth-child(3) { color: var(--os2-pink); border-color: rgba(255,46,159,.45); }
 .izgara { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 19px 8px; padding: 4px 1px 14px; }
 .uyg { gap: 7px; min-height: 91px; }
 .uyg-ikon {
@@ -76,7 +68,7 @@ body.os2-night .ana { filter:brightness(.82); }
   .uyg-ad { font-size:9px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .uyg-ikon,.os2-launch { transition:none !important; }
+  .uyg-ikon { transition:none !important; }
 }
 
 /* Duvar kâğıdı seçici (System Control) */
@@ -90,3 +82,9 @@ body.os2-night .ana { filter:brightness(.82); }
 .os2-wall.secili::after { content:"✓"; position:absolute; top:3px; right:3px; width:18px; height:18px; border-radius:50%; background:var(--os2-accent); color:#101426; font:700 11px/18px "IBM Plex Mono",monospace; text-align:center; }
 .os2-wall.yukleniyor { opacity:.55; }
 .os2-wall-caption { margin:10px 0 0; }
+
+/* Görsel uygulama ikonları (gorseller/ikon/*.webp): çerçeve ve parlamayı görselin kendisi taşır */
+.telefon .uyg .uyg-ikon.resimli { background:none; border:0; border-radius:22%; overflow:visible; box-shadow:0 4px 14px rgba(0,0,0,.38),0 0 12px color-mix(in srgb,var(--renk) 30%,transparent); }
+.telefon .uyg .uyg-ikon.resimli::after { display:none; }
+.telefon .uyg.yakinda .uyg-ikon.resimli { border:0; }
+.uyg-resim { display:block; width:100%; height:100%; border-radius:22%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; user-select:none; }

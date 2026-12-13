@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="agent-os-2.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="agent-os-2.css?v=5">
 </head>
 <body>
   <div id="telefon" class="telefon kilitli">
@@ -162,11 +162,11 @@
     <audio id="ses" preload="metadata"></audio>
 
     <!-- Ayarlar paneli -->
-    <div class="panel" id="ayarlar" hidden>
+    <div class="panel" id="ayarlar" role="dialog" aria-modal="true" aria-label="Ayarlar" hidden>
       <div class="panel-kutu">
         <div class="panel-baslik">AYARLAR <button type="button" class="panel-kapat" id="ayar-kapat" aria-label="Kapat">×</button></div>
-        <div class="panel-etiket">DUVAR KÂĞIDI</div>
-        <div class="duvar-secim" id="duvar-secim"></div>
+        <div class="panel-etiket">SYSTEM</div>
+        <div id="ayar-icerik"></div>
         <div class="panel-not">Agent OS 20.45 // Kiroshi Mobile<br>Seçim bu cihazda saklanır.</div>
       </div>
     </div>
@@ -183,9 +183,9 @@
     <div class="tost" id="tost" hidden></div>
   </div>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
   <script src="muzik.js?v=2"></script>
   <script src="fixerinden.js?v=2"></script>
-  <script src="agent-os-2.js?v=5"></script>
+  <script src="agent-os-2.js?v=6"></script>
 </body>
 </html>

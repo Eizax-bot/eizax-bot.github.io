@@ -71,9 +71,6 @@
     $('duvar').style.backgroundImage = 'url("gorseller/duvar/' + dosya + '")';
     $('duvar').style.backgroundPosition = d.konum || 'center';
     depo('agent-duvar', dosya);
-    Array.prototype.forEach.call($('duvar-secim').children, function (b) {
-      b.classList.toggle('secili', b.dataset.dosya === dosya);
-    });
     telefon.dispatchEvent(new CustomEvent('agent:duvar', { detail: { dosya: dosya } }));
   }
   // System Control gibi dış modüller için: önce resmi yükler, yüklenemezse (çevrimdışı ve önbellekte yok)
@@ -90,16 +87,6 @@
       img.src = 'gorseller/duvar/' + d.dosya;
     }
   };
-  DUVARLAR.forEach(function (d) {
-    if (d.paket) return; // paket sadece System Control'de; bu eski panel 3 eski duvarla aynı kalır
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.dosya = d.dosya;
-    b.style.backgroundImage = 'url("gorseller/duvar/' + d.dosya + '")';
-    b.innerHTML = '<span>' + kacis(d.ad) + '</span>';
-    b.addEventListener('click', function () { duvarAyarla(d.dosya); });
-    $('duvar-secim').appendChild(b);
-  });
   // Tek seferlik geçiş: eski sürüm açılışta Neon Sokak'ı otomatik kaydediyordu. Seçilmemiş olan bu kayıt
   // yeni varsayılana (ilk paket duvarı) döner; Pirana ya da Ateşböcekleri seçenlere dokunulmaz.
   var duvarKayit = depo('agent-duvar');
@@ -427,9 +414,19 @@
       el.type = 'button';
       el.addEventListener('click', function () { erisimYok(u); });
     }
-    el.innerHTML = '<span class="uyg-ikon">' + (IKON[u.id] || harfIkonu(u.ad)) +
-      (acik ? (disMi(u.url) ? DIS_ROZET : '') : KILIT_ROZET) + '</span>' +
-      '<span class="uyg-ad">' + kacis(u.ad) + '</span>';
+    // u.ikon varsa görsel ikon (gorseller/ikon/), yoksa ya da yüklenemezse çizili SVG ikon
+    var svgIkon = IKON[u.id] || harfIkonu(u.ad);
+    var rozet = acik ? (disMi(u.url) ? DIS_ROZET : '') : KILIT_ROZET;
+    el.innerHTML = '<span class="uyg-ikon' + (u.ikon ? ' resimli' : '') + '">' +
+      (u.ikon ? '<img class="uyg-resim" src="' + kacis(u.ikon) + '" alt="" width="192" height="192" decoding="async" draggable="false">' : svgIkon) +
+      rozet + '</span><span class="uyg-ad">' + kacis(u.ad) + '</span>';
+    var resim = el.querySelector('.uyg-resim');
+    if (resim) resim.addEventListener('error', function () {
+      var kutu = resim.parentNode;
+      kutu.classList.remove('resimli');
+      kutu.removeChild(resim);
+      kutu.insertAdjacentHTML('afterbegin', svgIkon);
+    });
     return el;
   }
 

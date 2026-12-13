@@ -1,16 +1,16 @@
 /* Agent service worker. Sadece bu sitenin kendi dosyalarını yönetir.
    /citynet/ ve /ZAR-NET/ altındaki yollara hiç dokunmaz: onların kendi service worker'ları var.
    Uygulama dosyalarını değiştirince SURUM'ü artır. */
-var SURUM = 'agent-v22-os2';
+var SURUM = 'agent-v23-os2';
 var KABUK = [
   '/',
   '/index.html',
-  '/style.css?v=5',
-  '/app.js?v=17',
+  '/style.css?v=6',
+  '/app.js?v=18',
   '/muzik.js?v=2',
   '/fixerinden.js?v=2',
-  '/agent-os-2.css?v=4',
-  '/agent-os-2.js?v=5',
+  '/agent-os-2.css?v=5',
+  '/agent-os-2.js?v=6',
   '/manifest.json',
   '/data/uygulamalar.json',
   '/data/muzik.json',
@@ -31,7 +31,23 @@ var KABUK = [
   '/gorseller/duvar/cc-sokak-k.webp',
   '/gorseller/duvar/neon-sokak-k.webp',
   '/gorseller/duvar/atesbocekleri-k.webp',
-  '/gorseller/duvar/pirana-k.webp'
+  '/gorseller/duvar/pirana-k.webp',
+  // Ana ekran uygulama ikonları (15 adet, toplam ~300 KB): çevrimdışıyken de ana ekran eksiksiz görünsün.
+  '/gorseller/ikon/citynet.webp',
+  '/gorseller/ikon/bd-arsivi.webp',
+  '/gorseller/ikon/kacis.webp',
+  '/gorseller/ikon/cenaze-isi.webp',
+  '/gorseller/ikon/zarnet.webp',
+  '/gorseller/ikon/is-panosu.webp',
+  '/gorseller/ikon/neyine.webp',
+  '/gorseller/ikon/rap.webp',
+  '/gorseller/ikon/selfie.webp',
+  '/gorseller/ikon/harita.webp',
+  '/gorseller/ikon/muzik.webp',
+  '/gorseller/ikon/terminal.webp',
+  '/gorseller/ikon/krom-klinik.webp',
+  '/gorseller/ikon/cuzdan.webp',
+  '/gorseller/ikon/agent-ai.webp'
 ];
 var BASKA_SITELER = ['/citynet/', '/ZAR-NET/', '/citynet', '/ZAR-NET'];
 

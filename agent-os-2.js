@@ -83,9 +83,8 @@
     if (modal.hidden) { try { history.pushState(Object.assign({}, history.state || {}, { os2Modal: kind }), ''); } catch (e) {} }
     modal.hidden = false;
     modal.querySelectorAll('[data-os2-view]').forEach(function (v) { v.hidden = v.dataset.os2View !== kind; });
-    modal.querySelector('.os2-title').textContent = kind === 'ai' ? 'AGENT CORE // ASİSTAN' : kind === 'control' ? 'SYSTEM CONTROL' : 'GİZLİ KAYITLAR';
+    modal.querySelector('.os2-title').textContent = kind === 'ai' ? 'AGENT CORE // ASİSTAN' : 'GİZLİ KAYITLAR';
     if (kind === 'secrets') renderSecrets();
-    if (kind === 'control' && wallRefresh) wallRefresh();
     var first = modal.querySelector('button, input, select, [tabindex]:not([tabindex="-1"])');
     if (first) first.focus();
   }
@@ -149,14 +148,57 @@
     log.appendChild(el('div', 'os2-bubble agent', answerLocal(q)));
     log.scrollTop = log.scrollHeight;
   }
-  function build() {
-    var phone = $('#telefon'), head = $('.ana-ust');
-    if (!phone || !head || $('#agent-os2-launchers')) return;
-    var launchers = el('div', 'os2-launchers'); launchers.id = 'agent-os2-launchers';
-    [['ai','AGENT AI'],['control','SYSTEM']].forEach(function (x) {
-      var b = el('button', 'os2-launch', x[1]); b.type = 'button'; b.addEventListener('click', function () { openPanel(x[0]); }); launchers.appendChild(b);
+  function trapTab(box, e) {
+    var items = Array.prototype.slice.call(box.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (n) { return n.offsetParent !== null; });
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  // SYSTEM CONTROL artık dişli (AYARLAR) panelinin içinde: vurgu rengi, animasyon, gece modu, duvar kâğıdı.
+  function buildSettings() {
+    var panel = $('#ayarlar'), host = $('#ayar-icerik'), phone = $('#telefon');
+    if (!panel || !host || host.childNodes.length) return;
+    function selectRow(label, key, options) {
+      var row = el('label', 'os2-setting'); row.appendChild(el('span', '', label));
+      var select = document.createElement('select'); options.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; select.appendChild(op); });
+      select.value = settings[key]; select.addEventListener('change', function () { settings[key] = select.value; applySettings(); }); row.appendChild(select); return row;
+    }
+    host.appendChild(selectRow('Vurgu rengi', 'accent', [['yellow','Neon sarı'],['cyan','Elektrik mavisi'],['pink','Neon pembe']]));
+    host.appendChild(selectRow('Animasyon', 'motion', [['cinematic','Cinematic'],['subtle','Subtle'],['minimal','Minimal']]));
+    [['night','Gece modu']].forEach(function (x) {
+      var row = el('label', 'os2-setting'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!settings[x[0]];
+      cb.addEventListener('change', function () { settings[x[0]] = cb.checked; applySettings(); });
+      row.appendChild(el('span', '', x[1])); row.appendChild(cb); host.appendChild(row);
     });
-    head.insertAdjacentElement('afterend', launchers);
+    var wall = buildWallpaperPicker(); if (wall) host.appendChild(wall);
+    host.appendChild(el('p', 'os2-muted', 'Ayarlar yalnızca Agent OS arayüzünü etkiler; iOS sistem ayarlarını değiştirmez.'));
+
+    // Escape, odak tuzağı ve Geri tuşu (SYSTEM'deki davranış aynen korunur)
+    var closeBtn = $('#ayar-kapat'), gearBtn = $('#ayar-dugme'), wasOpen = !panel.hidden;
+    panel.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); panel.hidden = true; return; }
+      if (e.key === 'Tab') trapTab(panel, e);
+    });
+    if (window.MutationObserver) new MutationObserver(function () {
+      var open = !panel.hidden;
+      if (open === wasOpen) return;
+      wasOpen = open;
+      if (open) {
+        try { history.pushState(Object.assign({}, history.state || {}, { os2Settings: 1 }), ''); } catch (e) {}
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
+      } else {
+        if (history.state && history.state.os2Settings) history.back();
+        if (gearBtn && phone && !phone.classList.contains('kilitli')) gearBtn.focus({ preventScroll: true });
+      }
+    }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+    window.addEventListener('popstate', function () {
+      if (!panel.hidden && !(history.state && history.state.os2Settings)) panel.hidden = true;
+    });
+  }
+  function build() {
+    var phone = $('#telefon');
+    if (!phone || $('#agent-os2-modal')) return;
     var modal = el('section', 'os2-modal'); modal.id = 'agent-os2-modal'; modal.hidden = true; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Agent OS paneli');
     var box = el('div', 'os2-box'), top = el('header', 'os2-modal-head');
     top.appendChild(el('b', 'os2-title', 'AGENT CORE'));
@@ -167,22 +209,6 @@
     var form = el('form', 'os2-chat-form'), input = document.createElement('input'); input.id = 'os2-chat-input'; input.placeholder = 'Agent’a yaz…'; input.maxLength = 500; input.autocomplete = 'off';
     var send = el('button', '', 'GÖNDER'); send.type = 'submit'; form.appendChild(input); form.appendChild(send); form.addEventListener('submit', function (e) { e.preventDefault(); sendChat(); });
     ai.appendChild(log); ai.appendChild(form); box.appendChild(ai);
-    var control = el('div', 'os2-view'); control.dataset.os2View = 'control';
-    function selectRow(label, key, options) {
-      var row = el('label', 'os2-setting'); row.appendChild(el('span', '', label));
-      var select = document.createElement('select'); options.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; select.appendChild(op); });
-      select.value = settings[key]; select.addEventListener('change', function () { settings[key] = select.value; applySettings(); }); row.appendChild(select); return row;
-    }
-    control.appendChild(selectRow('Vurgu rengi', 'accent', [['yellow','Neon sarı'],['cyan','Elektrik mavisi'],['pink','Neon pembe']]));
-    control.appendChild(selectRow('Animasyon', 'motion', [['cinematic','Cinematic'],['subtle','Subtle'],['minimal','Minimal']]));
-    [['night','Gece modu']].forEach(function (x) {
-      var row = el('label', 'os2-setting'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!settings[x[0]];
-      cb.addEventListener('change', function () { settings[x[0]] = cb.checked; applySettings(); });
-      row.appendChild(el('span', '', x[1])); row.appendChild(cb); control.appendChild(row);
-    });
-    var wall = buildWallpaperPicker(); if (wall) control.appendChild(wall);
-    control.appendChild(el('p', 'os2-muted', 'Ayarlar yalnızca Agent OS arayüzünü etkiler; iOS sistem ayarlarını değiştirmez.'));
-    box.appendChild(control);
     var secrets = el('div', 'os2-view'); secrets.dataset.os2View = 'secrets'; secrets.id = 'os2-secret-list'; box.appendChild(secrets);
     modal.appendChild(box); phone.appendChild(modal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closePanel(); });
@@ -192,12 +218,9 @@
     modal.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); closePanel(); return; }
       if (e.key !== 'Tab') return;
-      var items = Array.prototype.slice.call(modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (n) { return n.offsetParent !== null; });
-      if (!items.length) return;
-      var first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      trapTab(modal, e);
     });
+    buildSettings();
     applySettings();
     guardLockedHome(phone);
     if (window.MutationObserver) {
@@ -208,6 +231,13 @@
     if (title) title.addEventListener('click', function () {
       taps++; clearTimeout(tapTimer); tapTimer = setTimeout(function () { taps = 0; }, 1600);
       if (taps >= 7) { taps = 0; discover('agent-origin', 'AGENT // ORİJİN', 'İlk kayıt: Bu cihaz şehrin hafızasını taşıyor. Güvenme. Doğrula.'); }
+    });
+    // Agent AI artık ana ekranda bir uygulama (data/uygulamalar.json, url "#agent-ai")
+    phone.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#agent-ai"]');
+      if (!a) return;
+      e.preventDefault();
+      openPanel('ai');
     });
     phone.addEventListener('agent:katman', function () { guardLockedHome(phone); });
     phone.addEventListener('agent:duvar', function () { if (wallRefresh) wallRefresh(); });
