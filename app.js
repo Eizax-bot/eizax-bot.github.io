@@ -11,7 +11,6 @@
     { dosya: 'pirana.jpg', ad: 'Pirana' }
   ];
   var CITYNET = '/citynet/';
-  var ACIK_KAL_DK = 15; // açtıktan sonra bu kadar dakika içinde geri dönülürse kilit ekranı atlanır
 
   var $ = function (id) { return document.getElementById(id); };
   if (window.top !== window.self) {
@@ -267,7 +266,7 @@
     pencereAc(url.href, a.getAttribute('aria-label') || a.textContent.trim());
   });
 
-  // Klavye: Enter/boşluk açar (masaüstünde denemek için)
+  // Klavye: PIN tuş takımını fiziksel klavyeden de kullanabilirsin
   document.addEventListener('keydown', function (e) {
     if (!kilitli) return;
     if (!$('pin').hidden) {
@@ -290,7 +289,6 @@
     $('kimlik-rumuz').value = depo('agent-kimlik') || '';
     $('pin-mesaj').textContent = depo('agent-pin-' + ($('kimlik-rumuz').value || '').trim().toLowerCase()) ? 'RUMUZUNU VE PIN KODUNU GİR' : 'İLK GİRİŞ: RUMUZUNU VE SEÇTİĞİN PIN KODUNU GİR';
     $('pin').hidden = false;
-    setTimeout(function () { $('kimlik-rumuz').focus({ preventScroll: true }); }, 50);
   }
   function pinKapat() { $('pin').hidden = true; pin = ''; pinCiz(); }
   function pinHash(id, code, salt) {
