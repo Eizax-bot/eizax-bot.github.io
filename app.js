@@ -11,6 +11,7 @@
     { dosya: 'pirana.jpg', ad: 'Pirana' }
   ];
   var CITYNET = '/citynet/';
+  var ADMIN_RUMUZLAR = ['ask']; // admin girişleri: karakter seçmez, KROMBANK ve Krom Klinik'te her şeyi eski hâli gibi görür
   var ACIK_KAL_DK = 15; // açtıktan sonra bu kadar dakika içinde geri dönülürse kilit ekranı atlanır
 
   var $ = function (id) { return document.getElementById(id); };
@@ -310,7 +311,7 @@
     fetch('data/cuzdan.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('hesaplar'); return r.json();
     }).then(function (d) {
-      if (!(d.hesaplar || []).some(function (h) { return h.id === id; })) throw new Error('rumuz');
+      if (ADMIN_RUMUZLAR.indexOf(id) === -1 && !(d.hesaplar || []).some(function (h) { return h.id === id; })) throw new Error('rumuz');
       var key = 'agent-pin-' + id, kayit = depo(key);
       if (kayit) {
         var parca = kayit.split(':');

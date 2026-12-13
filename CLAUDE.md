@@ -55,6 +55,7 @@ Cyberpunk RED'de herkesin cebinde bir Agent, yani akıllı telefon var. Bu proje
 - Saat ve gün gerçek zamanlı, yıl her zaman 2045.
 - Bildirimler CityNet'in son gönderilerinden gelir. Aynı alan adında olduğu için doğrudan okunabilir: `/citynet/data/gonderiler.json` ve `/citynet/data/hesaplar.json`. Avatar yolları CityNet'e göredir, başlarına `/citynet/` ekle. Bildirime dokununca CityNet'te o hesabın profili açılır: `/citynet/#/<hesap-id>`.
 - Duvar kâğıtları `gorseller/duvar/` içinde: `atesbocekleri.jpg`, `neon-sokak.jpg`, `pirana.jpg`.
+- Açılışta rumuz + 4 haneli PIN istenir. Geçerli rumuzlar `data/cuzdan.json` hesaplarının id'leri (`aldaci`, `mehmet`, `akbaba`) ve `app.js` içindeki `ADMIN_RUMUZLAR` listesi (şu an `ask`). PIN ilk girişte o telefonda seçilir ve sadece o cihazın `localStorage`'ında hash olarak durur. Giriş yapan karakterin KROMBANK hesabı ve Krom Klinik taraması doğrudan açılır. Admin rumuzları karakter seçmez, bütün hesapları ve taramaları eskisi gibi görür.
 
 ## Tasarım
 
