@@ -1,7 +1,7 @@
 /* Agent service worker. Sadece bu sitenin kendi dosyalarını yönetir.
    /citynet/ ve /ZAR-NET/ altındaki yollara hiç dokunmaz: onların kendi service worker'ları var.
    Uygulama dosyalarını değiştirince SURUM'ü artır. */
-var SURUM = 'agent-v21-os2';
+var SURUM = 'agent-v22-os2';
 var KABUK = [
   '/',
   '/index.html',
@@ -10,7 +10,7 @@ var KABUK = [
   '/muzik.js?v=2',
   '/fixerinden.js?v=2',
   '/agent-os-2.css?v=4',
-  '/agent-os-2.js?v=4',
+  '/agent-os-2.js?v=5',
   '/manifest.json',
   '/data/uygulamalar.json',
   '/data/muzik.json',

@@ -153,7 +153,7 @@
     var phone = $('#telefon'), head = $('.ana-ust');
     if (!phone || !head || $('#agent-os2-launchers')) return;
     var launchers = el('div', 'os2-launchers'); launchers.id = 'agent-os2-launchers';
-    [['ai','AGENT AI'],['control','SYSTEM'],['secrets','GİZLİ']].forEach(function (x) {
+    [['ai','AGENT AI'],['control','SYSTEM']].forEach(function (x) {
       var b = el('button', 'os2-launch', x[1]); b.type = 'button'; b.addEventListener('click', function () { openPanel(x[0]); }); launchers.appendChild(b);
     });
     head.insertAdjacentElement('afterend', launchers);
