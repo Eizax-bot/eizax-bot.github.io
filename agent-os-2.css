@@ -29,3 +29,52 @@
 .os2-subtle *,body.os2-subtle * { transition-duration:.18s!important; }
 body.os2-night .ana { filter:brightness(.82); }
 @media(prefers-reduced-motion:reduce){.os2-launch,.os2-modal,.os2-toast{transition:none!important;animation:none!important}}
+
+
+/* Agent OS 2.0 — Constant City home interface refresh */
+:root {
+  --os2-accent: #fcee09;
+  --os2-cyan: #00e5ff;
+  --os2-pink: #ff2e9f;
+}
+.ana { padding: calc(var(--ust) + 42px) 17px calc(var(--alt) + 13px); }
+.ana-ust { margin: 5px 3px 15px; align-items: flex-end; }
+.ana-baslik { font-size: 38px; letter-spacing: .11em; text-shadow: 2px 0 0 var(--os2-pink), -2px 0 0 var(--os2-cyan), 0 0 22px rgba(0,229,255,.22); }
+.ana-alt { font-size: 9px; letter-spacing: .22em; color: var(--os2-accent); opacity: .9; }
+.ayar-dugme { width: 42px; height: 42px; border-radius: 14px; color: var(--os2-cyan); border-color: rgba(0,229,255,.35); background: linear-gradient(145deg,rgba(0,229,255,.10),rgba(8,10,20,.82)); box-shadow: 0 0 18px rgba(0,229,255,.09), inset 0 0 12px rgba(0,229,255,.06); }
+.os2-launchers { gap: 8px; padding: 9px 0 15px; }
+.os2-launch { min-height: 42px; border-radius: 10px; letter-spacing: .12em; font-size: 9px; background: linear-gradient(135deg,rgba(15,20,35,.96),rgba(5,7,14,.9)); box-shadow: inset 0 0 16px rgba(255,255,255,.025), 0 5px 18px rgba(0,0,0,.22); }
+.os2-launch:nth-child(1) { color: var(--os2-cyan); border-color: rgba(0,229,255,.45); }
+.os2-launch:nth-child(2) { color: var(--os2-accent); border-color: rgba(252,238,9,.45); }
+.os2-launch:nth-child(3) { color: var(--os2-pink); border-color: rgba(255,46,159,.45); }
+.izgara { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 19px 8px; padding: 4px 1px 14px; }
+.uyg { gap: 7px; min-height: 91px; }
+.uyg-ikon {
+  width: 58px; height: 58px; border-radius: 17px;
+  background: radial-gradient(circle at 28% 18%,color-mix(in srgb,var(--renk) 24%,transparent),transparent 68%),linear-gradient(145deg,rgba(17,21,38,.96),rgba(5,7,14,.98));
+  border: 1px solid color-mix(in srgb,var(--renk) 82%,rgba(255,255,255,.18));
+  box-shadow: 0 5px 18px rgba(0,0,0,.32),0 0 13px color-mix(in srgb,var(--renk) 24%,transparent),inset 0 0 15px color-mix(in srgb,var(--renk) 10%,transparent);
+  overflow: visible;
+}
+.uyg-ikon::after { content:""; position:absolute; inset:4px; border:1px solid color-mix(in srgb,var(--renk) 16%,transparent); border-radius:12px; pointer-events:none; }
+.uyg-ikon svg { width:31px; height:31px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 5px color-mix(in srgb,var(--renk) 45%,transparent)); }
+.uyg[data-id="citynet"] .uyg-ikon svg { stroke-width:2.8; }
+.uyg[data-id="is-panosu"] .uyg-ikon { background:linear-gradient(145deg,#f9d900,#b58b00); color:#101014; border-color:#ffe94a; box-shadow:0 0 18px rgba(252,226,10,.26),inset 0 0 12px rgba(255,255,255,.2); }
+.ikon-harf { font:900 36px/1 Anton,Impact,sans-serif; color:#17140a; text-shadow:1px 1px 0 rgba(255,255,255,.18); }
+.uyg[data-id="zarnet"] .uyg-ikon { border-color:#fcee09; }
+.uyg[data-id="citynet"] .uyg-ikon { border-color:#00e5ff; }
+.uyg[data-id="bd-arsivi"] .uyg-ikon { border-color:#ff2e9f; }
+.uyg-ad { font-size:9.5px; font-weight:600; letter-spacing:.015em; color:#e8ebfa; line-height:1.25; text-shadow:0 2px 5px #000; }
+.uyg.yakinda .uyg-ikon { filter:grayscale(.65) brightness(.68); }
+.dock { margin-top:7px; padding:10px 9px; border-radius:22px; background:linear-gradient(180deg,rgba(15,19,35,.78),rgba(5,7,14,.88)); border:1px solid rgba(0,229,255,.17); box-shadow:0 -5px 25px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.04); }
+.dock .uyg-ikon { width:49px; height:49px; border-radius:15px; }
+.dock .uyg-ikon svg { width:26px; height:26px; }
+@media (max-width:360px) {
+  .ana { padding-left:13px; padding-right:13px; }
+  .izgara { gap:16px 5px; }
+  .uyg-ikon { width:53px; height:53px; }
+  .uyg-ad { font-size:9px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .uyg-ikon,.os2-launch { transition:none !important; }
+}
