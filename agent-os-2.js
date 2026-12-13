@@ -42,6 +42,7 @@
     var modal = $('#agent-os2-modal');
     if (!modal) return;
     lastFocus = document.activeElement;
+    if (modal.hidden) { try { history.pushState(Object.assign({}, history.state || {}, { os2Modal: kind }), ''); } catch (e) {} }
     modal.hidden = false;
     modal.querySelectorAll('[data-os2-view]').forEach(function (v) { v.hidden = v.dataset.os2View !== kind; });
     modal.querySelector('.os2-title').textContent = kind === 'ai' ? 'AGENT CORE // ASİSTAN' : kind === 'control' ? 'SYSTEM CONTROL' : 'GİZLİ KAYITLAR';
@@ -49,9 +50,10 @@
     var first = modal.querySelector('button, input, select, [tabindex]:not([tabindex="-1"])');
     if (first) first.focus();
   }
-  function closePanel() {
+  function closePanel(skipHistory) {
     var m = $('#agent-os2-modal');
     if (!m || m.hidden) return;
+    if (!skipHistory && history.state && history.state.os2Modal) { history.back(); return; }
     m.hidden = true;
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
@@ -62,7 +64,10 @@
     home.inert = locked;
     home.setAttribute('aria-hidden', locked ? 'true' : 'false');
     var modal = $('#agent-os2-modal');
-    if (locked && modal && !modal.hidden) closePanel();
+    if (locked && modal && !modal.hidden) {
+      closePanel(true);
+      if (history.state && history.state.os2Modal) history.back();
+    }
   }
   function renderSecrets() {
     var list = $('#os2-secret-list'); if (!list) return;
@@ -141,6 +146,9 @@
     var secrets = el('div', 'os2-view'); secrets.dataset.os2View = 'secrets'; secrets.id = 'os2-secret-list'; box.appendChild(secrets);
     modal.appendChild(box); phone.appendChild(modal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closePanel(); });
+    window.addEventListener('popstate', function () {
+      if (!modal.hidden && !(history.state && history.state.os2Modal)) closePanel(true);
+    });
     modal.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); closePanel(); return; }
       if (e.key !== 'Tab') return;
