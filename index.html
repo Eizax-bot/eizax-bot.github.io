@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div id="telefon" class="telefon kilitli">
@@ -71,7 +71,8 @@
 
       <!-- PIN tuş takımı -->
       <div class="pin" id="pin" hidden>
-        <div class="pin-baslik">KİMLİK DOĞRULAMA</div>
+        <div class="pin-baslik">AGENT // KİMLİK GİRİŞİ</div>
+        <input id="kimlik-rumuz" class="kimlik-rumuz" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="RUMUZ (örn. aldaci)" aria-label="Oyuncu rumuzu">
         <div class="pin-noktalar" id="pin-noktalar"><i></i><i></i><i></i><i></i></div>
         <div class="pin-mesaj" id="pin-mesaj">&nbsp;</div>
         <div class="tuslar" id="tuslar">
@@ -181,7 +182,7 @@
     <div class="tost" id="tost" hidden></div>
   </div>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
   <script src="muzik.js?v=2"></script>
   <script src="fixerinden.js?v=2"></script>
 </body>

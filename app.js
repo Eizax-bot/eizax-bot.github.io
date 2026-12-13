@@ -119,8 +119,9 @@
 
   // ---- Kilit / açma ----
   var kilitli = true;
+  var kimlikDogrulandi = false;
   function ac() {
-    if (!kilitli) return;
+    if (!kilitli || !kimlikDogrulandi) return;
     kilitli = false;
     pinKapat();
     telefon.classList.add('aciliyor');
@@ -133,6 +134,7 @@
     sistemBildirimiPlanla();
   }
   function kilitle() {
+    kimlikDogrulandi = false;
     kilitli = true;
     telefon.classList.add('kilitli');
     $('kilit').setAttribute('aria-hidden', 'false');
@@ -141,6 +143,7 @@
     $('ayarlar').hidden = true;
     try { sessionStorage.removeItem('agent-acik'); } catch (e) {}
     bildirimleriYukle();
+    pinAc();
   }
 
 
@@ -252,7 +255,7 @@
     var href = a.getAttribute('href');
     if (href.charAt(0) === '#') {
       var ad = href.slice(1);
-      if (EKRANLAR[ad]) { e.preventDefault(); if (kilitli) ac(); ekranAc(ad); }
+      if (EKRANLAR[ad]) { e.preventDefault(); if (kilitli && !kimlikDogrulandi) { pinAc(); return; } ekranAc(ad); }
       return;
     }
     var url;
@@ -260,51 +263,9 @@
     if (url.origin !== location.origin) return;
     if (url.pathname === '/' || url.pathname === '/index.html') return;
     e.preventDefault();
-    if (kilitli) ac();
+    if (kilitli && !kimlikDogrulandi) { pinAc(); return; }
     pencereAc(url.href, a.getAttribute('aria-label') || a.textContent.trim());
   });
-
-  // Uygulamadan kısa süre içinde geri dönüldüyse kilit ekranını atla
-  (function () {
-    var t = 0;
-    try { t = Number(sessionStorage.getItem('agent-acik')) || 0; } catch (e) {}
-    if (t && Date.now() - t < ACIK_KAL_DK * 60000) {
-      telefon.classList.add('anlik');
-      ac();
-      requestAnimationFrame(function () { requestAnimationFrame(function () { telefon.classList.remove('anlik'); }); });
-    }
-  })();
-
-  // Yukarı kaydırma
-  (function () {
-    var kilit = $('kilit'), basY = null, basT = 0, dy = 0;
-    function engel(e) {
-      return e.target.closest('a, button, .pin');
-    }
-    kilit.addEventListener('pointerdown', function (e) {
-      if (!kilitli || engel(e)) return;
-      basY = e.clientY; basT = Date.now(); dy = 0;
-      kilit.classList.add('surukle');
-      try { kilit.setPointerCapture(e.pointerId); } catch (x) {}
-    });
-    kilit.addEventListener('pointermove', function (e) {
-      if (basY === null) return;
-      dy = Math.min(0, e.clientY - basY);
-      kilit.style.transform = 'translateY(' + dy + 'px)';
-      kilit.style.opacity = String(1 + dy / (kilit.clientHeight * 0.8));
-    });
-    function birak() {
-      if (basY === null) return;
-      var hiz = -dy / Math.max(1, Date.now() - basT);
-      kilit.classList.remove('surukle');
-      kilit.style.opacity = '';
-      if (-dy > kilit.clientHeight * 0.22 || (hiz > 0.6 && -dy > 40)) ac();
-      else kilit.style.transform = '';
-      basY = null;
-    }
-    kilit.addEventListener('pointerup', birak);
-    kilit.addEventListener('pointercancel', birak);
-  })();
 
   // Klavye: Enter/boşluk açar (masaüstünde denemek için)
   document.addEventListener('keydown', function (e) {
@@ -315,38 +276,74 @@
       else if (e.key === 'Escape') tusBas('vazgec');
       return;
     }
-    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); ac(); }
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowUp') e.preventDefault();
   });
 
-  // ---- PIN: her 4 haneli kod açar, 2045 biraz özel ----
+  // ---- Yerel oyuncu kimliği: PIN cihazda hash olarak saklanır ----
   var pin = '';
-  var PIN_MESAJ = {
-    '2045': 'HOŞ GELDİN, CHOOMBA',
-    '0000': 'CİDDİ Mİ? ...GEÇ BAKALIM',
-    '1234': 'ARASAKA BUNU 0.3 SN\'DE KIRAR',
-    '6969': 'NICE. // ERİŞİM VERİLDİ',
-    '2077': 'YANLIŞ ŞEHİR, YANLIŞ YIL. AMA GEÇ'
-  };
+  var pinIsleniyor = false;
   function pinCiz() {
     Array.prototype.forEach.call($('pin-noktalar').children, function (n, i) { n.classList.toggle('dolu', i < pin.length); });
   }
-  function pinAc() { pin = ''; pinCiz(); $('pin-mesaj').innerHTML = '&nbsp;'; $('pin').hidden = false; }
+  function pinAc() {
+    pin = ''; pinCiz();
+    $('kimlik-rumuz').value = depo('agent-kimlik') || '';
+    $('pin-mesaj').textContent = depo('agent-pin-' + ($('kimlik-rumuz').value || '').trim().toLowerCase()) ? 'RUMUZUNU VE PIN KODUNU GİR' : 'İLK GİRİŞ: RUMUZUNU VE SEÇTİĞİN PIN KODUNU GİR';
+    $('pin').hidden = false;
+    setTimeout(function () { $('kimlik-rumuz').focus({ preventScroll: true }); }, 50);
+  }
   function pinKapat() { $('pin').hidden = true; pin = ''; pinCiz(); }
+  function pinHash(id, code, salt) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(id + ':' + salt + ':' + code)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    });
+  }
+  function yeniTuz() {
+    var bytes = new Uint8Array(16); crypto.getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+  function kimlikKontrolEt(code) {
+    if (pinIsleniyor) return;
+    var id = $('kimlik-rumuz').value.trim().toLowerCase();
+    if (!/^[a-z0-9_-]{2,32}$/.test(id)) { $('pin-mesaj').textContent = 'GEÇERLİ BİR RUMUZ GİR'; pin = ''; pinCiz(); return; }
+    pinIsleniyor = true; $('pin-mesaj').textContent = 'KİMLİK KONTROL EDİLİYOR…';
+    fetch('data/cuzdan.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('hesaplar'); return r.json();
+    }).then(function (d) {
+      if (!(d.hesaplar || []).some(function (h) { return h.id === id; })) throw new Error('rumuz');
+      var key = 'agent-pin-' + id, kayit = depo(key);
+      if (kayit) {
+        var parca = kayit.split(':');
+        if (parca.length !== 2) throw new Error('pin');
+        return pinHash(id, code, parca[0]).then(function (hash) {
+          if (hash !== parca[1]) throw new Error('pin'); return false;
+        });
+      }
+      var salt = yeniTuz();
+      return pinHash(id, code, salt).then(function (hash) { depo(key, salt + ':' + hash); return true; });
+    }).then(function (ilkKurulum) {
+      depo('agent-kimlik', id); kimlikDogrulandi = true;
+      $('pin-mesaj').textContent = ilkKurulum ? 'CİHAZ KAYDEDİLDİ // HOŞ GELDİN' : 'KİMLİK DOĞRULANDI';
+      setTimeout(ac, 450);
+    }).catch(function (err) {
+      $('pin-mesaj').textContent = err && err.message === 'rumuz' ? 'BU RUMUZ KAYITLI DEĞİL' : 'HATALI PIN // TEKRAR DENE';
+      pin = ''; pinCiz();
+    }).finally(function () { pinIsleniyor = false; });
+  }
   function tusBas(t) {
+    if (pinIsleniyor) return;
     if (t === 'vazgec') { pinKapat(); return; }
     if (t === 'sil') { pin = pin.slice(0, -1); pinCiz(); return; }
-    if (pin.length >= 4) return;
-    pin += t; pinCiz();
-    if (pin.length === 4) {
-      var m = PIN_MESAJ[pin] || 'KİMLİK DOĞRULANDI';
-      $('pin-mesaj').textContent = m;
-      setTimeout(ac, PIN_MESAJ[pin] ? 650 : 350);
-    }
+    if (pin.length >= 4 || !/^[0-9]$/.test(t)) return;
+    pin += t; pinCiz(); if (pin.length === 4) kimlikKontrolEt(pin);
   }
   $('pin-ac').addEventListener('click', pinAc);
-  $('tuslar').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (b) tusBas(b.dataset.t);
+  $('tuslar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) tusBas(b.dataset.t); });
+  $('kimlik-rumuz').addEventListener('input', function () {
+    pin = ''; pinCiz(); var id = this.value.trim().toLowerCase();
+    $('pin-mesaj').textContent = depo('agent-pin-' + id) ? 'RUMUZUNU VE PIN KODUNU GİR' : 'İLK GİRİŞ: SEÇTİĞİN 4 HANELİ PIN KODUNU GİR';
   });
+  pinAc();
 
   // ---- Uygulama ikonları ----
   var S = function (ic) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg>'; };

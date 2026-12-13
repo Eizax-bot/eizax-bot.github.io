@@ -178,6 +178,7 @@ select{width:100%;padding:13px 12px;border:1px solid var(--cizgi);border-radius:
 (function () {
   'use strict';
   var veri = null;
+  var agentKimlik = localStorage.getItem('agent-kimlik');
   var durum = { sekme: 'katalog', filtre: 'Hepsi', taranan: null, hasta: null, islem: null, gun: null, saat: null };
   var $ = function (id) { return document.getElementById(id); };
   var BOLGE_AD = { 'kafa': 'Kafa', 'gozler': 'Gözler', 'boyun': 'Boyun', 'govde': 'Gövde', 'sol-kol': 'Sol kol', 'sag-kol': 'Sağ kol', 'bacaklar': 'Bacaklar' };
@@ -225,7 +226,8 @@ select{width:100%;padding:13px 12px;border:1px solid var(--cizgi);border-radius:
 
   /* ---------- tarama ---------- */
   function hastaSecici(secili, attr) {
-    return '<div class="hastalar">' + veri.taramalar.map(function (h) {
+    var liste = agentKimlik ? veri.taramalar.filter(function (h) { return h.id === agentKimlik; }) : veri.taramalar;
+    return '<div class="hastalar">' + liste.map(function (h) {
       return '<button type="button" class="hasta' + (h.id === secili ? ' secili' : '') + '" ' + attr + '="' + kacis(h.id) + '">' +
         '<img src="' + kacis(h.avatar) + '" alt=""><span>' + kacis(h.ad) + '</span><small>' + kacis(h.rol) + '</small></button>';
     }).join('') + '</div>';
@@ -367,7 +369,7 @@ select{width:100%;padding:13px 12px;border:1px solid var(--cizgi);border-radius:
   /* ---------- açılış ---------- */
   fetch('/data/krom-klinik.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { veri = d; ciz(); })
+    .then(function (d) { veri = d; if (agentKimlik && hastaBul(agentKimlik)) { durum.taranan = agentKimlik; durum.hasta = agentKimlik; } else { agentKimlik = null; } ciz(); })
     .catch(function () { $('ana').innerHTML = '<div class="hata">Klinik sistemine ulaşılamadı. Lütfen kanamanızı kendiniz durdurun.</div>'; });
 })();
 </script>
