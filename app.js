@@ -5,10 +5,18 @@
   // ---- Ayarlar: değiştirmesi kolay olsun diye en üstte ----
   var YIL = 2045;
   var DOCK = ['citynet', 'zarnet', 'bd-arsivi']; // dock'taki uygulamaların id'leri (sonuna Kilit düğmesi eklenir)
+  // Duvar kâğıtları. İlk sıradaki varsayılandır. `kucuk`: System Control önizlemesi, `konum`: cover
+  // kırpılırken yüzün kadrajda kalması için odak noktası (x% y%), `paket`: Constant City paketi
+  // (sadece System Control'de listelenir, ayar dişlisindeki eski panel 3 eski duvarla kalır).
   var DUVARLAR = [
-    { dosya: 'neon-sokak.jpg', ad: 'Neon Sokak' },
-    { dosya: 'atesbocekleri.jpg', ad: 'Ateşböcekleri' },
-    { dosya: 'pirana.jpg', ad: 'Pirana' }
+    { dosya: 'cc-yumruk.webp', ad: 'Yumruk', kucuk: 'cc-yumruk-k.webp', konum: '50% 38%', paket: true },
+    { dosya: 'cc-humvee.webp', ad: 'Humvee', kucuk: 'cc-humvee-k.webp', konum: '35% 38%', paket: true },
+    { dosya: 'cc-sahne.webp', ad: 'Sahne', kucuk: 'cc-sahne-k.webp', konum: '50% 40%', paket: true },
+    { dosya: 'cc-drift.webp', ad: 'Drift', kucuk: 'cc-drift-k.webp', konum: '70% 40%', paket: true },
+    { dosya: 'cc-sokak.webp', ad: 'Sokak', kucuk: 'cc-sokak-k.webp', konum: '70% 38%', paket: true },
+    { dosya: 'neon-sokak.jpg', ad: 'Neon Sokak', kucuk: 'neon-sokak-k.webp' },
+    { dosya: 'atesbocekleri.jpg', ad: 'Ateşböcekleri', kucuk: 'atesbocekleri-k.webp' },
+    { dosya: 'pirana.jpg', ad: 'Pirana', kucuk: 'pirana-k.webp' }
   ];
   var CITYNET = '/citynet/';
   var ADMIN_RUMUZLAR = ['ask']; // admin girişleri: karakter seçmez, KROMBANK ve Krom Klinik'te her şeyi eski hâli gibi görür
@@ -51,15 +59,39 @@
   }
 
   // ---- Duvar kâğıdı ----
+  var duvarSecili = null;
+  function duvarBul(dosya) {
+    for (var i = 0; i < DUVARLAR.length; i++) if (DUVARLAR[i].dosya === dosya) return DUVARLAR[i];
+    return null;
+  }
   function duvarAyarla(dosya) {
-    if (!DUVARLAR.some(function (d) { return d.dosya === dosya; })) dosya = DUVARLAR[0].dosya;
+    var d = duvarBul(dosya) || DUVARLAR[0];
+    dosya = d.dosya;
+    duvarSecili = dosya;
     $('duvar').style.backgroundImage = 'url("gorseller/duvar/' + dosya + '")';
+    $('duvar').style.backgroundPosition = d.konum || 'center';
     depo('agent-duvar', dosya);
     Array.prototype.forEach.call($('duvar-secim').children, function (b) {
       b.classList.toggle('secili', b.dataset.dosya === dosya);
     });
+    telefon.dispatchEvent(new CustomEvent('agent:duvar', { detail: { dosya: dosya } }));
   }
+  // System Control gibi dış modüller için: önce resmi yükler, yüklenemezse (çevrimdışı ve önbellekte yok)
+  // mevcut duvarı ve kaydı bozmaz. bitti(true|false) ile sonucu bildirir.
+  window.AgentDuvar = {
+    liste: DUVARLAR.map(function (d) { return { dosya: d.dosya, ad: d.ad, kucuk: d.kucuk, paket: !!d.paket }; }),
+    secili: function () { return duvarSecili; },
+    sec: function (dosya, bitti) {
+      var d = duvarBul(dosya);
+      if (!d) { if (bitti) bitti(false); return; }
+      var img = new Image();
+      img.onload = function () { duvarAyarla(d.dosya); if (bitti) bitti(true); };
+      img.onerror = function () { if (bitti) bitti(false); };
+      img.src = 'gorseller/duvar/' + d.dosya;
+    }
+  };
   DUVARLAR.forEach(function (d) {
+    if (d.paket) return; // paket sadece System Control'de; bu eski panel 3 eski duvarla aynı kalır
     var b = document.createElement('button');
     b.type = 'button';
     b.dataset.dosya = d.dosya;
@@ -68,7 +100,14 @@
     b.addEventListener('click', function () { duvarAyarla(d.dosya); });
     $('duvar-secim').appendChild(b);
   });
-  duvarAyarla(depo('agent-duvar'));
+  // Tek seferlik geçiş: eski sürüm açılışta Neon Sokak'ı otomatik kaydediyordu. Seçilmemiş olan bu kayıt
+  // yeni varsayılana (ilk paket duvarı) döner; Pirana ya da Ateşböcekleri seçenlere dokunulmaz.
+  var duvarKayit = depo('agent-duvar');
+  if (depo('agent-duvar-paket') !== '1') {
+    depo('agent-duvar-paket', '1');
+    if (duvarKayit === 'neon-sokak.jpg') duvarKayit = null;
+  }
+  duvarAyarla(duvarKayit);
 
   $('ayar-dugme').addEventListener('click', function () { $('ayarlar').hidden = false; });
   $('ayar-kapat').addEventListener('click', function () { $('ayarlar').hidden = true; });
@@ -349,20 +388,20 @@
   // ---- Uygulama ikonları ----
   var S = function (ic) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg>'; };
   var IKON = {
-    'citynet': S('<circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M6.4 7.2 10 10.3M17.6 7.2 14 10.3M6.4 16.8 10 13.7M17.6 16.8 14 13.7"/>'),
-    'bd-arsivi': S('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1M3 9h2M19 9h2M3 15h2M19 15h2"/>'),
-    'kacis': S('<circle cx="14.5" cy="4.5" r="1.8"/><path d="m9 21 2.5-6 3 2.5V22M7 11l3-3.5 4 1 2.5 3.5H20M11.5 15l1.5-6.5"/>'),
-    'cenaze-isi': S('<path d="M9 2h6l3 6-2 14H8L6 8z"/><path d="M12 8v7M9.5 10.5h5"/>'),
-    'zarnet': S('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/>'),
+    'citynet': S('<path d="M4 4 20 20M20 4 4 20" stroke-width="3.2" stroke-linecap="square"/><path d="M7 4h3l7 16h-3z" fill="currentColor" stroke="none" opacity=".22"/>'),
+    'bd-arsivi': S('<path d="M4 5.5h16v13H4z"/><path d="M7 5.5v13M17 5.5v13M9.5 9h5M9.5 12h5M9.5 15h3"/>'),
+    'kacis': S('<circle cx="14.5" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="m10 8 4-1 3 3 3 1M10 8 7 12l4 2 3 3M14 17l-2 4M8 14l-3 6M14 10l-2 5"/>'),
+    'cenaze-isi': S('<path d="M8 4h8l3 5-2 11H7L5 9z"/><path d="M12 8v6M9.5 11h5"/><path d="M9 4V2h6v2"/>'),
+    'zarnet': S('<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.7 8-4.7M12 12.2V21"/><circle cx="8" cy="9" r=".8" fill="currentColor"/><circle cx="16" cy="9" r=".8" fill="currentColor"/>'),
     'is-panosu': '<span class="ikon-harf">F</span>',
-    'neyine': S('<rect x="2.5" y="8" width="10.5" height="10.5" rx="2" transform="rotate(-14 7.75 13.25)"/><circle cx="6" cy="11.6" r=".9" fill="currentColor"/><circle cx="9.4" cy="14.8" r=".9" fill="currentColor"/><circle cx="17" cy="8.5" r="4.5"/><circle cx="17" cy="8.5" r="2"/><path d="M17 4v1.6M17 11.4V13M12.5 8.5h1.6M19.9 8.5h1.6"/>'),
-    'rap': S('<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M9 7.5l1.5 1.6L12 7.5l1.5 1.6L15 7.5"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>'),
-    'selfie': S('<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.8l1.6-2.2h6.2L16.7 7h2.8A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.8"/><path d="M10.2 13h3.6" stroke-width="2.4"/><circle cx="18.2" cy="9.6" r=".8" fill="currentColor"/>'),
-    'harita': S('<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'),
-    'muzik': S('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
-    'terminal': S('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/>'),
-    'krom-klinik': S('<path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/><path d="M12 7.5v2M12 14.5v2M7.5 12h2M14.5 12h2" stroke-width="1.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>'),
-    'cuzdan': S('<path d="M4 7h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h2"/>'),
+    'neyine': S('<path d="M5 5h14v14H5z" transform="rotate(8 12 12)"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/>'),
+    'rap': S('<path d="M9 3h6v10a3 3 0 0 1-6 0z"/><path d="M6 11v2a6 6 0 0 0 12 0v-2M12 19v3M9 22h6"/><path d="M10.5 6h3"/>'),
+    'selfie': S('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 1.5-2h5L16 6"/><circle cx="12" cy="13" r="4"/><circle cx="18" cy="9.5" r="1" fill="currentColor"/><path d="m5 3 1 2M19 3l-1 2" stroke-width="1.5"/>'),
+    'harita': S('<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/><path d="M12 7c-2 0-3.5 1.5-3.5 3.3 0 2.4 3.5 5.7 3.5 5.7s3.5-3.3 3.5-5.7C15.5 8.5 14 7 12 7z"/><circle cx="12" cy="10.3" r="1" fill="currentColor"/>'),
+    'muzik': S('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M9 8 20 6"/>'),
+    'terminal': S('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 4 3-4 3M13 15h4"/><path d="M7 2h10"/>'),
+    'krom-klinik': S('<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6v2M12 16v2M6 12h2M16 12h2" stroke-width="1.2"/>'),
+    'cuzdan': S('<rect x="3" y="6" width="18" height="14" rx="2"/><path d="m4 6 12-3 2 3M15 11h6v5h-6a2.5 2.5 0 0 1 0-5z"/><circle cx="16" cy="13.5" r=".7" fill="currentColor"/>'),
     'kilit': S('<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/>')
   };
   var KILIT_ROZET = '<span class="kilit-rozet"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="4.5" y="10" width="15" height="11" rx="2" fill="currentColor"/></svg></span>';

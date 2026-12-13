@@ -1,0 +1,92 @@
+/* Agent OS 2.0 isolated layer */
+:root { --os2-accent: #fcee09; }
+.os2-launchers { display:flex; gap:7px; padding:0 0 10px; }
+.os2-launch { flex:1; min-width:0; min-height:44px; padding:10px 5px; border:1px solid color-mix(in srgb,var(--os2-accent) 55%,transparent); border-radius:9px; color:var(--os2-accent); background:rgba(5,8,18,.82); font:600 10px/1.2 "IBM Plex Mono",monospace; letter-spacing:.08em; }
+.os2-launch:active { transform:scale(.97); background:color-mix(in srgb,var(--os2-accent) 18%,#080a12); }
+.os2-modal { position:absolute; inset:0; z-index:45; display:grid; place-items:center; padding:calc(env(safe-area-inset-top) + 20px) 14px calc(env(safe-area-inset-bottom) + 20px); background:rgba(0,0,0,.78); backdrop-filter:blur(12px); }
+.os2-modal[hidden],.os2-view[hidden] { display:none; }
+.os2-box { width:100%; max-width:440px; max-height:100%; overflow:auto; padding:17px; border:1px solid color-mix(in srgb,var(--os2-accent) 55%,transparent); border-radius:17px; background:linear-gradient(145deg,rgba(17,21,39,.98),rgba(5,7,14,.98)); box-shadow:0 0 34px color-mix(in srgb,var(--os2-accent) 17%,transparent); }
+.os2-modal-head { display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.12); color:var(--os2-accent); letter-spacing:.1em; }
+.os2-close { font-size:27px; padding:0 7px; }
+.os2-muted { color:#9ca4bd; font-size:10px; line-height:1.6; letter-spacing:.06em; }
+.os2-chat-log { display:flex; flex-direction:column; gap:9px; max-height:48vh; overflow:auto; padding:10px 0; }
+.os2-bubble { white-space:pre-wrap; padding:11px 12px; border-radius:11px; font-size:12px; line-height:1.55; }
+.os2-bubble.agent { background:rgba(0,229,255,.09); border-left:2px solid #00e5ff; }
+.os2-bubble.user { align-self:flex-end; max-width:90%; background:rgba(252,238,9,.1); border-right:2px solid var(--os2-accent); }
+.os2-chat-form { display:flex; gap:7px; }
+.os2-chat-form input { min-width:0; flex:1; padding:12px; border:1px solid rgba(255,255,255,.2); border-radius:9px; background:#090d19; color:#fff; font:16px "IBM Plex Mono",monospace; }
+.os2-chat-form button { padding:0 12px; border-radius:9px; background:var(--os2-accent); color:#101426; font:600 10px "IBM Plex Mono",monospace; }
+.os2-setting { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 2px; border-bottom:1px solid rgba(255,255,255,.09); font-size:12px; }
+.os2-setting select { max-width:55%; padding:8px; border:1px solid rgba(255,255,255,.2); border-radius:7px; background:#101426; color:#fff; font:11px "IBM Plex Mono",monospace; }
+.os2-setting input { width:19px; height:19px; accent-color:var(--os2-accent); }
+.os2-secret { margin:10px 0; padding:12px; border:1px solid rgba(252,238,9,.25); border-radius:10px; background:rgba(252,238,9,.06); }
+.os2-secret b { color:var(--os2-accent); font-size:12px; }
+.os2-secret p { margin:6px 0 0; color:#c6cbe0; font-size:11px; line-height:1.5; }
+.os2-toast { position:absolute; z-index:49; left:14px; right:14px; top:calc(env(safe-area-inset-top) + 42px); padding:13px; border:1px solid var(--os2-accent); border-radius:10px; background:#101426; color:var(--os2-accent); text-align:center; font:600 10px "IBM Plex Mono",monospace; opacity:0; transform:translateY(-12px); pointer-events:none; transition:.25s; }
+.os2-toast.show { opacity:1; transform:none; }
+.os2-static *,body.os2-static * { animation:none!important; transition:none!important; }
+.os2-static *::before,body.os2-static *::before,.os2-static *::after,body.os2-static *::after { animation:none!important; transition:none!important; }
+.os2-subtle *,body.os2-subtle * { transition-duration:.18s!important; }
+body.os2-night .ana { filter:brightness(.82); }
+@media(prefers-reduced-motion:reduce){.os2-launch,.os2-modal,.os2-toast{transition:none!important;animation:none!important}}
+
+
+/* Agent OS 2.0 — Constant City home interface refresh */
+:root {
+  --os2-accent: #fcee09;
+  --os2-cyan: #00e5ff;
+  --os2-pink: #ff2e9f;
+}
+.ana { padding: calc(var(--ust) + 42px) 17px calc(var(--alt) + 13px); }
+.ana-ust { margin: 5px 3px 15px; align-items: flex-end; }
+.ana-baslik { font-size: 38px; letter-spacing: .11em; text-shadow: 2px 0 0 var(--os2-pink), -2px 0 0 var(--os2-cyan), 0 0 22px rgba(0,229,255,.22); }
+.ana-alt { font-size: 9px; letter-spacing: .22em; color: var(--os2-accent); opacity: .9; }
+.ayar-dugme { width: 42px; height: 42px; border-radius: 14px; color: var(--os2-cyan); border-color: rgba(0,229,255,.35); background: linear-gradient(145deg,rgba(0,229,255,.10),rgba(8,10,20,.82)); box-shadow: 0 0 18px rgba(0,229,255,.09), inset 0 0 12px rgba(0,229,255,.06); }
+.os2-launchers { gap: 8px; padding: 9px 0 15px; }
+.os2-launch { min-height: 42px; border-radius: 10px; letter-spacing: .12em; font-size: 9px; background: linear-gradient(135deg,rgba(15,20,35,.96),rgba(5,7,14,.9)); box-shadow: inset 0 0 16px rgba(255,255,255,.025), 0 5px 18px rgba(0,0,0,.22); }
+.os2-launch:nth-child(1) { color: var(--os2-cyan); border-color: rgba(0,229,255,.45); }
+.os2-launch:nth-child(2) { color: var(--os2-accent); border-color: rgba(252,238,9,.45); }
+.os2-launch:nth-child(3) { color: var(--os2-pink); border-color: rgba(255,46,159,.45); }
+.izgara { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 19px 8px; padding: 4px 1px 14px; }
+.uyg { gap: 7px; min-height: 91px; }
+.uyg-ikon {
+  width: 58px; height: 58px; border-radius: 17px;
+  background: radial-gradient(circle at 28% 18%,color-mix(in srgb,var(--renk) 24%,transparent),transparent 68%),linear-gradient(145deg,rgba(17,21,38,.96),rgba(5,7,14,.98));
+  border: 1px solid color-mix(in srgb,var(--renk) 82%,rgba(255,255,255,.18));
+  box-shadow: 0 5px 18px rgba(0,0,0,.32),0 0 13px color-mix(in srgb,var(--renk) 24%,transparent),inset 0 0 15px color-mix(in srgb,var(--renk) 10%,transparent);
+  overflow: visible;
+}
+.uyg-ikon::after { content:""; position:absolute; inset:4px; border:1px solid color-mix(in srgb,var(--renk) 16%,transparent); border-radius:12px; pointer-events:none; }
+.uyg-ikon svg { width:31px; height:31px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 5px color-mix(in srgb,var(--renk) 45%,transparent)); }
+.uyg[data-id="citynet"] .uyg-ikon svg { stroke-width:2.8; }
+.uyg[data-id="is-panosu"] .uyg-ikon { background:linear-gradient(145deg,#f9d900,#b58b00); color:#101014; border-color:#ffe94a; box-shadow:0 0 18px rgba(252,226,10,.26),inset 0 0 12px rgba(255,255,255,.2); }
+.ikon-harf { font:900 36px/1 Anton,Impact,sans-serif; color:#17140a; text-shadow:1px 1px 0 rgba(255,255,255,.18); }
+.uyg[data-id="zarnet"] .uyg-ikon { border-color:#fcee09; }
+.uyg[data-id="citynet"] .uyg-ikon { border-color:#00e5ff; }
+.uyg[data-id="bd-arsivi"] .uyg-ikon { border-color:#ff2e9f; }
+.uyg-ad { font-size:9.5px; font-weight:600; letter-spacing:.015em; color:#e8ebfa; line-height:1.25; text-shadow:0 2px 5px #000; }
+.uyg.yakinda .uyg-ikon { filter:grayscale(.65) brightness(.68); }
+.dock { margin-top:7px; padding:10px 9px; border-radius:22px; background:linear-gradient(180deg,rgba(15,19,35,.78),rgba(5,7,14,.88)); border:1px solid rgba(0,229,255,.17); box-shadow:0 -5px 25px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.04); }
+.dock .uyg-ikon { width:49px; height:49px; border-radius:15px; }
+.dock .uyg-ikon svg { width:26px; height:26px; }
+@media (max-width:360px) {
+  .ana { padding-left:13px; padding-right:13px; }
+  .izgara { gap:16px 5px; }
+  .uyg-ikon { width:53px; height:53px; }
+  .uyg-ad { font-size:9px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .uyg-ikon,.os2-launch { transition:none !important; }
+}
+
+/* Duvar kâğıdı seçici (System Control) */
+.os2-wall-wrap { padding:14px 0 4px; }
+.os2-wall-title { margin:0 0 10px; color:var(--os2-accent); font:600 10px/1.2 "IBM Plex Mono",monospace; letter-spacing:.12em; }
+.os2-wall-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.os2-wall { position:relative; aspect-ratio:9 / 16; padding:0; overflow:hidden; border:2px solid rgba(255,255,255,.14); border-radius:10px; background:#090d19; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.os2-wall img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; -webkit-user-drag:none; }
+.os2-wall-ad { position:absolute; left:0; right:0; bottom:0; padding:3px 2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; color:#fff; background:rgba(0,0,0,.72); font:600 8.5px/1.2 "IBM Plex Mono",monospace; }
+.os2-wall.secili { border-color:var(--os2-accent); box-shadow:0 0 14px color-mix(in srgb,var(--os2-accent) 55%,transparent); }
+.os2-wall.secili::after { content:"✓"; position:absolute; top:3px; right:3px; width:18px; height:18px; border-radius:50%; background:var(--os2-accent); color:#101426; font:700 11px/18px "IBM Plex Mono",monospace; text-align:center; }
+.os2-wall.yukleniyor { opacity:.55; }
+.os2-wall-caption { margin:10px 0 0; }

@@ -1,14 +1,16 @@
 /* Agent service worker. Sadece bu sitenin kendi dosyalarını yönetir.
    /citynet/ ve /ZAR-NET/ altındaki yollara hiç dokunmaz: onların kendi service worker'ları var.
    Uygulama dosyalarını değiştirince SURUM'ü artır. */
-var SURUM = 'agent-v17';
+var SURUM = 'agent-v21-os2';
 var KABUK = [
   '/',
   '/index.html',
   '/style.css?v=5',
-  '/app.js?v=15',
+  '/app.js?v=17',
   '/muzik.js?v=2',
   '/fixerinden.js?v=2',
+  '/agent-os-2.css?v=4',
+  '/agent-os-2.js?v=4',
   '/manifest.json',
   '/data/uygulamalar.json',
   '/data/muzik.json',
@@ -18,7 +20,18 @@ var KABUK = [
   '/icons/apple-touch-icon.png',
   '/gorseller/duvar/neon-sokak.jpg',
   '/gorseller/duvar/atesbocekleri.jpg',
-  '/gorseller/duvar/pirana.jpg'
+  '/gorseller/duvar/pirana.jpg',
+  // Constant City paketi: varsayılan duvar ve tüm küçük önizlemeler baştan önbellekte (toplam ~130 KB).
+  // Diğer 4 paket duvarı (~400 KB) ilk seçildiğinde indirilip önbelleğe girer, veri boşa harcanmaz.
+  '/gorseller/duvar/cc-yumruk.webp',
+  '/gorseller/duvar/cc-yumruk-k.webp',
+  '/gorseller/duvar/cc-humvee-k.webp',
+  '/gorseller/duvar/cc-sahne-k.webp',
+  '/gorseller/duvar/cc-drift-k.webp',
+  '/gorseller/duvar/cc-sokak-k.webp',
+  '/gorseller/duvar/neon-sokak-k.webp',
+  '/gorseller/duvar/atesbocekleri-k.webp',
+  '/gorseller/duvar/pirana-k.webp'
 ];
 var BASKA_SITELER = ['/citynet/', '/ZAR-NET/', '/citynet', '/ZAR-NET'];
 
