@@ -49,6 +49,7 @@ Cyberpunk RED'de herkesin cebinde bir Agent, yani akıllı telefon var. Bu proje
   - `taramalar`: her karakterin vücut taraması. `implantlar` ve `bulgular` satırlarında `bolge`: `kafa`, `gozler`, `boyun`, `govde`, `sol-kol`, `sag-kol`, `bacaklar`. Sadece kanonda geçen ya da masada söylenen şeyleri yaz (şu an: Aldacı ve Akbaba'nın sol kolu, Mehmet'in bardak, boğulma ve coşturucu bulguları). `oneri` klinik satış önerisidir, uydurma serbest.
   - `kampanyalar` ve `saatler` (randevu saatleri).
   - Randevu gösterimliktir: onay animasyonu ve randevu kartı çıkar, hiçbir şey kaydedilmez, bakiye değişmez.
+- TEPEGÖZ (`/cctv/`, uygulama id'si `cctv`): şehrin büyük şirketlerinin kurduğu güvenlik ağı TEPEGÖZ'ün kamera uygulaması. Kâğıt üstünde güvenlik, asıl derdi şehri izlemek ve korkutmak; kameraları herkese açık yayına aldı. Slogan "Tek göz, bütün şehir." Logo kırmızı bebekli lens-göz (`cctv/images/tepegoz-logo.webp`, ikon `gorseller/ikon/tepegoz.webp`). Kameralar `cctv/data/cameras.json` içinde, her kamera bir satır (`id`, `name`, `location`, `thumbnail`, `video`); videolar `cctv/media/`, küçük görseller `cctv/images/`. CityNet'te `tepegoz` hesabı ve ajanı var. CC-TV ise ayrı şey: CityNet'teki haber kanalı.
 - Kilit ekranındaki bildirimlerde CityNet gibi sadece saat görünür (`zaman` içindeki gün kısmı şimdilik gösterilmez).
 
 ## Kilit ekranı

@@ -1,7 +1,7 @@
 /* Agent service worker. Sadece bu sitenin kendi dosyalarını yönetir.
    /citynet/ ve /ZAR-NET/ altındaki yollara hiç dokunmaz: onların kendi service worker'ları var.
    Uygulama dosyalarını değiştirince SURUM'ü artır. */
-var SURUM = 'agent-v27-cctv';
+var SURUM = 'agent-v28-tepegoz';
 var KABUK = [
   '/', '/index.html', '/style.css?v=6', '/app.js?v=18', '/muzik.js?v=2',
   '/fixerinden.js?v=2', '/agent-os-2.css?v=5', '/agent-os-2.js?v=7',
@@ -24,8 +24,8 @@ var KABUK = [
   '/gorseller/ikon/muzik.webp', '/gorseller/ikon/terminal.webp',
   '/gorseller/ikon/krom-klinik.webp', '/gorseller/ikon/cuzdan.webp',
   '/gorseller/ikon/agent-ai.webp',
-  '/gorseller/ikon/cctv.svg',
-  '/cctv/', '/cctv/index.html', '/cctv/style.css?v=1', '/cctv/app.js?v=1',
+  '/gorseller/ikon/tepegoz.webp',
+  '/cctv/', '/cctv/index.html', '/cctv/style.css?v=3', '/cctv/app.js?v=3', '/cctv/images/tepegoz-logo.webp',
   '/cctv/data/cameras.json',
   '/cctv/images/cam-001.jpg', '/cctv/images/cam-002.jpg',
   '/cctv/images/cam-003.jpg', '/cctv/images/cam-004.jpg'

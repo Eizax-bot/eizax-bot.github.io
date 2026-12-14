@@ -9,7 +9,7 @@
   {"id":"rap","ad":"Rap Düellosu","aciklama":"Mor Minder'a karşı Pirana rap kapışması","url":"/rap/","durum":"acik","renk":"#b04dff","ikon":"/gorseller/ikon/rap.webp"},
   {"id":"selfie","ad":"Krom Selfie","aciklama":"Ön kamera, krom çıkartmalar ve karakter filtreleri","url":"/selfie/","durum":"acik","renk":"#22e3f0","ikon":"/gorseller/ikon/selfie.webp"},
   {"id":"harita","ad":"Harita","aciklama":"Constant City'de gidilen yerler","url":null,"durum":"yakinda","renk":"#3be8b0","ikon":"/gorseller/ikon/harita.webp"},
-  {"id":"cctv","ad":"CC-TV","aciklama":"Constant City güvenlik kamera ağı","url":"/cctv/","durum":"acik","renk":"#63dce8","ikon":"/gorseller/ikon/cctv.svg"},
+  {"id":"cctv","ad":"TEPEGÖZ","aciklama":"Şehir kameraları canlı yayında. Tek göz, bütün şehir.","url":"/cctv/","durum":"acik","renk":"#ff452e","ikon":"/gorseller/ikon/tepegoz.webp"},
   {"id":"muzik","ad":"Müzik","aciklama":"Ateşböcekleri ve şehrin listeleri","url":"#muzik","durum":"acik","renk":"#ff9f1c","ikon":"/gorseller/ikon/muzik.webp"},
   {"id":"terminal","ad":"Terminal","aciklama":"...","url":null,"durum":"yakinda","renk":"#9d4edd","ikon":"/gorseller/ikon/terminal.webp"},
   {"id":"krom-klinik","ad":"Krom Klinik","aciklama":"Sibernetik kataloğu, vücut tarama, randevu, kampanyalar","url":"/krom-klinik/","durum":"acik","renk":"#7fdcff","ikon":"/gorseller/ikon/krom-klinik.webp"},
