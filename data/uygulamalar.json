@@ -1,18 +1,137 @@
 [
-  {"id":"citynet","ad":"CityNet","aciklama":"Şehrin sosyal ağı","url":"/citynet/","durum":"acik","renk":"#22e3f0","ikon":"/gorseller/ikon/citynet.webp"},
-  {"id":"bd-arsivi","ad":"BD Arşivi","aciklama":"Kayıtlı anılar: hikâye, karakterler, bölümler","url":"/bd-arsivi/","durum":"acik","renk":"#ff3d9a","ikon":"/gorseller/ikon/bd-arsivi.webp"},
-  {"id":"kacis","ad":"Kaçış","aciklama":"Gece şehrinde sonsuz koşu","url":"/kacis/","durum":"acik","renk":"#e01e37","ikon":"/gorseller/ikon/kacis.webp"},
-  {"id":"cenaze-isi","ad":"Cenaze İşi","aciklama":"Fil'in işini kendi başına dene","url":"/ZAR-NET/cenaze/","durum":"acik","renk":"#a29c95","ikon":"/gorseller/ikon/cenaze-isi.webp"},
-  {"id":"zarnet","ad":"ZAR//NET","aciklama":"Zar atıcı","url":"/ZAR-NET/","durum":"acik","renk":"#fce20a","ikon":"/gorseller/ikon/zarnet.webp"},
-  {"id":"is-panosu","ad":"Fixerinden","aciklama":"Fixer ilanları: alınan, açık ve biten işler","url":"#fixerinden","durum":"acik","renk":"#fce20a","ikon":"/gorseller/ikon/is-panosu.webp"},
-  {"id":"neyine","ad":"NEYİNE?","aciklama":"Kampanyaya sahte eb ile bahis","url":"/neyine/","durum":"acik","renk":"#3bff8a","ikon":"/gorseller/ikon/neyine.webp"},
-  {"id":"rap","ad":"Rap Düellosu","aciklama":"Mor Minder'a karşı Pirana rap kapışması","url":"/rap/","durum":"acik","renk":"#b04dff","ikon":"/gorseller/ikon/rap.webp"},
-  {"id":"selfie","ad":"Krom Selfie","aciklama":"Ön kamera, krom çıkartmalar ve karakter filtreleri","url":"/selfie/","durum":"acik","renk":"#22e3f0","ikon":"/gorseller/ikon/selfie.webp"},
-  {"id":"harita","ad":"Harita","aciklama":"Constant City'de gidilen yerler","url":null,"durum":"yakinda","renk":"#3be8b0","ikon":"/gorseller/ikon/harita.webp"},
-  {"id":"cctv","ad":"TEPEGÖZ","aciklama":"Şehir kameraları canlı yayında. Tek göz, bütün şehir.","url":"/cctv/","durum":"acik","renk":"#ff452e","ikon":"/gorseller/ikon/tepegoz.webp"},
-  {"id":"muzik","ad":"Müzik","aciklama":"Ateşböcekleri ve şehrin listeleri","url":"#muzik","durum":"acik","renk":"#ff9f1c","ikon":"/gorseller/ikon/muzik.webp"},
-  {"id":"terminal","ad":"Terminal","aciklama":"...","url":null,"durum":"yakinda","renk":"#9d4edd","ikon":"/gorseller/ikon/terminal.webp"},
-  {"id":"krom-klinik","ad":"Krom Klinik","aciklama":"Sibernetik kataloğu, vücut tarama, randevu, kampanyalar","url":"/krom-klinik/","durum":"acik","renk":"#7fdcff","ikon":"/gorseller/ikon/krom-klinik.webp"},
-  {"id":"cuzdan","ad":"KROMBANK","aciklama":"Banka: bakiye, hesap dökümü, eb gönder","url":"/krombank/","durum":"acik","renk":"#cfd8e3","ikon":"/gorseller/ikon/cuzdan.webp"},
-  {"id":"agent-ai","ad":"Agent AI","aciklama":"Constant City karakterleri ve kayıtlarıyla sohbet","url":"#agent-ai","durum":"acik","renk":"#22e3f0","ikon":"/gorseller/ikon/agent-ai.webp"}
+  {
+    "id": "citynet",
+    "ad": "CityNet",
+    "aciklama": "Şehrin sosyal ağı",
+    "url": "/citynet/",
+    "durum": "acik",
+    "renk": "#22e3f0",
+    "ikon": "/gorseller/ikon/citynet.webp"
+  },
+  {
+    "id": "bd-arsivi",
+    "ad": "BD Arşivi",
+    "aciklama": "Kayıtlı anılar: hikâye, karakterler, bölümler",
+    "url": "/bd-arsivi/",
+    "durum": "acik",
+    "renk": "#ff3d9a",
+    "ikon": "/gorseller/ikon/bd-arsivi.webp"
+  },
+  {
+    "id": "kacis",
+    "ad": "Kaçış",
+    "aciklama": "Gece şehrinde sonsuz koşu",
+    "url": "/kacis/",
+    "durum": "acik",
+    "renk": "#e01e37",
+    "ikon": "/gorseller/ikon/kacis.webp"
+  },
+  {
+    "id": "zarnet",
+    "ad": "ZAR//NET",
+    "aciklama": "Zar atıcı",
+    "url": "/ZAR-NET/",
+    "durum": "acik",
+    "renk": "#fce20a",
+    "ikon": "/gorseller/ikon/zarnet.webp"
+  },
+  {
+    "id": "is-panosu",
+    "ad": "Fixerinden",
+    "aciklama": "Fixer ilanları: alınan, açık ve biten işler",
+    "url": "#fixerinden",
+    "durum": "acik",
+    "renk": "#fce20a",
+    "ikon": "/gorseller/ikon/is-panosu.webp"
+  },
+  {
+    "id": "neyine",
+    "ad": "NEYİNE?",
+    "aciklama": "Kampanyaya sahte eb ile bahis",
+    "url": "/neyine/",
+    "durum": "acik",
+    "renk": "#3bff8a",
+    "ikon": "/gorseller/ikon/neyine.webp"
+  },
+  {
+    "id": "rap",
+    "ad": "Rap Düellosu",
+    "aciklama": "Mor Minder'a karşı Pirana rap kapışması",
+    "url": "/rap/",
+    "durum": "acik",
+    "renk": "#b04dff",
+    "ikon": "/gorseller/ikon/rap.webp"
+  },
+  {
+    "id": "selfie",
+    "ad": "Krom Selfie",
+    "aciklama": "Ön kamera, krom çıkartmalar ve karakter filtreleri",
+    "url": "/selfie/",
+    "durum": "acik",
+    "renk": "#22e3f0",
+    "ikon": "/gorseller/ikon/selfie.webp"
+  },
+  {
+    "id": "harita",
+    "ad": "Harita",
+    "aciklama": "Constant City'de gidilen yerler",
+    "url": null,
+    "durum": "yakinda",
+    "renk": "#3be8b0",
+    "ikon": "/gorseller/ikon/harita.webp"
+  },
+  {
+    "id": "cctv",
+    "ad": "TEPEGÖZ",
+    "aciklama": "Şehir kameraları canlı yayında. Tek göz, bütün şehir.",
+    "url": "/cctv/",
+    "durum": "acik",
+    "renk": "#ff452e",
+    "ikon": "/gorseller/ikon/tepegoz.webp"
+  },
+  {
+    "id": "muzik",
+    "ad": "Müzik",
+    "aciklama": "Ateşböcekleri ve şehrin listeleri",
+    "url": "#muzik",
+    "durum": "acik",
+    "renk": "#ff9f1c",
+    "ikon": "/gorseller/ikon/muzik.webp"
+  },
+  {
+    "id": "terminal",
+    "ad": "Terminal",
+    "aciklama": "...",
+    "url": null,
+    "durum": "yakinda",
+    "renk": "#9d4edd",
+    "ikon": "/gorseller/ikon/terminal.webp"
+  },
+  {
+    "id": "krom-klinik",
+    "ad": "Krom Klinik",
+    "aciklama": "Sibernetik kataloğu, vücut tarama, randevu, kampanyalar",
+    "url": "/krom-klinik/",
+    "durum": "acik",
+    "renk": "#7fdcff",
+    "ikon": "/gorseller/ikon/krom-klinik.webp"
+  },
+  {
+    "id": "cuzdan",
+    "ad": "KROMBANK",
+    "aciklama": "Banka: bakiye, hesap dökümü, eb gönder",
+    "url": "/krombank/",
+    "durum": "acik",
+    "renk": "#cfd8e3",
+    "ikon": "/gorseller/ikon/cuzdan.webp"
+  },
+  {
+    "id": "agent-ai",
+    "ad": "Agent AI",
+    "aciklama": "Constant City karakterleri ve kayıtlarıyla sohbet",
+    "url": "#agent-ai",
+    "durum": "acik",
+    "renk": "#22e3f0",
+    "ikon": "/gorseller/ikon/agent-ai.webp"
+  }
 ]
