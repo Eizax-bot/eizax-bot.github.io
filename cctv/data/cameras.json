@@ -1,0 +1,6 @@
+[
+  {"id":"CAM-001","name":"CONTAINER DISTRICT","location":"C-17 // KONTEYNER MAHALLESİ","thumbnail":"images/cam-001.jpg","video":"media/cam-001.mp4"},
+  {"id":"CAM-002","name":"HAT 204","location":"204 // TOPLU TAŞIMA DURAĞI","thumbnail":"images/cam-002.jpg","video":"media/cam-002.mp4"},
+  {"id":"CAM-003","name":"NIGHT MARKET","location":"GECE PAZARI // MERKEZ","thumbnail":"images/cam-003.jpg","video":"media/cam-003.mp4"},
+  {"id":"CAM-004","name":"INDUSTRIAL ZONE","location":"B-04 DOCK // KARMA METALWORKS","thumbnail":"images/cam-004.jpg","video":"media/cam-004.mp4"}
+]
