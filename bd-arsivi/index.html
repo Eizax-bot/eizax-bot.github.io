@@ -226,8 +226,8 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 104px;color:var(--
         <h2>Ayhan nerede?</h2>
         <dl>
           <dt>Son görüldüğü yer</dt><dd>Krematoryum, cenaze grubunun takımıyla</dd>
-          <dt>Kimin elinde</dt><dd>Cesedi çaldıkları çete</dd>
-          <dt>Son işaret</dt><dd>Hesabından Japonca bir gönderi, gece 04:44</dd>
+          <dt>Kimin elinde</dt><dd>Tiger Claws</dd>
+          <dt>Son işaret</dt><dd>Mehmet aradığında telefonunu bir Tiger Claw üyesi açtı. Ertesi gece 04:44'te hesabından Japonca bir gönderi düştü.</dd>
           <dt>Durum</dt><dd>Ölü mü diri mi, bilinmiyor</dd>
         </dl>
       </div>
@@ -236,9 +236,9 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 104px;color:var(--
         <ul>
           <li>Ekranı kim hackledi, neden grubun protestosunu hedef aldı?</li>
           <li>Sunucu odasındaki güvenlik görevlisini kim bayılttı?</li>
-          <li>Hanako Takata kim, cesedi neden bu kadar değerli? Vücudundaki izleyiciyi kim taktı?</li>
-          <li>Batu'nun istediği kasada ne vardı?</li>
-          <li>Telefondaki Japonca ses kim, ne için gün saydırıyor?</li>
+          <li>Hanako Takada'nın cesedi neden bu kadar değerli? Vücudundaki izleyiciyi kim taktı?</li>
+          <li>Batu'ya verilen cyberware çipi ne işe yarıyor?</li>
+          <li>Ayhan'ın telefonunu açan Tiger Claw üyesi kim, ne için gün saydırıyor?</li>
           <li>Ayhan sağ mı?</li>
           <li>Kaçan iki Pirana geri dönecek mi?</li>
         </ul>
@@ -253,7 +253,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 104px;color:var(--
     </div>
     <div id="netWrap" hidden>
       <h2 class="nh">Kim kime ne?</h2>
-      <p class="nsub">Seans 3'ün sonuna kadar bilinen bağlar.</p>
+      <p class="nsub">Seans 3'ün sonuna kadar bilinen bağlar; Takada ailesi ve Tiger Claws dahil.</p>
       <div class="netgrid">
         <div>
           <div class="netfig" id="netFig"><svg id="net" aria-label="Karakterlerin ilişki ağı"></svg></div>
@@ -607,7 +607,7 @@ const sessions=[{no:"Seans 1",title:"Ateşböcekleri'nin uzun gecesi",sum:"Mehme
 {p:"Sunucu odası",h:"Siyahlı polisler",t:"Tepeden tırnağa siyah giymiş altı polis bara girip doğruca sunucu odasına gidiyor, ekranları kimin hacklediğini arıyorlar. Aldacı peşlerinden gidiyor. Odada bir güvenlik görevlisi baygın yatıyor. Mehmet polislerle tartışıyor, Aldacı onun adına özür diliyor.",q:[["Buraya en son kim girdi?","polisler"]]},
 {p:"Melda'nın masası",h:"Fatura Mehmet'e",t:"Kaos dinince sahne alanında yalnızca yerde baygın bir hayran ve köşede oturan bar sahibi Melda kalmış. Melda, Mehmet'e bakıp hasarı ondan keseceğini söylüyor. Aldacı Mehmet'in yanında.",q:[["Bu dağınıklığı senin maaşından kesicem.","Melda"],["Benim ne suçum var?","Mehmet"]]},
 {p:"Sahne önü",h:"Baygın hayranın cüzdanı",t:"Aldacı baygın hayranın cüzdanını alıp içine bakıyor ve geri koyuyor. Ardından Mehmet aynı cüzdanı alıp içinden 10 eb çekiyor."},
-{p:"Kapı",h:"Fil içeri giriyor",t:"Fixer Fil bara gelip ekibe bir iş teklif ediyor: Hanako Takata adında ölü birinin cesedini cenazeden çalmak, karşılığı 2000 eb. Ekip işi kabul ediyor ve seans burada bitiyor.",q:[["Gençler, size 2000 eb'lik özel bir görevim var.","Fil"],["Bu iş bende abi.","Aldacı"]]}
+{p:"Kapı",h:"Fil içeri giriyor",t:"Fixer Fil bara gelip ekibe bir iş teklif ediyor: Hanako Takada adında ölü birinin cesedini cenazeden çalmak, karşılığı 2000 eb. Ekip işi kabul ediyor ve seans burada bitiyor.",q:[["Gençler, size 2000 eb'lik özel bir görevim var.","Fil"],["Bu iş bende abi.","Aldacı"]]}
 ]},
 {no:"Seans 2",title:"Piranalar, bir garaj ve bir tren",sum:"Cenaze işi için önce bir araç lazımdı. Gün konteynerde bir sokak kavgasıyla başladı, Akbaba ekibe katıldı, araç pazarlığı da hareket hâlindeki bir trene baskınla sonuçlandı.",beats:[
 {p:"Konteyner ev",h:"Sabah sabah",t:"Aldacı'yla Mehmet konteyner evlerinde yeni uyanmış. Aldacı masada kâğıt haritanın üstünde plan kuruyor, Mehmet Agent'ına gömülmüş. Derken dış duvardan takur tukur sesler geliyor."},
@@ -618,36 +618,41 @@ const sessions=[{no:"Seans 1",title:"Ateşböcekleri'nin uzun gecesi",sum:"Mehme
 {p:"Ray boyu",h:"Trene atlayış",t:"Batu'nun adamı Çaka Çüko arabayı hareket hâlindeki trenin yanına sürüyor, ekip arabadan trene atlıyor.",q:[["Şimdi! Atlayın!","Çaka Çüko"]]},
 {p:"Vagon",h:"Baskın",t:"Aldacı havalandırmadan hedef odanın üstüne sürünüp içeriye flashbang atıyor. Mehmet'le Akbaba kapıdan SWAT ekibi gibi dalıyor. Mehmet tabancasıyla bir adamı, Aldacı tüfeğiyle diğerini indiriyor."}
 ]},
-{no:"Seans 3",title:"Cenaze",sum:"Tren işi kapandı, araba geldi, ekip takım elbiseleriyle bir cenazeye sızdı. Hanako Takata'nın tabutu törenin ortasında kaçırıldı ama krematoryumdan çıkan arabada bir kişi eksikti.",beats:[
+{no:"Seans 3",title:"Cenaze",sum:"Tren işi kapandı, araba geldi, ekip takım elbiseleriyle bir Tiger Claw büyüğünün cenazesine sızdı. Hanako Takada'nın tabutu törenin ortasında kaçırıldı ama krematoryumdan çıkan arabada bir kişi eksikti.",beats:[
 {p:"Trenin kokpiti",h:"Kart masası",t:"Ekip vagonları geçip trenin kokpit odasına ulaşıyor. İçeride iki adam oturmuş kart oynuyor. Oyun uzun sürmüyor: birini Aldacı indiriyor, diğerini Mehmet. Aldacı, Batu'nun istediği kasayı kucaklıyor ve ekip Çaka Çüko'nun arabasına geri atlıyor."},
-{p:"Batu'nun garajı",h:"Teslimat",t:"Çaka arabayı Batu Yabanoğlu'nun garajına geri sürüyor. Teslimatını alan Batu'nun keyfi yerinde. Anlaşma yapılıyor: araba ertesi sabah saat 10'da kapıda olacak."},
-{p:"Konteyner ev",h:"Bol takım",t:"Sabah Mehmet, Ayhan'ı arıyor. Ayhan gitarıyla ve üstünden akan bir takım elbiseyle çıkıp geliyor. Mehmet gitarını kendi gitarının yanına koyduruyor. Ayhan'ın telefonu çalınca Aldacı lafı kısa kesiyor.",q:[["Bize gel, bugün işimiz var.","Mehmet"],["Oğlum, cenazeye gidiyoruz. Sessize al.","Aldacı"]]},
+{p:"Batu'nun garajı",h:"Teslimat",t:"Çaka arabayı Batu Yabanoğlu'nun garajına geri sürüyor. Trenden alınan şey bir cyberware çipi. Çipi teslim alan Batu anlaşmadan memnun; karşılığında arabasını cenaze soygunu için kiralıyor ve bu işte ekibin yanında olduğunu gösteriyor. Araba ertesi sabah saat 10'da kapıda olacak."},
+{p:"Konteyner ev",h:"Bol takım",t:"Sabah Mehmet, Ayhan'ı arıyor. Ayhan bas gitarıyla ve babasından kalma, açık renkli, üstünden akan bir takım elbiseyle çıkıp geliyor. Mehmet gitarını kendi gitarının yanına koyduruyor. Ayhan'ın telefonu çalınca Aldacı lafı kısa kesiyor.",q:[["Bize gel, bugün işimiz var.","Mehmet"],["Oğlum, cenazeye gidiyoruz. Sessize al.","Aldacı"]]},
 {p:"Takımcı",h:"Yolda bir mola",t:"Çaka Çüko ekibi alıyor ama krematoryumdan önce bir takımcıya uğruyor. Aldacı ile Mehmet kişi başı 500 eb'ye pantolon, gömlek ve kravat alıyor."},
 {p:"Krematoryumun önü",h:"İmza isteyen hayran",t:"Krematoryumun önüne cenazede çalacak müzik grubunun vanı yanaşıyor. Ayhan önden gidip imza istiyor, bütün dikkati üstüne çekiyor. Ekip arkadan yaklaşıp üç müzisyeni boğarak indiriyor ve vana tıkıyor. Logolu takımlarını Mehmet, Ayhan ve Akbaba giyiyor."},
-{p:"Tören salonu",h:"Berbat bir konser",t:"Mehmet, Ayhan ve Akbaba sahneye geçiyor, Aldacı cesedin beklediği odanın önünde bekliyor. Mehmet berbat çalıyor, Ayhan ile Akbaba toparlıyor. Bu arada Aldacı tuvalette bir adamdan cenaze odasının kartını aşırıyor. Çiçek odasında kısa bir toplantı yapılıyor."},
-{p:"Tören",h:"Aura konuşması",t:"Tören başlayınca Mehmet söz alıyor. Salonda kimse kılını kıpırdatmıyor. Bir tek sumo güreşçisi cüssesindeki bir koruma etkileniyor ve Mehmet'i birlikte çalmaya davet ediyor.",q:[["Auranızla, sibernetik eşyalarınızla merhumu rahatsız ediyorsunuz.","Mehmet"]]},
-{p:"Cenaze odası",h:"Tabut yola çıkıyor",t:"Kapı açılıyor, Hanako Takata'nın tabutu sedyeyle çıkıyor. Akbaba ile Aldacı iki adamı boyunlarından yakalayıp boğuyor, panikleyen gassalın boğazını Akbaba bıçağıyla kesiyor. Mehmet, Ayhan'a yazıp bir kere çaldırıyor. Tabut arabaya yükleniyor, ekip yola çıkıyor. Ayhan'sız.",q:[["Çıkıyoruz, hadi.","Mehmet'in mesajı"]]},
-{p:"Yol",h:"Japonca bir ses",t:"Yolda Mehmet'in telefonu çalıyor, hattın ucunda Japonca konuşan bir ses var. Akbaba, Hanako'nun vücudundaki izleyiciyi söküp kırıyor.",q:[["Sayılı gün çabuk geçer. Saymaya başla.","Japonca bir ses"]]},
-{p:"Fil",h:"Bir kişi eksik",t:"Çaka Çüko ekibi Fil'e götürüyor. İşi gören Fil memnun, kalan 1500 eb hesaplara yatıyor. Ama ekipte bir kişi eksik: Ayhan, cesedi çaldıkları çetenin elinde kaldı. Ölü mü diri mi, kimse bilmiyor."},
+{p:"Tören salonu",h:"Berbat bir konser",t:"Cenaze sıradan birinin değil: Yakuza yapılanmasını andıran Tiger Claw çetesinin önemli isimlerinden biri son yolculuğuna uğurlanıyor. Mehmet, Ayhan ve Akbaba sahneye geçiyor. Aldacı ceketsiz takımıyla güvenlik görevlisi gibi davranarak içeri sızıyor, cesedin beklediği odanın önünde bekliyor. Mehmet berbat çalıyor, Ayhan ile Akbaba toparlıyor. Bu arada Aldacı tuvalette bir güvenlik görevlisinden cesedin hazırlandığı odanın kartını aşırıyor. Çiçek odasında kısa bir toplantı yapılıyor."},
+{p:"Tören",h:"Aura konuşması",t:"Merhumun büyük oğlu Araka Takada konuşma yaparken Mehmet araya giriyor: merhumun ruhu huzursuz, sıkışmış, hep birlikte özgürleştirmeleri gerekiyor. Amacı kalabalığı tören alanından uzaklaştırıp Aldacı ile Akbaba'ya fırsat yaratmak. Zarlar tutmuyor, salonda kimse kılını kıpırdatmıyor; güvenlik görevlileri Mehmet'i kenara çekip sakinleşmesini, sonra gelmesini söylüyor. Bir tek sumo güreşçisi cüssesindeki koruma Siko-Amo etkileniyor ve Mehmet'i birlikte çalmaya davet ediyor.",q:[["Auranızla, sibernetik eşyalarınızla merhumu rahatsız ediyorsunuz.","Mehmet"]]},
+{p:"Cenaze odası",h:"Tabut yola çıkıyor",t:"Plan tutmayınca Aldacı ile Akbaba beklemeden harekete geçiyor. Kapı açılıyor, Hanako Takada'nın tabutu sedyeyle çıkıyor. Akbaba ile Aldacı iki adamı boyunlarından yakalayıp boğuyor, panikleyen gassalın boğazını Akbaba bıçağıyla kesiyor. Mehmet, Ayhan'a yazıp bir kere çaldırıyor. Ceset, Batu'nun ayarladığı ve Çaka'nın kullandığı araca yükleniyor.",q:[["Çıkıyoruz, hadi.","Mehmet'in mesajı"]]},
+{p:"Krematoryum çıkışı",h:"Havada",t:"Araba hareket ettiğinde Mehmet hâlâ cenaze alanında. Peşinden koşuyor, son anda kendini arabaya atıyor; Akbaba onu havada yakalayıp içeri çekiyor. Ama Ayhan müzisyen kılığında törende kaldı. Ekip yola çıkıyor. Ayhan'sız."},
+{p:"Yol",h:"Japonca bir ses",t:"Araba uzaklaşınca Mehmet, Ayhan'ı arıyor. Telefonu Ayhan değil, bir Tiger Claw üyesi açıyor ve Japonca konuşuyor. Ayhan artık Tiger Claw'ların elinde. Akbaba, Hanako'nun vücudundaki izleyiciyi söküp kırıyor.",q:[["Sayılı gün çabuk geçer. Sen de günlerini saysan iyi olur.","Ayhan'ın telefonunu açan Tiger Claw üyesi"]]},
+{p:"Fil",h:"Bir kişi eksik",t:"Çaka Çüko ekibi Fil'e götürüyor. İşi gören Fil memnun, kalan 1500 eb hesaplara yatıyor. Ama ekipte bir kişi eksik: Ayhan, Tiger Claw'ların elinde kaldı. Ölü mü diri mi, kimse bilmiyor."},
+{p:"Konteyner ev",h:"İki gitar",t:"Ekip eve dönüyor, ev zaten darmadağın. Ama Mehmet'in gitarı ile Ayhan'ın bas gitarı hâlâ yan yana, sırt sırta dayanmış duruyor. Mehmet için bu artık başarısız bir planın hikâyesi değil: bir kardeşini kaybetti."},
 {p:"CityNet, 04:44",h:"Ayhan'ın hesabı",t:"Ertesi gece Ayhan'ın CityNet hesabından tek bir gönderi düşüyor. Japonca.",q:[["数えられた日々は、すぐに過ぎる。日を数え始めろ。","Ayhan'ın hesabı"]]}
 ]}];
 
-const groups=[["hepsi","Hepsi"],["ekip","Ekip"],["grup","Ateşböcekleri ve bar"],["sehir","Şehir"]];
-const bgs={ekip:"#d7192f",grup:"#8e1424",sehir:"#3a3134"};
+const groups=[["hepsi","Hepsi"],["ekip","Ekip"],["grup","Ateşböcekleri ve bar"],["tiger","Tiger Claws"],["sehir","Şehir"]];
+const bgs={ekip:"#d7192f",grup:"#8e1424",tiger:"#5a0f16",sehir:"#3a3134"};
 const chars=[
-{n:"Aldacı",img:"img/aldaci.jpg",vid:"vid/aldaci.mp4",vp:"vid/aldaci.jpg",r:"Solo",g:"ekip",look:"Siyah tişört üstüne siyah zırh, koyu gözlük, krom sibernetik sol kol.",s:"Yalnız çalışır, insanların çoğundan hoşlanmaz, parayı bölüşmez. Sokak adını İkitelli'de bir tekstil atölyesinin bodrumunda kazandı: ucuz bir işe tek başına girdi, elektriği kesti, sis ve flaş attı, namlu ışıklarına ateş etti. Dört boostergang öldü, biri sağ kaldı. Adı, eski Türk mitolojisinde Erlik'in ölüm habercisi Aldacı'dan geliyor. Seans 3'te cenazede kapı kartını aşırdı, tabutu çıkaran adamlardan birini boğdu. Ayhan geride kalınca hayatında ilk kez şarkı söyledi: \"Yarım Cümle\".",q:["Işıklar gitti... yerin altından almaya geldi.","hayatta kalan boostergang"],a:{hair:"short",gl:"dark",armor:1,metal:1}},
-{n:"Mehmet",img:"img/mehmet.jpg",vid:"vid/mehmet.mp4",vp:"vid/mehmet.jpg",r:"Rockerboy",g:"ekip",look:"Uzun, dağınık rockstar saçı, bıyık, aynalı gözlük; metal aksesuarlı deri sahne kıyafeti, şort, havalı botlar, fütüristik elektro gitar.",s:"Ateşböcekleri'nin solisti. Konser gecesi davulcusunu kaybetti, yenisini iki saatte buldu, kalabalığı anarşiye çağırırken kafasına bardak yedi. Coşturucuya bağımlı. Seans 3'te cenazede sahte grubun solisti oldu, berbat çaldı ve \"aura\" konuşması yaptı. Kaçışta telefonunu Japonca bir ses aradı. Ayhan'ın döneceğine inanıyor.",q:["Herkesin bir hikâyesi var. Benimkini şehir ezberleyecek.","Mehmet"],a:{hair:"long",gl:"mirror",st:1,strap:1}},
-{n:"Akbaba",img:"img/akbaba.jpg",vid:"vid/akbaba.mp4",vp:"vid/akbaba.jpg",r:"Tech",g:"ekip",look:"İlk bakışta Nomad sanılır: dağınık koyu saç, kirli sakal, delik deşik zeytin yeşili kapüşonlu pelerin, çöl kıyafetleri. Sol kolu baştan aşağı metal.",s:"Çölde, yıkık binalar ve hurdaya dönmüş tanklar arasında yaşıyor. Harabe bir duvarın arkasına siniyor, metal koluyla dürbünlü tüfeğini sabitleyip ufku tarıyor. Tech ama tüfeği elinden düşürmüyor. Aldacı'yla boostergang işinden tanışıyorlar. Hiç konuşmuyor, her şeyi işaret diliyle anlatıyor. Seans 2'de ekibe katıldı. Seans 3'te cenazede sahnede çaldı, gassalın boğazını kesti, Hanako'nun vücudundaki izleyiciyi söküp kırdı.",q:["Kiminin canını alırım, kiminin leşini.","Akbaba"],a:{hair:"hood",hc:"#6a6e3f",coat:"#6b5a3e",stub:1,metal:1}},
+{n:"Aldacı",img:"img/aldaci.jpg",vid:"vid/aldaci.mp4",vp:"vid/aldaci.jpg",r:"Solo",g:"ekip",look:"Siyah tişört üstüne siyah zırh, koyu gözlük, krom sibernetik sol kol.",s:"Yalnız çalışır, insanların çoğundan hoşlanmaz, parayı bölüşmez. Sokak adını İkitelli'de bir tekstil atölyesinin bodrumunda kazandı: ucuz bir işe tek başına girdi, elektriği kesti, sis ve flaş attı, namlu ışıklarına ateş etti. Dört boostergang öldü, biri sağ kaldı. Adı, eski Türk mitolojisinde Erlik'in ölüm habercisi Aldacı'dan geliyor. Seans 3'te cenazeye güvenlik görevlisi gibi sızıp kapı kartını aşırdı, tabutu çıkaran adamlardan birini boğdu. Ayhan geride kalınca hayatında ilk kez şarkı söyledi: \"Yarım Cümle\".",q:["Işıklar gitti... yerin altından almaya geldi.","hayatta kalan boostergang"],a:{hair:"short",gl:"dark",armor:1,metal:1}},
+{n:"Mehmet",img:"img/mehmet.jpg",vid:"vid/mehmet.mp4",vp:"vid/mehmet.jpg",r:"Rockerboy",g:"ekip",look:"Uzun, dağınık rockstar saçı, bıyık, aynalı gözlük; metal aksesuarlı deri sahne kıyafeti, şort, havalı botlar, fütüristik elektro gitar.",s:"Ateşböcekleri'nin solisti. Konser gecesi davulcusunu kaybetti, yenisini iki saatte buldu, kalabalığı anarşiye çağırırken kafasına bardak yedi. Coşturucuya bağımlı. Seans 3'te cenazede sahte grubun solisti oldu, berbat çaldı ve Araka Takada'nın konuşmasını bölüp \"aura\" konuşması yaptı; tutmadı. Kaçan arabaya son anda atladı, Akbaba onu havada yakaladı. Ayhan'ı aradığında telefonu bir Tiger Claw üyesi açtı. Evde Ayhan'ın bas gitarı kendi gitarına sırt sırta dayalı duruyor. Ayhan'ın döneceğine inanıyor.",q:["Herkesin bir hikâyesi var. Benimkini şehir ezberleyecek.","Mehmet"],a:{hair:"long",gl:"mirror",st:1,strap:1}},
+{n:"Akbaba",img:"img/akbaba.jpg",vid:"vid/akbaba.mp4",vp:"vid/akbaba.jpg",r:"Tech",g:"ekip",look:"İlk bakışta Nomad sanılır: dağınık koyu saç, kirli sakal, delik deşik zeytin yeşili kapüşonlu pelerin, çöl kıyafetleri. Sol kolu baştan aşağı metal.",s:"Çölde, yıkık binalar ve hurdaya dönmüş tanklar arasında yaşıyor. Harabe bir duvarın arkasına siniyor, metal koluyla dürbünlü tüfeğini sabitleyip ufku tarıyor. Tech ama tüfeği elinden düşürmüyor. Aldacı'yla boostergang işinden tanışıyorlar. Hiç konuşmuyor, her şeyi işaret diliyle anlatıyor. Seans 2'de ekibe katıldı. Seans 3'te cenazede sahnede çaldı, gassalın boğazını kesti, kaçan arabaya atlayan Mehmet'i havada yakaladı, Hanako'nun vücudundaki izleyiciyi söküp kırdı.",q:["Kiminin canını alırım, kiminin leşini.","Akbaba"],a:{hair:"hood",hc:"#6a6e3f",coat:"#6b5a3e",stub:1,metal:1}},
 {n:"Fil",img:"img/fil.jpg",r:"Fixer",g:"sehir",look:"Uzun boylu, iri yapılı; kocaman gözlük, kıvırcık gri saç, bıyık, uzun kahverengi palto, resmi ama eski kıyafetler.",s:"Ekibe 2000 eb'lik cenaze işini getiren fixer. Akbaba'yı eskiden tanıyor; o ekibe katılınca 2000 eb daha ayarlamayı kabul etti. Seans 3'te teslimatı aldı, memnun kaldı ve kalan 1500 eb'yi yatırdı.",q:["Gençler, size 2000 eb'lik özel bir görevim var.","Fil"],a:{hair:"curly",hc:"#a29c95",gl:"big",st:1,coat:"#6b4426",collar:1}},
 {n:"Melda",img:"img/melda.jpg",r:"Bar sahibi",g:"grup",s:"Ateşböcekleri'nin çaldığı barın sahibi. Kaostan sonra köşede oturuyordu; hasarı Mehmet'in maaşından kesecek.",q:["Bu dağınıklığı senin maaşından kesicem.","Melda"],a:{hair:"bob",coat:"#2a2226"}},
 {n:"Cemil",img:"img/cemil.jpg",r:"Eski davulcu",g:"grup",s:"Sevgilisi Balböceği'ni kuliste Mehmet'le yakaladı. Yumruğu boşa gitti, bagetlerini fırlatıp gruptan ayrıldı.",a:{hair:"short",hc:"#2b1d14"}},
 {n:"Balböceği",img:"img/elif.jpg",r:"Cemil'in sevgilisi",g:"grup",s:"Konserden önce kuliste Mehmet'le birlikteydi.",a:{hair:"long",hc:"#4a2c1c",coat:"#2a2226"}},
-{n:"Ayhan",img:"img/ayhan.jpg",r:"Gitarist · Kayıp",g:"grup",s:"Ateşböcekleri'nin gitaristi. Seans 3'te nihayet Previously'ye girdi: bol takımıyla cenaze işine geldi, imza bahanesiyle cenaze grubunu oyaladı, sahnede Mehmet'i toparladı. Ekip krematoryumdan onsuz çıktı. Cesedi çaldıkları çetenin elinde kaldı; ölü mü diri mi bilinmiyor. Hesabından en son Japonca bir gönderi geldi.",a:{hair:"short",hc:"#3b2618",strap:1}},
+{n:"Ayhan",img:"img/ayhan.jpg",r:"Gitarist · Kayıp",g:"grup",s:"Ateşböcekleri'nin gitaristi. Seans 3'te nihayet Previously'ye girdi: babasından kalma bol takımı ve bas gitarıyla cenaze işine geldi, imza bahanesiyle cenaze grubunu oyaladı, sahnede Mehmet'i toparladı. Müzisyen kılığında törende kaldı, ekip krematoryumdan onsuz çıktı. Tiger Claw'ların elinde; Mehmet aradığında telefonunu bir Tiger Claw üyesi açtı. Ölü mü diri mi bilinmiyor. Hesabından en son Japonca bir gönderi geldi.",a:{hair:"short",hc:"#3b2618",strap:1}},
 {n:"Joey Jordioğlu",img:"img/davulcu.jpg",r:"Davulcu",g:"grup",look:"Yüzü siyah beyaz boyalı, saçları kablo gibi parlayan örgüler.",s:"Çok iyi bilinen bir davulcu. Konsere iki saat kala Mehmet'in ısrarına dayanamayıp gruba katıldı.",a:{hair:"short",phones:1}},
 {n:"Hacker",r:"Kimliği bilinmiyor",g:"sehir",s:"Konserde dev ekranı ele geçirip grubun protestosunun sahte olduğunu duyurdu. Siyahlı polisler peşinde.",a:{hair:"hood",mask:1}},
 {n:"Siyahlı polisler",img:"img/polis.jpg",r:"Altı kişi",g:"sehir",s:"Tepeden tırnağa siyah. Kaosun ortasında bara girip doğruca sunucu odasına gittiler, hacker'ı arıyorlar.",a:{hair:"helmet",gl:"visor"}},
-{n:"Hanako Takata",r:"Ölü",g:"sehir",s:"Cesedi, Fil'in cenaze işinin hedefiydi. Seans 3'te tabutu törenin ortasında krematoryumdan kaçırılıp Fil'e teslim edildi. Vücudunda bir izleyici vardı, Akbaba söküp kırdı. Kim olduğu hâlâ bilinmiyor.",a:{hair:"long",faded:1}},
-{n:"Batu Yabanoğlu",img:"img/batu.jpg",r:"Nomad",g:"sehir",look:"Uzun boylu, iri yapılı, kel, top sakallı; deri yelek, dövmeli kollar, motorcu tipi.",s:"Garajında yaşıyor. Akbaba'nın eski dostu. Cesedi taşıyacak araba için 10.000 eb istedi; para olmayınca arabayı tren soygunu karşılığında vermeyi kabul etti. Kasasını aldı, sözünü tuttu: araba ertesi sabah 10'da kapıdaydı.",q:["Paranız yok mu? O zaman bana bir tren soyacaksınız.","Batu"]},
+{n:"Hanako Takada",r:"Ölü · Tiger Claws",g:"tiger",s:"Tiger Claws'un önemli isimlerinden; Takada ailesinin Şişli ve Kağıthane'deki en büyük kolunu yönetiyordu. Araka'nın babası. Cesedi, Fil'in cenaze işinin hedefiydi. Seans 3'te tabutu törenin ortasında krematoryumdan kaçırılıp Fil'e teslim edildi. Vücudunda bir izleyici vardı, Akbaba söküp kırdı.",a:{hair:"long",faded:1}},
+{n:"Araka Takada",img:"img/araka.jpg",r:"Hanako'nun büyük oğlu",g:"tiger",s:"Takada ailesinin muhtemel sıradaki lideri. Genç, soğukkanlı, gelenekçi, kibar ve mesafeli; babası gibi değil. Sibernetikleri sonradan takıldı, nedeni bilinmiyor. Babasının cenazesinde konuşma yaparken sahte grubun solisti Mehmet araya girdi.",a:{hair:"short"}},
+{n:"Siko-Amo",img:"img/siko-amo.jpg",r:"Takada ailesinin koruması",g:"tiger",look:"Sumo güreşçisini andıran iri bir koruma.",s:"Sakin, kibar, beklenmedik anda nüktedan. Aile hiyerarşisinde Araka'nın altında. Cenazede Mehmet'in konuşmasından etkilenen tek kişiydi ve onu birlikte çalmaya davet etti.",a:{hair:"short"}},
+{n:"Tiger Claws",img:"img/tiger-claws.jpg",r:"Örgüt",g:"tiger",look:"Yakuza yapılanmasını andıran bir çete.",s:"Constant City'de üç bölgeyi yönetiyor. Takada ailesi onun çatısı altında; Hanako Takada'nın kolu Şişli ve Kağıthane'de. Cesedi çalınan Hanako onların önemli isimlerindendi. Ayhan şimdi onların elinde.",a:{hair:"short"}},
+{n:"Batu Yabanoğlu",img:"img/batu.jpg",r:"Nomad",g:"sehir",look:"Uzun boylu, iri yapılı, kel, top sakallı; deri yelek, dövmeli kollar, motorcu tipi.",s:"Garajında yaşıyor. Akbaba'nın eski dostu. Cesedi taşıyacak araba için 10.000 eb istedi; para olmayınca arabayı tren soygunu karşılığında vermeyi kabul etti. Trendeki cyberware çipini aldı, memnun kaldı ve arabasını cenaze soygunu için kiraladı: araba ertesi sabah 10'da kapıdaydı.",q:["Paranız yok mu? O zaman bana bir tren soyacaksınız.","Batu"]},
 {n:"Çaka Çüko",img:"img/caka.jpg",r:"Batu'nun adamı",g:"sehir",look:"Alnında sürücü gözlüğü, boynunda kırmızı bandana, kolsuz deri yelek.",s:"Tren işinde arabayı o sürdü, ekibi hareket hâlindeki trenin yanına getirdi. Cenaze günü ekibi takımcıya uğrattı, krematoryumdan tabutla kaçarken de direksiyondaydı.",q:["Şimdi! Atlayın!","Çaka Çüko"]},
 {n:"Piranalar",img:"img/pirana.jpg",r:"Parti çetesi",g:"sehir",look:"Neon parti kıyafetleri, ışıklı zincirler.",s:"İşleri güçleri parti; hep rap yapıp kafiyeyle konuşuyorlar. Aldacı'yla Mehmet'in konteynerine grafiti yaptılar. Çıkan kavgada biri Aldacı'nın kurşunuyla öldü, ikisi kaçtı.",q:["Sprey bizde, parti bizde, sesini kes, kal evinde!","Pirana lideri"]}
 ];
@@ -717,15 +722,18 @@ chipsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
 drawChips();drawCards();
 
 const NODES=[
-{id:"hanako",l:"Hanako",c:"Hanako Takata",n:[.1,.03],w:[.03,.07]},
+{id:"hanako",l:"Hanako",c:"Hanako Takada",n:[0,0.3],w:[0.05,0.6]},
+{id:"tiger",l:"Tiger Claws",c:"Tiger Claws",n:[0.92,0.4],w:[0.3,0.7]},
+{id:"araka",l:"Araka",c:"Araka Takada",n:[0.1,0.15],w:[0.85,0.65]},
+{id:"siko",l:"Siko-Amo",c:"Siko-Amo",n:[0.1,0],w:[1,0.6]},
 {id:"fil",l:"Fil",c:"Fil",n:[.42,.07],w:[.27,.06]},
 {id:"polis",l:"Polisler",c:"Siyahlı polisler",n:[.88,.03],w:[.95,.06]},
-{id:"akbaba",l:"Akbaba",c:"Akbaba",n:[.12,.24],w:[.06,.44]},
+{id:"akbaba",l:"Akbaba",c:"Akbaba",n:[0,0.5],w:[0.05,0]},
 {id:"pirana",l:"Piranalar",c:"Piranalar",n:[.62,.17],w:[.5,.14]},
 {id:"hacker",l:"Hacker",c:"Hacker",n:[.9,.27],w:[.76,.12]},
 {id:"aldaci",l:"Aldacı",c:"Aldacı",n:[.3,.4],w:[.28,.48]},
 {id:"mehmet",l:"Mehmet",c:"Mehmet",n:[.62,.47],w:[.56,.5]},
-{id:"melda",l:"Melda",c:"Melda",n:[.9,.52],w:[.86,.44]},
+{id:"melda",l:"Melda",c:"Melda",n:[0.9,0.57],w:[.86,.44]},
 {id:"batu",l:"Batu",c:"Batu Yabanoğlu",n:[.14,.64],w:[.14,.88]},
 {id:"ayhan",l:"Ayhan",c:"Ayhan",n:[.36,.68],w:[.46,.76]},
 {id:"cemil",l:"Cemil",c:"Cemil",n:[.88,.76],w:[.95,.86]},
@@ -734,7 +742,7 @@ const NODES=[
 {id:"balb",l:"Balböceği",c:"Balböceği",n:[.76,.97],w:[.8,.95]}
 ];
 const EDGES=[
-["fil","hanako","i","cesedi teslim aldı","Ekip Hanako Takata'nın cesedini krematoryumdan çalıp Fil'e teslim etti."],
+["fil","hanako","i","cesedi teslim aldı","Ekip Hanako Takada'nın cesedini krematoryumdan çalıp Fil'e teslim etti."],
 ["fil","aldaci","i","iş bitti","Fil cenaze işini teklif etti, Aldacı \"Bu iş bende abi\" dedi. İş bitti, kalan 1500 eb yattı."],
 ["fil","mehmet","i","iş bitti","Mehmet de Fil'in cenaze işindeydi, ödemesini aldı."],
 ["polis","hacker","g","peşinde","Siyahlı polisler ekranları hackleyeni arıyor."],
@@ -747,18 +755,25 @@ const EDGES=[
 ["cemil","mehmet","g","kavgalı","Cemil ikisini kuliste yakaladı, yumruk salladı ve gruptan ayrıldı."],
 ["mehmet","ayhan","b","kayıp arkadaş","Mehmet sabah onu işe çağırdı. Ekip krematoryumdan Ayhan'sız çıktı. Mehmet hâlâ döneceğini söylüyor."],
 ["aldaci","ayhan","b","Yarım Cümle","Aldacı ona \"Sessize al\" demişti. Ayhan geride kalınca onun için hayatındaki tek şarkıyı söyledi."],
-["ayhan","hanako","g","cenazede kayboldu","Ayhan, Hanako Takata'nın cenazesinde geride kaldı."],
 ["akbaba","hanako","s","izleyiciyi söktü","Akbaba, Hanako'nun vücudundaki izleyiciyi söküp kırdı."],
 ["mehmet","joey","b","yeni davulcu","Konsere iki saat kala Mehmet'in ısrarıyla gruba katıldı."],
 ["fil","akbaba","b","tanıdık","Eskiden tanışıyorlar. Akbaba ekibe katılınca Fil 2000 eb daha ayarlamayı kabul etti."],
 ["akbaba","batu","b","eski dost","Eski dostlar. Akbaba ekibi araç için Batu'nun garajına götürdü."],
-["batu","aldaci","i","tren işi","Araba için 10.000 eb istedi; para olmayınca arabayı tren soygunu karşılığında verdi. Kasa teslim edildi, Batu sözünü tuttu."],
+["batu","aldaci","i","tren işi","Araba için 10.000 eb istedi; para olmayınca arabayı tren soygunu karşılığında verdi. Trendeki cyberware çipi teslim edildi, Batu arabasını cenaze işi için kiraladı."],
 ["batu","caka","b","adamı","Çaka Çüko Batu'nun adamı. Tren işinde de cenaze gününde de arabayı o sürdü."],
 ["pirana","aldaci","g","vurdu","Konteynerin duvarına grafiti yapan Piranalardan birini Aldacı vurdu, ikisi kaçtı."],
-["pirana","mehmet","g","boğdu","Pirana lideri Mehmet'i neredeyse bayıltıyordu."]
+["pirana","mehmet","g","boğdu","Pirana lideri Mehmet'i neredeyse bayıltıyordu."],
+["tiger","hanako","b","önemli ismi","Hanako Takada, Tiger Claws'un önemli isimlerindendi; Takada ailesinin Şişli ve Kağıthane'deki kolunu yönetiyordu."],
+["araka","hanako","b","babası","Araka, Hanako'nun büyük oğlu ve ailenin muhtemel sıradaki lideri."],
+["siko","araka","b","koruma","Siko-Amo Takada ailesinin koruması; aile hiyerarşisinde Araka'nın altında."],
+["tiger","ayhan","g","elinde","Ayhan, Hanako Takada'nın cenazesinde müzisyen kılığında geride kaldı ve Tiger Claw'ların eline geçti. Mehmet aradığında telefonunu bir Tiger Claw üyesi açtı."],
+["tiger","mehmet","g","günlerini say","Telefonu açan Tiger Claw üyesi Mehmet'e Japonca: \"Sayılı gün çabuk geçer. Sen de günlerini saysan iyi olur.\""],
+["mehmet","araka","g","sözünü kesti","Mehmet, babasının cenazesinde konuşan Araka'nın sözünü kesip merhumun ruhunun sıkıştığını anlattı."],
+["siko","mehmet","b","davet","Cenazede Mehmet'in konuşmasından etkilenen tek kişi Siko-Amo'ydu; onu birlikte çalmaya davet etti."],
+["akbaba","mehmet","b","havada yakaladı","Kaçan arabaya son anda atlayan Mehmet'i Akbaba havada yakalayıp içeri çekti."]
 ];
 const ESTY={g:'stroke="#e01e37" stroke-width="2.5"',b:'stroke="#efe9df" stroke-opacity=".75" stroke-width="2"',i:'stroke="#efe9df" stroke-opacity=".6" stroke-width="2" stroke-dasharray="7 5"',s:'stroke="#f4707a" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"'};
-const RING={ekip:"#e01e37",grup:"#8e1424",sehir:"#6b5f62"};
+const RING={ekip:"#e01e37",grup:"#8e1424",tiger:"#ff7a1a",sehir:"#6b5f62"};
 const netSvg=document.getElementById("net"),netFig=document.getElementById("netFig"),netInfo=document.getElementById("netInfo");
 const byName=n=>chars.find(c=>c.n===n);
 const nodeImg=c=>c.img||("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(av(c).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ')));
@@ -775,7 +790,7 @@ const applySel=()=>{
 };
 const drawNet=()=>{
   const W=netFig.clientWidth;if(!W)return;
-  const wide=W>=640,H=wide?Math.round(Math.max(400,Math.min(620,W*.6))):Math.round(W*1.5);
+  const wide=W>=640,H=wide?Math.round(Math.max(440,Math.min(700,W*.75))):Math.round(W*1.8);
   netFig.style.height=H+"px";netSvg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   const r=wide?Math.round(Math.max(28,Math.min(40,W*.036))):Math.round(Math.max(22,Math.min(30,W*.072)));
   const px=r+10,pt=r+8,pb=r+26,P={};
