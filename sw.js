@@ -17,7 +17,7 @@ var KABUK = [
   '/gorseller/duvar/cc-sokak-k.webp', '/gorseller/duvar/neon-sokak-k.webp',
   '/gorseller/duvar/atesbocekleri-k.webp', '/gorseller/duvar/pirana-k.webp',
   '/gorseller/ikon/citynet.webp', '/gorseller/ikon/bd-arsivi.webp',
-  '/gorseller/ikon/kacis.webp',,
+  '/gorseller/ikon/kacis.webp',
   '/gorseller/ikon/zarnet.webp', '/gorseller/ikon/is-panosu.webp',
   '/gorseller/ikon/neyine.webp', '/gorseller/ikon/rap.webp',
   '/gorseller/ikon/selfie.webp', '/gorseller/ikon/harita.webp',

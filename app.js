@@ -378,6 +378,7 @@
     'citynet': S('<path d="M4 4 20 20M20 4 4 20" stroke-width="3.2" stroke-linecap="square"/><path d="M7 4h3l7 16h-3z" fill="currentColor" stroke="none" opacity=".22"/>'),
     'bd-arsivi': S('<path d="M4 5.5h16v13H4z"/><path d="M7 5.5v13M17 5.5v13M9.5 9h5M9.5 12h5M9.5 15h3"/>'),
     'kacis': S('<circle cx="14.5" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="m10 8 4-1 3 3 3 1M10 8 7 12l4 2 3 3M14 17l-2 4M8 14l-3 6M14 10l-2 5"/>'),
+    'cenaze-isi': S('<path d="M8 4h8l3 5-2 11H7L5 9z"/><path d="M12 8v6M9.5 11h5"/><path d="M9 4V2h6v2"/>'),
     'zarnet': S('<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.7 8-4.7M12 12.2V21"/><circle cx="8" cy="9" r=".8" fill="currentColor"/><circle cx="16" cy="9" r=".8" fill="currentColor"/>'),
     'is-panosu': '<span class="ikon-harf">F</span>',
     'neyine': S('<path d="M5 5h14v14H5z" transform="rotate(8 12 12)"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/>'),
