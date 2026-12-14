@@ -13,5 +13,5 @@
   {"id": "terminal", "ad": "Terminal", "aciklama": "...", "url": null, "durum": "yakinda", "renk": "#9d4edd", "ikon": "/gorseller/ikon/terminal.webp"},
   {"id": "krom-klinik", "ad": "Krom Klinik", "aciklama": "Sibernetik kataloğu, vücut tarama, randevu, kampanyalar", "url": "/krom-klinik/", "durum": "acik", "renk": "#7fdcff", "ikon": "/gorseller/ikon/krom-klinik.webp"},
   {"id": "cuzdan", "ad": "KROMBANK", "aciklama": "Banka: bakiye, hesap dökümü, eb gönder", "url": "/krombank/", "durum": "acik", "renk": "#cfd8e3", "ikon": "/gorseller/ikon/cuzdan.webp"},
-  {"id": "agent-ai", "ad": "Agent AI", "aciklama": "Agent'ın yerel asistanı: notlar, saat, şehir bilgisi", "url": "#agent-ai", "durum": "acik", "renk": "#22e3f0", "ikon": "/gorseller/ikon/agent-ai.webp"}
+  {"id": "agent-ai", "ad": "Agent AI", "aciklama": "Constant City karakterleri ve kayıtlarıyla sohbet", "url": "#agent-ai", "durum": "acik", "renk": "#22e3f0", "ikon": "/gorseller/ikon/agent-ai.webp"}
 ]

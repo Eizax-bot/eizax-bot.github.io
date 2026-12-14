@@ -83,7 +83,7 @@
     if (modal.hidden) { try { history.pushState(Object.assign({}, history.state || {}, { os2Modal: kind }), ''); } catch (e) {} }
     modal.hidden = false;
     modal.querySelectorAll('[data-os2-view]').forEach(function (v) { v.hidden = v.dataset.os2View !== kind; });
-    modal.querySelector('.os2-title').textContent = kind === 'ai' ? 'AGENT CORE // ASİSTAN' : 'GİZLİ KAYITLAR';
+    modal.querySelector('.os2-title').textContent = kind === 'ai' ? 'AGENT AI // CONSTANT CITY' : 'GİZLİ KAYITLAR';
     if (kind === 'secrets') renderSecrets();
     var first = modal.querySelector('button, input, select, [tabindex]:not([tabindex="-1"])');
     if (first) first.focus();
@@ -114,38 +114,19 @@
     if (!found.length) list.appendChild(el('p', 'os2-muted', 'Henüz gizli kayıt bulunamadı. Şehir seni izliyor.'));
     found.forEach(function (x) { var card = el('article', 'os2-secret'); card.appendChild(el('b', '', x.title)); card.appendChild(el('p', '', x.body)); list.appendChild(card); });
   }
-  function answerLocal(q) {
-    var s = q.toLowerCase();
-    if (s.indexOf('not ') === 0 || s.indexOf('not:') === 0) {
-      var note = q.replace(/^not\s*:?\s*/i, '').trim().slice(0, 240);
-      if (!note) return 'Boş not kaydedemem. “Not: ...” şeklinde bir metin yaz.';
-      var notes; try { notes = JSON.parse(localStorage.getItem('agent-os2-notes') || '[]'); } catch (e) { notes = []; }
-      if (!Array.isArray(notes)) notes = [];
-      notes.push(note);
-      if (notes.length > 50) notes = notes.slice(-50);
-      try { localStorage.setItem('agent-os2-notes', JSON.stringify(notes)); }
-      catch (e) { return 'Not kaydedilemedi. Cihaz depolaması dolu veya kullanılamıyor.'; }
-      return 'Not yerel cihaza kaydedildi. En fazla 50 not saklanıyor.';
-    }
-    if (s === 'notları sil' || s === 'notlari sil' || s === 'notları temizle' || s === 'notlari temizle') {
-      try { localStorage.removeItem('agent-os2-notes'); return 'Bu cihazdaki yerel notlar silindi.'; }
-      catch (e) { return 'Notlar silinemedi. Cihaz depolaması kullanılamıyor.'; }
-    }
-    if (s.indexOf('notlar') >= 0) {
-      var saved; try { saved = JSON.parse(localStorage.getItem('agent-os2-notes') || '[]'); } catch (e) { saved = []; }
-      if (!Array.isArray(saved)) saved = [];
-      return saved.length ? 'Kayıtlı notların:\n' + saved.map(function (n, i) { return (i + 1) + '. ' + n; }).join('\n') : 'Henüz kayıtlı notun yok. “Not: ...” yazarak ekleyebilirsin.';
-    }
-    if (s.indexOf('saat') >= 0) return 'Yerel saat: ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + '. Şehir takvimi 2045.';
-    if (s.indexOf('constant city') >= 0 || s.indexOf('şehir') >= 0) return 'Constant City // 2045. CCNET bağlantısı mevcut Agent ana ekranındaki şehir akışından sağlanıyor. Şehir verileri şu anda simüle ediliyor.';
-    return 'Agent Core yerel modda. Not eklemek için “Not: ...”, notlarını görmek için “Notlar” yaz. Gerçek yapay zekâ bağlantısı henüz yapılandırılmadı; bu sürüm güvenli arayüz ve yerel komut prototipidir.';
-  }
-  function sendChat() {
+  async function sendChat() {
     var input = $('#os2-chat-input'), log = $('#os2-chat-log');
     var q = input.value.trim(); if (!q) return;
     log.appendChild(el('div', 'os2-bubble user', q));
     input.value = '';
-    log.appendChild(el('div', 'os2-bubble agent', answerLocal(q)));
+    var pending = el('div', 'os2-bubble agent', 'Şehir kayıtları taranıyor…');
+    log.appendChild(pending); log.scrollTop = log.scrollHeight;
+    try {
+      if (!window.AgentAI || typeof window.AgentAI.reply !== 'function') throw new Error('Agent AI motoru yüklenemedi.');
+      pending.textContent = await window.AgentAI.reply(q);
+    } catch (error) {
+      pending.textContent = 'Agent AI şu an yanıt veremiyor. Kayıtlara hiçbir değişiklik yapılmadı.';
+    }
     log.scrollTop = log.scrollHeight;
   }
   function trapTab(box, e) {
@@ -201,12 +182,12 @@
     if (!phone || $('#agent-os2-modal')) return;
     var modal = el('section', 'os2-modal'); modal.id = 'agent-os2-modal'; modal.hidden = true; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Agent OS paneli');
     var box = el('div', 'os2-box'), top = el('header', 'os2-modal-head');
-    top.appendChild(el('b', 'os2-title', 'AGENT CORE'));
+    top.appendChild(el('b', 'os2-title', 'AGENT AI'));
     var close = el('button', 'os2-close', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Paneli kapat'); close.addEventListener('click', function () { closePanel(); }); top.appendChild(close); box.appendChild(top);
     var ai = el('div', 'os2-view'); ai.dataset.os2View = 'ai';
-    ai.appendChild(el('p', 'os2-muted', 'PERSONAL SYSTEM // LOCAL CORE'));
-    var log = el('div', 'os2-chat-log'); log.id = 'os2-chat-log'; log.appendChild(el('div', 'os2-bubble agent', 'Bağlantı hazır. Şimdilik yerel komut modundayım; gerçek AI servisi henüz bağlanmadı.'));
-    var form = el('form', 'os2-chat-form'), input = document.createElement('input'); input.id = 'os2-chat-input'; input.placeholder = 'Agent’a yaz…'; input.maxLength = 500; input.autocomplete = 'off';
+    ai.appendChild(el('p', 'os2-muted', 'CONSTANT CITY // READ-ONLY INTELLIGENCE'));
+    var log = el('div', 'os2-chat-log'); log.id = 'os2-chat-log'; log.appendChild(el('div', 'os2-bubble agent', 'Selam. Ben Agent AI. Constant City kayıtlarını okuyabilirim. Yazma, silme, değiştirme veya işlem yapma yetkim yok.'));
+    var form = el('form', 'os2-chat-form'), input = document.createElement('input'); input.id = 'os2-chat-input'; input.placeholder = 'Şehirde ne merak ediyorsun?'; input.maxLength = 500; input.autocomplete = 'off';
     var send = el('button', '', 'GÖNDER'); send.type = 'submit'; form.appendChild(input); form.appendChild(send); form.addEventListener('submit', function (e) { e.preventDefault(); sendChat(); });
     ai.appendChild(log); ai.appendChild(form); box.appendChild(ai);
     var secrets = el('div', 'os2-view'); secrets.dataset.os2View = 'secrets'; secrets.id = 'os2-secret-list'; box.appendChild(secrets);
