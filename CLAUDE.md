@@ -69,3 +69,16 @@ Cyberpunk RED'de herkesin cebinde bir Agent, yani akıllı telefon var. Bu proje
 - Kilitli uygulamaya dokununca glitch'li bir "ERİŞİM YOK // yakında" uyarısı.
 - Ara sıra sahte sistem bildirimleri: Smash reklamı, "HAT 204 gecikmeli" gibi.
 - Duvar kâğıdını değiştirebilen küçük bir ayarlar ekranı.
+
+## Agent AI // salt okunur
+
+- Agent AI sohbet motoru `agent-ai.js`; mevcut Agent OS sohbet arayüzü `agent-os-2.js` içinde kalır.
+- İlk sürüm kurallı/yerel bilgi motorudur; harici bir LLM servisine bağlı değildir.
+- Okuduğu kaynaklar: `data/cuzdan.json`, `data/isler.json`, `data/bahisler.json`, `data/krom-klinik.json`, `data/muzik.json`, `data/rap.json`, `data/uygulamalar.json` ve `bd-arsivi/index.html` içindeki `sessions`, `chars`, `NODES`, `EDGES` kayıtları.
+- BD Arşivi verileri kod çalıştırılmadan, yalnızca literal veri ayrıştırıcısıyla okunur. Kaynak kayıtlar tek yerde kalır; kopya karakter/seans verisi üretilmez.
+- CityNet'in canlı `/citynet/data/gonderiler.json` ve `/citynet/data/hesaplar.json` kaynakları aynı alandan salt okunur alınır. Bunlar ayrı CityNet projesinin dosyalarıdır; bu Agent deposundan değiştirilmez. Erişilemezlerse diğer Agent kaynakları çalışmaya devam eder.
+- Yetki ilkesi: geniş okuma, sıfır yazma. Motor yalnızca sabit kaynak listesindeki aynı alan adı GET isteklerini yapar. `localStorage`, `sessionStorage`, IndexedDB, POST/PATCH/DELETE, not, dosya, cüzdan, bahis veya başka işlem API'si kullanmaz.
+- Kart alanları gibi AI yanıtı için gereksiz hesap verileri çıktı katmanına alınmaz. Bakiyeler ve işlem geçmişleri okunabilir.
+- AI motoruna yeni bir kaynak eklemeden önce kaynağın bu repoya ait olduğunu doğrula. CityNet ve ZAR//NET ayrı projelerdir; onların dosyalarını değiştirme.
+- `sw.js` önbellek sürümünü ve `KABUK` listesini Agent AI dosyaları/kaynakları değiştiğinde güncelle.
+- AI bilinmeyen veriyi uydurmaz; kayıt yoksa bunu açıkça söyler. Not alma, silme, değiştirme ve para/bahis işlemleri hiçbir koşulda eklenmez.

@@ -1,7 +1,7 @@
 /* Agent service worker. Sadece bu sitenin kendi dosyalarını yönetir.
    /citynet/ ve /ZAR-NET/ altındaki yollara hiç dokunmaz: onların kendi service worker'ları var.
    Uygulama dosyalarını değiştirince SURUM'ü artır. */
-var SURUM = 'agent-v23-os2';
+var SURUM = 'agent-v26-agent-ai-timeout';
 var KABUK = [
   '/',
   '/index.html',
@@ -10,11 +10,17 @@ var KABUK = [
   '/muzik.js?v=2',
   '/fixerinden.js?v=2',
   '/agent-os-2.css?v=5',
-  '/agent-os-2.js?v=6',
+  '/agent-os-2.js?v=7',
+  '/agent-ai.js?v=3',
   '/manifest.json',
   '/data/uygulamalar.json',
   '/data/muzik.json',
   '/data/isler.json',
+  '/data/cuzdan.json',
+  '/data/bahisler.json',
+  '/data/krom-klinik.json',
+  '/data/rap.json',
+  '/bd-arsivi/index.html',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
