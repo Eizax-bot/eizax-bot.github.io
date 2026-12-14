@@ -2,7 +2,6 @@
   {"id":"citynet","ad":"CityNet","aciklama":"Şehrin sosyal ağı","url":"/citynet/","durum":"acik","renk":"#22e3f0","ikon":"/gorseller/ikon/citynet.webp"},
   {"id":"bd-arsivi","ad":"BD Arşivi","aciklama":"Kayıtlı anılar: hikâye, karakterler, bölümler","url":"/bd-arsivi/","durum":"acik","renk":"#ff3d9a","ikon":"/gorseller/ikon/bd-arsivi.webp"},
   {"id":"kacis","ad":"Kaçış","aciklama":"Gece şehrinde sonsuz koşu","url":"/kacis/","durum":"acik","renk":"#e01e37","ikon":"/gorseller/ikon/kacis.webp"},
-  {"id":"cenaze-isi","ad":"Cenaze İşi","aciklama":"Fil'in işini kendi başına dene","url":"/ZAR-NET/cenaze/","durum":"acik","renk":"#a29c95","ikon":"/gorseller/ikon/cenaze-isi.webp"},
   {"id":"zarnet","ad":"ZAR//NET","aciklama":"Zar atıcı","url":"/ZAR-NET/","durum":"acik","renk":"#fce20a","ikon":"/gorseller/ikon/zarnet.webp"},
   {"id":"is-panosu","ad":"Fixerinden","aciklama":"Fixer ilanları: alınan, açık ve biten işler","url":"#fixerinden","durum":"acik","renk":"#fce20a","ikon":"/gorseller/ikon/is-panosu.webp"},
   {"id":"neyine","ad":"NEYİNE?","aciklama":"Kampanyaya sahte eb ile bahis","url":"/neyine/","durum":"acik","renk":"#3bff8a","ikon":"/gorseller/ikon/neyine.webp"},
