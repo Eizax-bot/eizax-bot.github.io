@@ -23,13 +23,13 @@
       ]
     },
     {
-      "id": "akbaba", "ad": "Akbaba", "rol": "Tech", "renk": "#9bbf6a", "kart": "🤟🤟",
+      "id": "akbaba", "ad": "Akbaba", "rol": "Tech", "renk": "#9bbf6a", "kart": "0404",
       "avatar": "/bd-arsivi/img/akbaba.jpg",
-      "bakiye": "💶💵💶💶💵💶",
+      "bakiye": 2000,
       "islemler": [
-        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": "💶💵💶", "tur": "devir"},
+        {"tarih": "2. seans sonu", "aciklama": "Bakiye devri", "tutar": 0, "tur": "devir"},
         {"tarih": "3. seans", "aciklama": "Cenaze grubunun takımı (sahibine sorulmadı)", "tutar": "1 takım", "tur": "gelen"},
-        {"tarih": "3. seans", "aciklama": "Fil: Cenaze İşi ödemesi", "tutar": "💶💵💶", "tur": "gelen"}
+        {"tarih": "3. seans", "aciklama": "Fil: Cenaze İşi ödemesi (tamamı)", "tutar": 2000, "tur": "gelen"}
       ]
     }
   ],
