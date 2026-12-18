@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>ALDACI // Sinematik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Aldacı, sinematik hali. Görsel dosyası yok: yüz, sakal telleri, krom kol, ışık ve gren tamamen kodla üretiliyor. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#efe9df;font-family:"IBM Plex Mono",monospace;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.kadraj{position:fixed;inset:0;overflow:hidden;opacity:0;transition:opacity 2.4s ease}
+.basladi .kadraj{opacity:1}
+#sahne{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 38%;will-change:transform;animation:yaklas 26s ease-in-out infinite alternate}
+@keyframes yaklas{from{transform:scale(1)}to{transform:scale(1.07) translateY(1%)}}
+#yagmur{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gren{position:absolute;inset:-50%;pointer-events:none;opacity:.16;mix-blend-mode:overlay;animation:gren .5s steps(5) infinite}
+@keyframes gren{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-4%,-3%)}80%{transform:translate(6%,5%)}}
+.bant{position:fixed;left:0;right:0;height:8vh;background:#000;z-index:5;transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.bant.ust{top:0;transform:translateY(-100%)}.bant.alt{bottom:0;transform:translateY(100%)}
+.basladi .bant{transform:none}
+.yazi{position:fixed;left:0;right:0;bottom:calc(8vh + 18px);z-index:6;padding:0 22px;pointer-events:none}
+.ust-yazi{font-size:10px;letter-spacing:.42em;color:#22e3f0;opacity:0;transition:opacity 1.5s 3.2s}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(48px,15vw,96px);letter-spacing:.24em;line-height:1;color:#f4efe6;opacity:0;transform:translateY(8px);transition:opacity 2s 3.6s,transform 2s 3.6s;text-shadow:0 0 30px #ff3d9a55}
+.rol{font-size:11px;letter-spacing:.3em;color:#ffffff88;opacity:0;transition:opacity 1.5s 4.4s;margin-top:4px}
+.basladi .ust-yazi,.basladi h1,.basladi .rol{opacity:1;transform:none}
+.altyazi{position:fixed;left:0;right:0;z-index:6;bottom:calc(8vh + 150px);text-align:center;padding:0 28px;font-size:15px;line-height:1.5;color:#fff4c8;text-shadow:0 1px 3px #000,0 0 12px #000;opacity:0;transition:opacity .9s;pointer-events:none}
+.altyazi.acik{opacity:1}
+.altyazi small{display:block;font-size:10px;letter-spacing:.2em;color:#ffffff80;margin-top:4px}
+.ust-bar{position:fixed;top:calc(8vh + 12px);left:0;right:0;z-index:6;display:flex;justify-content:space-between;padding:0 16px;opacity:0;transition:opacity 1s 5s}
+.basladi .ust-bar{opacity:1}
+.ust-bar a,.ust-bar button{font:600 10px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#efe9dfcc;background:#0008;border:1px solid #ffffff30;padding:8px 10px;text-decoration:none;text-transform:uppercase;cursor:pointer}
+.kayit{position:fixed;top:calc(8vh + 52px);right:18px;z-index:6;font-size:10px;letter-spacing:.2em;color:#ff5a6e;opacity:0;transition:opacity 1s 5s}
+.basladi .kayit{opacity:.85}
+.kayit::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff2a44;margin-right:6px;animation:yanip 1.2s steps(1) infinite}
+@keyframes yanip{50%{opacity:0}}
+
+/* ışık davranışları */
+#neonAnahtar{animation:titre 9s steps(1) infinite}
+@keyframes titre{0%,100%{opacity:1}47%{opacity:.55}48%{opacity:1}49%{opacity:.35}50%{opacity:1}}
+.implant{opacity:0;transition:opacity .25s}
+.ledler .implant{opacity:1;animation:nabiz 2.8s ease-in-out infinite}
+@keyframes nabiz{50%{opacity:.6}}
+#parilti{animation:parilti 7s ease-in-out infinite}
+@keyframes parilti{0%,70%{transform:translateX(-160px);opacity:0}75%{opacity:1}88%,100%{transform:translateX(160px);opacity:0}}
+#flas{opacity:0}
+.flas #flas{animation:flas .5s ease-out}
+@keyframes flas{0%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bant ust"></div>
+<div class="kadraj">
+<svg id="sahne" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Aldacı, sinematik portre: gece, yağmur, koyu pilot gözlüğünün ardında kırmızı optik implantlar, siyah zırh ve havaya kalkmış krom sol kol">
+<defs>
+  <filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+  <filter id="b4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="b9" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="b18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="b40" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="tenDoku" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="7"/>
+    <feColorMatrix values="0 0 0 0 .25  0 0 0 0 .12  0 0 0 0 .1  0 0 0 -1.4 .95"/>
+  </filter>
+  <filter id="kumas" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9 .35" numOctaves="2" seed="3"/>
+    <feColorMatrix values="0 0 0 0 .4  0 0 0 0 .38  0 0 0 0 .45  0 0 0 -1.6 .9"/>
+  </filter>
+  <filter id="cizik" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".02 1.6" numOctaves="1" seed="11"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -9 6.4"/>
+  </filter>
+
+  <radialGradient id="arkaHale" cx=".5" cy=".36" r=".55">
+    <stop offset="0" stop-color="#3a1240"/><stop offset=".45" stop-color="#140818"/><stop offset="1" stop-color="#030205"/>
+  </radialGradient>
+  <radialGradient id="ten" cx=".34" cy=".36" r=".78">
+    <stop offset="0" stop-color="#c78d76"/><stop offset=".32" stop-color="#a66f5c"/><stop offset=".6" stop-color="#704338"/><stop offset=".85" stop-color="#3a211c"/><stop offset="1" stop-color="#1c0f0d"/>
+  </radialGradient>
+  <linearGradient id="tenBoyun" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a1612"/><stop offset=".35" stop-color="#6d4337"/><stop offset="1" stop-color="#4a2c25"/>
+  </linearGradient>
+  <linearGradient id="cam" x1="0" y1="0" x2=".2" y2="1">
+    <stop offset="0" stop-color="#2c1426"/><stop offset=".45" stop-color="#09070c"/><stop offset=".8" stop-color="#0d0910"/><stop offset="1" stop-color="#23121d"/>
+  </linearGradient>
+  <linearGradient id="cerceve" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#b8a6ae"/><stop offset=".3" stop-color="#34333a"/><stop offset=".6" stop-color="#70757d"/><stop offset="1" stop-color="#141519"/>
+  </linearGradient>
+  <linearGradient id="camParlak" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".4" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <!-- krom: ortamı yansıtan silindir -->
+  <linearGradient id="kromDikey" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0c0e12"/><stop offset=".08" stop-color="#ff7ab8"/><stop offset=".16" stop-color="#f3d9e6"/><stop offset=".3" stop-color="#8d949e"/>
+    <stop offset=".42" stop-color="#1c2026"/><stop offset=".47" stop-color="#3a3f47"/><stop offset=".6" stop-color="#d9dee4"/><stop offset=".72" stop-color="#ffffff"/>
+    <stop offset=".84" stop-color="#5b626c"/><stop offset=".93" stop-color="#7cf2ff"/><stop offset="1" stop-color="#0a0c10"/>
+  </linearGradient>
+  <linearGradient id="kromYatay" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#c9cfd6"/><stop offset=".45" stop-color="#2a2e35"/><stop offset=".55" stop-color="#5a616b"/>
+    <stop offset=".8" stop-color="#e3e8ed"/><stop offset="1" stop-color="#3b4048"/>
+  </linearGradient>
+  <radialGradient id="kromKubbe" cx=".38" cy=".3" r=".8">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="#e7d3dd"/><stop offset=".38" stop-color="#7f8690"/><stop offset=".52" stop-color="#1b1f25"/>
+    <stop offset=".64" stop-color="#4c535c"/><stop offset=".8" stop-color="#bfe9ef"/><stop offset="1" stop-color="#0b0d10"/>
+  </radialGradient>
+  <linearGradient id="zirh" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#25222a"/><stop offset=".5" stop-color="#141218"/><stop offset="1" stop-color="#08070a"/>
+  </linearGradient>
+  <linearGradient id="dudak" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2e1716"/><stop offset=".55" stop-color="#6a3a36"/><stop offset="1" stop-color="#2a1514"/>
+  </linearGradient>
+  <radialGradient id="vinyet" cx=".5" cy=".42" r=".75">
+    <stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/>
+  </radialGradient>
+  <linearGradient id="sis" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1b2a3a" stop-opacity="0"/><stop offset=".7" stop-color="#1b2a3a" stop-opacity=".18"/><stop offset="1" stop-color="#0b1018" stop-opacity=".55"/>
+  </linearGradient>
+
+  <path id="yuzYolu" d="M324 520C318 432 362 384 450 382C538 384 582 432 576 520C580 560 584 600 580 640C574 720 532 792 472 818C458 823 442 823 428 818C368 792 326 720 320 640C316 600 320 560 324 520Z"/>
+  <clipPath id="yuzKes"><use href="#yuzYolu"/></clipPath>
+  <path id="camSol" d="M445 552C446 540 438 534 424 534H360C340 534 328 542 328 560C328 615 346 664 382 664C417 664 435 632 440 596Z"/>
+  <path id="camSag" d="M455 552C454 540 462 534 476 534H540C560 534 572 542 572 560C572 615 554 664 518 664C483 664 465 632 460 596Z"/>
+  <clipPath id="camlarKes"><use href="#camSol"/><use href="#camSag"/></clipPath>
+  <path id="zirhYolu" d="M222 1700L238 1090C290 1046 352 1034 396 1044L450 1094L504 1044C548 1034 610 1046 662 1090L678 1700Z"/>
+  <clipPath id="zirhKes"><use href="#zirhYolu"/></clipPath>
+  <clipPath id="onKolKes"><path d="M650 1700L660 960C662 941 675 931 694 931H737C755 931 766 943 767 961L788 1700Z"/></clipPath>
+</defs>
+
+<!-- arka plan: odak dışı şehir -->
+<rect width="900" height="1600" fill="url(#arkaHale)"/>
+<g id="bokehUzak" filter="url(#b9)"></g>
+<g id="bokehYakin" filter="url(#b18)"></g>
+<g filter="url(#b40)" opacity=".5">
+  <path d="M-40 -40L260 -40L640 1200L380 1200Z" fill="#ff3d9a" opacity=".22"/>
+  <path d="M920 0L760 0L520 900L680 900Z" fill="#22e3f0" opacity=".12"/>
+</g>
+<ellipse cx="450" cy="560" rx="330" ry="360" fill="#ff3d9a" opacity=".08" filter="url(#b40)"/>
+
+<!-- KARAKTER -->
+<g id="karakter">
+
+  <g transform="translate(0 -72)">
+  <!-- gövde: siyah tişört -->
+  <path d="M80 1700C90 1160 190 1010 360 952L372 912C410 940 490 940 528 912L540 952C710 1010 810 1160 820 1700Z" fill="#0b0a0d"/>
+  <path d="M80 1700C90 1160 190 1010 360 952" stroke="#ff3d9a" stroke-width="6" fill="none" opacity=".45" filter="url(#b9)"/>
+  <!-- tişört yakası -->
+  <path d="M360 952C392 1004 508 1004 540 952L526 930C496 972 404 972 374 930Z" fill="#141217"/>
+
+  <!-- boyun -->
+  <path d="M372 830L528 830L550 920C510 972 390 972 350 920Z" fill="url(#tenBoyun)"/>
+  <path d="M470 800C490 850 505 880 512 912" stroke="#000" stroke-width="22" opacity=".35" filter="url(#b9)" fill="none"/>
+  <path d="M396 820C400 860 404 890 400 915" stroke="#ff8fb5" stroke-width="6" opacity=".18" filter="url(#b4)" fill="none"/>
+
+  <!-- zırh yeleği -->
+  <g>
+    <use href="#zirhYolu" fill="url(#zirh)"/>
+    <rect x="200" y="1030" width="500" height="580" filter="url(#kumas)" clip-path="url(#zirhKes)" opacity=".55"/>
+    <path d="M238 1090C290 1046 352 1034 396 1044L450 1094L504 1044C548 1034 610 1046 662 1090" stroke="#4e4856" stroke-width="3" fill="none"/>
+    <path d="M238 1090C290 1046 352 1034 396 1044" stroke="#ff8fc0" stroke-width="2" fill="none" opacity=".5"/>
+    <path d="M250 1104C298 1066 350 1056 390 1064" stroke="#000" stroke-width="2" stroke-dasharray="5 6" opacity=".6" fill="none"/>
+    <!-- omuz askıları -->
+    <path d="M286 1062L304 960C320 940 350 936 366 950L352 1052Z" fill="#17151b"/>
+    <path d="M304 960C320 940 350 936 366 950" stroke="#5a5363" stroke-width="2" fill="none"/>
+    <path d="M286 1062L304 960" stroke="#ff8fc0" stroke-width="2" opacity=".4"/>
+    <!-- molle şeritleri -->
+    <g fill="#0c0b0e" stroke="#2c2832" stroke-width="1.5">
+      <rect x="258" y="1200" width="384" height="22"/><rect x="256" y="1262" width="388" height="22"/><rect x="254" y="1324" width="392" height="22"/>
+    </g>
+    <g fill="#1d1a22"><rect x="300" y="1196" width="10" height="30"/><rect x="380" y="1196" width="10" height="30"/><rect x="460" y="1196" width="10" height="30"/><rect x="540" y="1196" width="10" height="30"/>
+      <rect x="300" y="1258" width="10" height="30"/><rect x="380" y="1258" width="10" height="30"/><rect x="460" y="1258" width="10" height="30"/><rect x="540" y="1258" width="10" height="30"/></g>
+    <!-- yıpranmış kırmızı yama -->
+    <g transform="rotate(-2 330 1132)">
+      <rect x="282" y="1110" width="96" height="40" rx="3" fill="#8e1426"/>
+      <rect x="282" y="1110" width="96" height="40" rx="3" filter="url(#kumas)" opacity=".5"/>
+      <text x="330" y="1138" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="20" letter-spacing="4" fill="#1a0b0e" opacity=".85">SOLO</text>
+      <rect x="282" y="1110" width="96" height="40" rx="3" fill="none" stroke="#ff8fa0" stroke-opacity=".25"/>
+    </g>
+    <!-- tüfek kayışı -->
+    <path d="M150 1130L700 1660" stroke="#060508" stroke-width="40"/>
+    <path d="M150 1112L708 1648" stroke="#3a3441" stroke-width="2" opacity=".7"/>
+    <path d="M150 1130L700 1660" stroke="#2a2630" stroke-width="2" stroke-dasharray="7 9" opacity=".8"/>
+    <rect x="226" y="1188" width="40" height="30" rx="4" fill="#2b2f35" transform="rotate(44 246 1203)"/>
+    <rect x="226" y="1188" width="40" height="30" rx="4" fill="none" stroke="#c9cfd6" stroke-opacity=".5" transform="rotate(44 246 1203)"/>
+  </g>
+
+  <!-- krom sol kol: önce üst kol ve omuz -->
+  <g id="kromOmuz">
+    <path d="M600 1040C690 1040 780 1080 800 1150L830 1700H660Z" fill="url(#kromDikey)"/>
+    <path d="M556 1012C596 948 700 926 772 962C816 990 828 1054 806 1116C760 1078 652 1048 556 1012Z" fill="url(#kromKubbe)"/>
+    <path d="M590 990C640 950 720 944 770 974" stroke="#fff" stroke-width="5" opacity=".75" fill="none" filter="url(#b2)"/>
+    <path d="M556 1012C652 1048 760 1078 806 1116" stroke="#0a0c10" stroke-width="5" fill="none"/>
+    <path d="M560 1020C654 1056 758 1086 802 1124" stroke="#9aa3ad" stroke-width="1.5" fill="none" opacity=".7"/>
+    <g fill="#2a2e35" stroke="#d9dee4" stroke-width="1"><circle cx="618" cy="1002" r="5"/><circle cx="680" cy="982" r="5"/><circle cx="744" cy="988" r="5"/></g>
+  </g>
+
+  <!-- ön kol: havaya kalkık -->
+  <g id="onKol">
+    <path d="M650 1700L660 960C662 941 675 931 694 931H737C755 931 766 943 767 961L788 1700Z" fill="url(#kromDikey)"/>
+    <g clip-path="url(#onKolKes)">
+      <rect x="640" y="930" width="150" height="780" filter="url(#cizik)" opacity=".16"/>
+      <!-- panel ekleri -->
+      <path d="M650 1040C690 1032 740 1032 780 1040" stroke="#0b0d11" stroke-width="4" fill="none"/>
+      <path d="M650 1044C690 1036 740 1036 780 1044" stroke="#e8eef2" stroke-width="1.2" fill="none" opacity=".6"/>
+      <path d="M650 1300C690 1292 740 1292 784 1300" stroke="#0b0d11" stroke-width="4" fill="none"/>
+      <path d="M650 1304C690 1296 740 1296 784 1304" stroke="#e8eef2" stroke-width="1.2" fill="none" opacity=".6"/>
+      <!-- içten yanan camgöbeği dikiş -->
+      <path d="M744 1060L752 1290" stroke="#22e3f0" stroke-width="8" filter="url(#b4)"/>
+      <path d="M744 1060L752 1290" stroke="#d8feff" stroke-width="2"/>
+      <!-- yağmur damlaları -->
+      <g id="damlalar"></g>
+    </g>
+    <!-- bilek halkası -->
+    <rect x="654" y="918" width="120" height="30" rx="8" fill="url(#kromYatay)"/>
+    <rect x="654" y="918" width="120" height="30" rx="8" fill="none" stroke="#0b0d11" stroke-width="2"/>
+  </g>
+
+  <!-- yumruk -->
+  <g id="yumruk">
+    <rect x="638" y="784" width="146" height="160" rx="36" fill="#14171c"/>
+    <g>
+      <rect x="648" y="790" width="128" height="38" rx="18" fill="url(#kromYatay)"/>
+      <rect x="646" y="826" width="132" height="38" rx="18" fill="url(#kromYatay)"/>
+      <rect x="646" y="862" width="132" height="38" rx="18" fill="url(#kromYatay)"/>
+      <rect x="650" y="898" width="124" height="36" rx="17" fill="url(#kromYatay)"/>
+    </g>
+    <g stroke="#08090c" stroke-width="2.5" fill="none"><path d="M690 790V932"/><path d="M730 790V932"/></g>
+    <g fill="#fff" opacity=".85" filter="url(#b2)"><ellipse cx="672" cy="798" rx="14" ry="3"/><ellipse cx="712" cy="797" rx="14" ry="3"/><ellipse cx="752" cy="798" rx="12" ry="3"/></g>
+    <!-- başparmak -->
+    <path d="M630 880C626 846 650 836 668 846L742 884C758 894 754 920 734 924L664 922C644 920 632 904 630 880Z" fill="url(#kromDikey)" transform="rotate(-6 690 884)"/>
+    <path d="M640 856C660 850 700 866 738 884" stroke="#fff" stroke-width="3" opacity=".7" fill="none" filter="url(#b2)" transform="rotate(-6 690 884)"/>
+    <path d="M784 820C788 860 788 900 778 930" stroke="#7cf2ff" stroke-width="5" opacity=".75" filter="url(#b4)" fill="none"/>
+    <path d="M642 806C636 840 636 880 644 910" stroke="#ff7ab8" stroke-width="5" opacity=".55" filter="url(#b4)" fill="none"/>
+  </g>
+
+  </g>
+  <!-- KAFA -->
+  <g id="kafa">
+    <!-- kulaklar -->
+    <path d="M322 566C298 548 284 574 290 606C294 636 306 660 328 652Z" fill="#9a6555"/>
+    <path d="M314 584C300 584 300 610 310 630" stroke="#4a2820" stroke-width="5" fill="none" filter="url(#b2)"/>
+    <path d="M578 566C602 548 616 574 610 606C606 636 594 660 572 652Z" fill="#3a221d"/>
+    <path d="M606 576C614 600 610 630 598 650" stroke="#7cf2ff" stroke-width="3" opacity=".55" fill="none" filter="url(#b2)"/>
+
+    <!-- yüz tabanı ve ten dokusu -->
+    <use href="#yuzYolu" fill="url(#ten)"/>
+    <g clip-path="url(#yuzKes)">
+      <!-- geniş yumuşak gölgeler -->
+      <g filter="url(#b18)">
+        <path d="M512 410C596 440 600 560 590 650C572 728 530 796 470 822L492 700C540 620 548 500 512 410Z" fill="#1d0d0c" opacity=".6"/>
+        <ellipse cx="330" cy="520" rx="30" ry="70" fill="#2a1412" opacity=".45"/>
+        <ellipse cx="452" cy="668" rx="150" ry="20" fill="#2a1412" opacity=".35"/>
+        <ellipse cx="450" cy="408" rx="140" ry="30" fill="#1a0b0b" opacity=".5"/>
+      </g>
+      <!-- anahtar ışık: soldan pembe neon -->
+      <g id="neonAnahtar" filter="url(#b18)">
+        <ellipse cx="398" cy="470" rx="72" ry="34" fill="#ffb3c9" opacity=".42"/>
+        <ellipse cx="352" cy="650" rx="34" ry="44" fill="#ff9dbd" opacity=".35"/>
+        <path d="M322 450C316 520 320 600 330 660" stroke="#ff5fa8" stroke-width="26" fill="none" opacity=".45"/>
+      </g>
+      <!-- elmacık altı çukurlar ve çene hattı -->
+      <g filter="url(#b9)">
+        <path d="M336 668C352 700 372 716 394 724" stroke="#2a1411" stroke-width="22" fill="none" opacity=".5"/>
+        <path d="M566 664C550 700 530 716 506 724" stroke="#120807" stroke-width="28" fill="none" opacity=".7"/>
+        <ellipse cx="372" cy="640" rx="38" ry="16" fill="#e7a7b4" opacity=".28"/>
+        <ellipse cx="450" cy="455" rx="96" ry="22" fill="#d79a92" opacity=".18"/>
+        <path d="M386 488C420 482 480 482 514 488" stroke="#3a1d18" stroke-width="3" opacity=".35" fill="none"/>
+      </g>
+      <!-- orta gölgeler: kaş kemeri, burun -->
+      <g filter="url(#b4)">
+        <path d="M340 538C380 526 420 528 446 540L446 552C410 544 376 546 344 556Z" fill="#1d0e0d" opacity=".55"/>
+        <path d="M560 538C520 526 480 528 454 540L454 552C490 544 524 546 556 556Z" fill="#1d0e0d" opacity=".6"/>
+        <path d="M462 600C470 640 478 664 490 686L470 692C462 662 456 632 452 600Z" fill="#1d0e0d" opacity=".6"/>
+        <path d="M441 600C438 630 437 652 439 668L446 668C445 648 447 624 449 600Z" fill="#ffd6e0" opacity=".5"/>
+        <ellipse cx="450" cy="674" rx="28" ry="20" fill="#c08672" opacity=".4"/>
+        <ellipse cx="458" cy="704" rx="38" ry="10" fill="#140807" opacity=".8"/>
+        <path d="M470 640C486 668 500 690 520 700" stroke="#0e0606" stroke-width="10" opacity=".45" fill="none"/>
+        <path d="M414 684C420 672 432 670 438 680" stroke="#6b3b31" stroke-width="5" fill="none"/>
+        <path d="M486 684C480 672 468 670 462 680" stroke="#2a1512" stroke-width="5" fill="none"/>
+      </g>
+      <g filter="url(#b2)">
+        <ellipse cx="433" cy="691" rx="9" ry="4.5" fill="#120706"/>
+        <ellipse cx="468" cy="691" rx="9" ry="4.5" fill="#0a0404"/>
+        <circle cx="441" cy="667" r="4" fill="#fff" opacity=".55"/>
+        <circle cx="392" cy="458" r="3" fill="#fff" opacity=".35"/>
+        <circle cx="410" cy="470" r="2" fill="#fff" opacity=".3"/>
+      </g>
+      <!-- gözenek ve ten dokusu -->
+      <rect x="300" y="370" width="300" height="460" filter="url(#tenDoku)" opacity=".7"/>
+    </g>
+    <!-- yüz kenar ışıkları -->
+    <path d="M582 520L578 640C572 720 530 790 470 815" stroke="#7cf2ff" stroke-width="4" fill="none" opacity=".6" filter="url(#b2)"/>
+    <path d="M318 520L322 640C328 720 370 790 430 815" stroke="#ff5fa8" stroke-width="5" fill="none" opacity=".4" filter="url(#b4)"/>
+
+    <!-- sakal ve bıyık (teller kodla üretiliyor) -->
+    <path id="sakalTaban" d="M316 560C316 640 330 720 368 784C396 828 430 840 450 840C470 840 504 828 532 784C570 720 584 640 584 560L576 560C576 612 566 650 548 676C528 668 500 660 482 664C470 700 430 700 418 664C400 660 372 668 352 676C334 650 324 612 324 560Z" fill="#140e0c" filter="url(#b9)" opacity=".75"/>
+    <path id="kirliSakal" d="M318 560C318 640 332 720 370 786C398 830 430 842 450 842C470 842 502 830 530 786C568 720 582 640 582 560L574 560C574 604 566 636 556 656C540 668 520 668 500 662C486 650 470 646 450 646C430 646 414 650 400 662C380 668 360 668 344 656C334 636 326 604 326 560Z" fill="none"/>
+    <g id="kirli"></g>
+    <g id="sakal"></g>
+    <!-- dudak ve hafif sırıtış -->
+    <path d="M424 747C438 742 464 741 480 744C476 757 462 764 450 764C438 764 428 757 424 747Z" fill="url(#dudak)"/>
+    <ellipse cx="444" cy="753" rx="12" ry="2.5" fill="#ffc2cc" opacity=".22" filter="url(#b2)"/>
+    <path d="M416 746C440 741 468 739 488 739" stroke="#120707" stroke-width="3" fill="none" filter="url(#b2)"/>
+    <path id="biyikTaban" d="M398 714C418 700 440 700 450 708C460 700 484 700 504 714C512 728 506 738 496 742C478 734 464 734 450 736C436 734 422 734 404 742C394 738 390 728 398 714Z" fill="#0e0a09" filter="url(#b2)"/>
+    <g id="biyik"></g>
+
+    <!-- saç -->
+    <path id="sacTaban" d="M318 524C302 420 348 326 450 318C556 326 600 420 582 524C578 484 570 458 556 442C528 412 372 412 344 442C330 458 322 484 318 524Z" fill="#0d0a0a" filter="url(#b2)"/>
+    <path d="M330 470C340 440 370 424 450 422C530 424 560 440 570 470" stroke="#0d0a0a" stroke-width="20" fill="none" opacity=".55" filter="url(#b9)"/>
+    <path id="sacCizgisi" d="M324 520C320 470 334 440 360 428C400 414 500 414 540 428C566 440 580 470 576 520L566 500C560 470 548 452 530 446C490 436 410 436 370 446C352 452 340 470 334 500Z" fill="none"/>
+    <g id="sac"></g><g id="sacUc"></g>
+    <path d="M330 440C340 380 390 336 450 330" stroke="#ff5fa8" stroke-width="5" fill="none" opacity=".45" filter="url(#b4)"/>
+    <path d="M570 440C560 380 510 336 450 330" stroke="#7cf2ff" stroke-width="4" fill="none" opacity=".45" filter="url(#b4)"/>
+
+    <!-- kaşlar -->
+    <path d="M338 530C360 512 402 506 440 515L438 530C402 522 368 526 342 538Z" fill="#100b0a" filter="url(#b2)"/>
+    <path d="M562 530C540 512 498 506 460 515L462 530C498 522 532 526 558 538Z" fill="#0c0808" filter="url(#b2)"/>
+
+    <!-- gözlük gölgesi -->
+    <g transform="translate(6 12)" opacity=".55" filter="url(#b9)"><use href="#camSol" fill="#000"/><use href="#camSag" fill="#000"/></g>
+
+    <!-- pilot gözlüğü -->
+    <g id="gozluk">
+      <g clip-path="url(#camlarKes)">
+        <rect x="320" y="530" width="260" height="130" fill="url(#cam)"/>
+        <!-- camdaki şehir yansıması -->
+        <g filter="url(#b2)" opacity=".8">
+          <rect x="340" y="600" width="8" height="40" fill="#ff3d9a"/><rect x="354" y="590" width="5" height="50" fill="#22e3f0" opacity=".8"/>
+          <rect x="366" y="612" width="22" height="6" fill="#fca13a" opacity=".6"/><rect x="398" y="606" width="6" height="36" fill="#ff3d9a" opacity=".7"/>
+          <rect x="478" y="604" width="7" height="40" fill="#ff3d9a"/><rect x="492" y="594" width="5" height="48" fill="#22e3f0" opacity=".8"/>
+          <rect x="506" y="612" width="22" height="6" fill="#fca13a" opacity=".6"/><rect x="540" y="606" width="6" height="34" fill="#22e3f0" opacity=".7"/>
+          <path d="M330 588C380 580 420 582 446 590" stroke="#ff9dc4" stroke-width="2" opacity=".5"/>
+          <path d="M454 590C480 582 520 580 570 588" stroke="#9ff6ff" stroke-width="2" opacity=".5"/>
+        </g>
+        <!-- camın arkasındaki optik implantlar -->
+        <g class="implant">
+          <circle cx="394" cy="592" r="22" fill="#ff1a3a" opacity=".35" filter="url(#b9)"/>
+          <circle cx="394" cy="592" r="6" fill="#ff2846" filter="url(#b2)"/>
+          <circle cx="394" cy="592" r="2" fill="#ffd0d6"/>
+          <circle cx="506" cy="592" r="22" fill="#ff1a3a" opacity=".35" filter="url(#b9)"/>
+          <circle cx="506" cy="592" r="6" fill="#ff2846" filter="url(#b2)"/>
+          <circle cx="506" cy="592" r="2" fill="#ffd0d6"/>
+        </g>
+        <rect x="320" y="530" width="260" height="130" fill="url(#camParlak)"/>
+        <g id="parilti"><path d="M330 670L392 520H418L356 670Z" fill="#fff" opacity=".22" filter="url(#b2)"/><path d="M372 670L434 520H442L380 670Z" fill="#fff" opacity=".25"/></g>
+        <g fill="#fff"><circle cx="352" cy="562" r="3.5" opacity=".7"/><circle cx="540" cy="566" r="2.5" opacity=".55"/><circle cx="420" cy="630" r="2" opacity=".5"/></g>
+      </g>
+      <!-- metal çerçeve -->
+      <use href="#camSol" fill="none" stroke="url(#cerceve)" stroke-width="3.5"/>
+      <use href="#camSag" fill="none" stroke="url(#cerceve)" stroke-width="3.5"/>
+      <path d="M424 537H476" stroke="url(#cerceve)" stroke-width="3"/>
+      <path d="M444 560C450 551 450 551 456 560" stroke="url(#cerceve)" stroke-width="4" fill="none"/>
+      <path d="M329 556L298 568" stroke="#6a6d74" stroke-width="4" stroke-linecap="round"/>
+      <path d="M571 556L602 568" stroke="#2a2c31" stroke-width="4" stroke-linecap="round"/>
+      <path d="M342 537C364 535 394 535 420 536" stroke="#fff" stroke-width="1.2" opacity=".6" fill="none"/>
+      <circle cx="440" cy="552" r="3" fill="#cfd4da"/><circle cx="460" cy="552" r="3" fill="#cfd4da"/>
+    </g>
+  </g>
+</g>
+
+<!-- atmosfer, flaş ve vinyet -->
+<rect width="900" height="1600" fill="url(#sis)"/>
+<rect id="flas" width="900" height="1600" fill="#cfe6ff"/>
+<rect width="900" height="1600" fill="#2a0f2a" opacity=".12" style="mix-blend-mode:soft-light"/>
+<rect width="900" height="1600" fill="url(#vinyet)"/>
+</svg>
+<canvas id="yagmur"></canvas>
+<div class="gren" id="gren"></div>
+</div>
+<div class="bant alt"></div>
+
+<div class="ust-bar"><a href="../">← Çizgi hali</a><button id="tekrar" type="button">Sahne ↻</button></div>
+<p class="kayit">REC</p>
+<p class="altyazi" id="altyazi"></p>
+<div class="yazi">
+  <p class="ust-yazi">CONSTANT CITY // 2045</p>
+  <h1>ALDACI</h1>
+  <p class="rol">SOLO · KROM SOL KOL</p>
+</div>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  var tohum=1945;function r(){tohum=(tohum*16807)%2147483647;return tohum/2147483647}
+  function el(ad,oz,eb){var e=document.createElementNS(NS,ad);for(var k in oz)e.setAttribute(k,oz[k]);eb.appendChild(e);return e}
+
+  // odak dışı şehir ışıkları
+  var renkler=["#ff3d9a","#22e3f0","#fca13a","#fce20a","#ff6b7a","#9b7bff"];
+  [["bokehUzak",46,6,22,.25,.6],["bokehYakin",14,30,70,.12,.3]].forEach(function(k){
+    var g=document.getElementById(k[0]);
+    for(var i=0;i<k[1];i++){
+      var x=r()*900,y=r()*1100,rr=k[2]+r()*(k[3]-k[2]);
+      if(Math.abs(x-450)<180&&y>300&&y<900&&k[0]==="bokehUzak")continue;
+      var c=renkler[Math.floor(r()*renkler.length)];
+      el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:rr.toFixed(1),fill:c,opacity:(k[4]+r()*(k[5]-k[4])).toFixed(2)},g);
+    }
+  });
+
+  // tel üretici: bir yolun içine rastgele kısa kıvrık teller
+  var olcek=document.createElement("canvas").getContext("2d");
+  function teller(yolId,hedefId,adet,uzunluk,yon,renkSet,kalinlik,yogunluk){
+    var yol=new Path2D(document.getElementById(yolId).getAttribute("d"));
+    var kovalar=renkSet.map(function(){return []});
+    var n=0,deneme=0;
+    while(n<adet&&deneme<adet*14){
+      deneme++;
+      var x=300+r()*300,y=300+r()*540;
+      if(!olcek.isPointInPath(yol,x,y))continue;
+      if(yogunluk&&r()>yogunluk(x,y))continue;
+      var a=yon(x,y)+(r()-.5)*0.7,L=uzunluk[0]+r()*(uzunluk[1]-uzunluk[0]);
+      var ex=x+Math.cos(a)*L,ey=y+Math.sin(a)*L,kv=(r()-.5)*L*.5;
+      var mx=(x+ex)/2+Math.cos(a+1.57)*kv,my=(y+ey)/2+Math.sin(a+1.57)*kv;
+      // ışık tarafına göre renk: sol pembe kenar, sağ camgöbeği kenar
+      var i=Math.floor(r()*(renkSet.length-2));
+      if(x<350&&r()<.35)i=renkSet.length-2;
+      if(x>552&&r()<.3)i=renkSet.length-1;
+      kovalar[i].push("M"+x.toFixed(1)+" "+y.toFixed(1)+"Q"+mx.toFixed(1)+" "+my.toFixed(1)+" "+ex.toFixed(1)+" "+ey.toFixed(1));
+      n++;
+    }
+    var hedef=document.getElementById(hedefId);
+    kovalar.forEach(function(k,i){if(k.length)el("path",{d:k.join(""),stroke:renkSet[i],"stroke-width":kalinlik,fill:"none","stroke-linecap":"round",opacity:i>=renkSet.length-2?.55:.9},hedef)});
+  }
+  var koyu=["#060404","#120c0a","#1e1512","#2c201b","#3b2b24","#8a4a62","#3e8a92"];
+  teller("kirliSakal","kirli",2200,[2,5],function(x,y){return 1.57+(x-450)/200},["#140d0b","#221713","#2f211b","#8a4a62","#3e8a92"],1,function(x,y){return 1});
+  teller("sakalTaban","sakal",4200,[6,15],function(x,y){return 1.57+(x-450)/260},koyu,1.3,function(x,y){
+    // yanaklarda üst kenara doğru seyrelsin, favoriler gür kalsın
+    if(x<345||x>555)return .85;
+    return Math.max(.08,Math.min(1,(y-650)/70));
+  });
+  teller("biyikTaban","biyik",700,[5,11],function(x){return x<450?2.3:0.85},koyu,1.2);
+  teller("sacCizgisi","sacUc",900,[4,9],function(x,y){return -1.57+(x-450)/240},["#0a0808","#151010","#211918","#8a4a62","#3e8a92"],1.1,function(x,y){return .7});
+  teller("sacTaban","sac",2600,[7,16],function(x,y){return -1.57+(x-450)/300+(y>430?0.6*Math.sign(x-450):0)},["#050404","#0f0b0b","#1b1514","#2a2120","#8a4a62","#3e8a92"],1.4);
+
+  // krom ön koldaki yağmur damlaları
+  var d=document.getElementById("damlalar");
+  for(var i=0;i<26;i++){
+    var x=660+r()*110,y=980+r()*600,s=2+r()*4;
+    el("ellipse",{cx:x,cy:y,rx:s,ry:s*1.25,fill:"#0b0d11",opacity:.6},d);
+    el("circle",{cx:x-s*.35,cy:y-s*.4,r:s*.35,fill:"#fff",opacity:.9},d);
+  }
+
+  // film greni
+  var gc=document.createElement("canvas");gc.width=gc.height=220;
+  var gx=gc.getContext("2d"),im=gx.createImageData(220,220);
+  for(var p=0;p<im.data.length;p+=4){var v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}
+  gx.putImageData(im,0,0);
+  document.getElementById("gren").style.backgroundImage="url("+gc.toDataURL()+")";
+
+  // yağmur: arkadan ışık alan iki katman
+  var cv=document.getElementById("yagmur"),cx=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1),W,H,damla=[];
+  function boyut(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}
+  boyut();addEventListener("resize",boyut);
+  for(var j=0;j<140;j++)damla.push({x:Math.random(),y:Math.random(),v:.012+Math.random()*.02,yakin:Math.random()<.12});
+  var hareketsiz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function yagdir(){
+    cx.clearRect(0,0,W,H);
+    damla.forEach(function(d){
+      d.y+=d.v*(d.yakin?1.8:1);d.x-=d.v*.12;if(d.y>1.05){d.y=-.05;d.x=Math.random()*1.1}
+      var x=d.x*W,y=d.y*H,L=(d.yakin?70:26)*dpr;
+      cx.strokeStyle=d.yakin?"rgba(200,230,255,.10)":"rgba(190,220,255,.22)";
+      cx.lineWidth=(d.yakin?4:1)*dpr;
+      cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-L*.12,y+L);cx.stroke();
+    });
+    if(!hareketsiz)requestAnimationFrame(yagdir);
+  }
+  yagdir();
+
+  // sahne akışı
+  var govde=document.body,svg=document.getElementById("sahne"),alt=document.getElementById("altyazi"),zaman=[];
+  function sonra(ms,f){zaman.push(setTimeout(f,ms))}
+  function yaz(metin,kim){alt.innerHTML=metin+(kim?"<small>"+kim+"</small>":"");alt.classList.add("acik")}
+  function sus(){alt.classList.remove("acik")}
+  function flas(){svg.classList.remove("flas");void svg.getBoundingClientRect();svg.classList.add("flas")}
+  function oynat(){
+    zaman.forEach(clearTimeout);zaman=[];
+    govde.classList.remove("basladi");svg.classList.remove("ledler");sus();
+    sonra(80,function(){govde.classList.add("basladi")});
+    sonra(1900,function(){svg.classList.add("ledler")});
+    sonra(6000,function(){yaz("“Işıklar gitti... yerin altından almaya geldi.”","İKİTELLİ'DE HAYATTA KALAN BOOSTERGANG")});
+    sonra(10500,sus);
+    sonra(11400,flas);
+    sonra(12200,function(){yaz("“Bu iş bende abi.”","ALDACI")});
+    sonra(16000,sus);
+  }
+  document.getElementById("tekrar").addEventListener("click",oynat);
+  oynat();
+})();
+</script>
+</body>
+</html>
