@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07060a">
+<title>ALDACI // Solo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Aldacı: hiçbir görsel dosyası yok, karakterin tamamı aşağıdaki SVG kodu. */
+:root{--cyan:#22e3f0;--pink:#ff3d9a;--sari:#fce20a;--kirmizi:#e01e37;--zemin:#07060a;--kemik:#efe9df}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:linear-gradient(#0a0714,#1a0b22 60%,#2a0c24);color:var(--kemik);font-family:"IBM Plex Mono",monospace;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.sahne{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+svg#aldaci{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kart{position:relative;z-index:3;width:min(440px,100%);padding:0 18px calc(18px + env(safe-area-inset-bottom))}
+.etiket{font-size:11px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(54px,17vw,82px);line-height:.9;letter-spacing:.02em;text-shadow:3px 0 var(--pink),-3px 0 var(--cyan)}
+.rol{display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
+.rol span{font-size:11px;padding:3px 8px;border:1px solid #ffffff30;background:#0009}
+.rol span:first-child{border-color:var(--sari);color:var(--sari)}
+.dugmeler{display:flex;gap:10px}
+button{flex:1;font:600 13px "IBM Plex Mono",monospace;letter-spacing:.12em;padding:13px 6px;background:#0b0a10cc;color:var(--kemik);border:1px solid var(--cyan);cursor:pointer;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+button.kes{border-color:var(--kirmizi);color:#ff8a98}
+button:active{background:#22e3f033}
+button:disabled{opacity:.4}
+#gece{opacity:0;transition:opacity .08s}
+#geceLed{opacity:0}
+.karanlikta #gece{opacity:.95}
+.karanlikta #geceLed{opacity:1}
+.karanlikta #govde,.karanlikta #kafa{animation:none}
+.kart{transition:opacity .3s}
+.karanlikta .kart{opacity:.12}
+.soz{position:fixed;z-index:4;left:0;right:0;top:16%;text-align:center;padding:0 24px;font-size:15px;line-height:1.6;color:#ff8a98;opacity:0;transition:opacity .6s;pointer-events:none}
+.soz small{display:block;color:#ffffff70;font-size:11px;margin-top:6px}
+.soz.acik{opacity:1}
+
+/* Hareketler */
+#govde{animation:nefes 4.2s ease-in-out infinite;transform-origin:200px 560px}
+#kafa{animation:kafa 7s ease-in-out infinite;transform-origin:200px 300px}
+@keyframes nefes{50%{transform:translateY(-3px) scaleY(1.006)}}
+@keyframes kafa{0%,100%{transform:rotate(0)}40%{transform:rotate(-1.4deg)}70%{transform:rotate(.8deg)}}
+.parilti{animation:parilti 5s ease-in-out infinite}
+@keyframes parilti{0%,62%{transform:translateX(-90px)}80%,100%{transform:translateX(90px)}}
+.led{animation:led 1.6s steps(1) infinite}
+.led.b{animation-delay:.8s}
+@keyframes led{50%{opacity:.15}}
+.dikis{animation:dikis 2.6s ease-in-out infinite}
+@keyframes dikis{50%{opacity:.35}}
+#neon-tabela{animation:tabela 6s steps(1) infinite}
+@keyframes tabela{0%,100%{opacity:1}31%{opacity:.2}32%{opacity:1}33%{opacity:.3}34%{opacity:1}}
+#kapak{transition:transform .35s cubic-bezier(.5,0,.3,1.4)}
+#namlu{transition:transform .45s cubic-bezier(.4,0,.2,1.3),opacity .2s;transform:translateY(120px);opacity:0}
+.silahli #kapak{transform:translateX(-30px) scaleX(.12)}
+.silahli #namlu{transform:none;opacity:1}
+#alev{opacity:0}
+.ates #alev{animation:alev .09s steps(1) 4}
+@keyframes alev{0%{opacity:1}50%{opacity:0}}
+.ates #govde{animation:geri .36s ease-out}
+@keyframes geri{25%{transform:translate(3px,2px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="sahne" id="sahne">
+
+<svg id="aldaci" viewBox="0 0 400 600" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Aldacı: siyah zırhlı, koyu pilot gözlüklü, krom sol kollu Solo">
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0714"/><stop offset=".6" stop-color="#1a0b22"/><stop offset="1" stop-color="#2a0c24"/>
+    </linearGradient>
+    <radialGradient id="arkaIsik" cx=".5" cy=".42" r=".5">
+      <stop offset="0" stop-color="#ff3d9a" stop-opacity=".35"/><stop offset="1" stop-color="#ff3d9a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ten" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9b6f57"/><stop offset=".35" stop-color="#c9977a"/><stop offset=".7" stop-color="#b8846a"/><stop offset="1" stop-color="#7b5241"/>
+    </linearGradient>
+    <linearGradient id="krom" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f6f8"/><stop offset=".25" stop-color="#9aa1aa"/><stop offset=".45" stop-color="#e6e9ec"/><stop offset=".7" stop-color="#5d636c"/><stop offset="1" stop-color="#c3c8cf"/>
+    </linearGradient>
+    <linearGradient id="kromKoyu" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#40454d"/><stop offset=".5" stop-color="#a9afb7"/><stop offset="1" stop-color="#3a3e45"/>
+    </linearGradient>
+    <linearGradient id="cam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1a24"/><stop offset=".55" stop-color="#0c0a0f"/><stop offset="1" stop-color="#1c0f16"/>
+    </linearGradient>
+    <linearGradient id="zirh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d2930"/><stop offset="1" stop-color="#141216"/>
+    </linearGradient>
+    <linearGradient id="kenarPembe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3d9a" stop-opacity=".55"/><stop offset=".25" stop-color="#ff3d9a" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#22e3f0" stop-opacity="0"/><stop offset="1" stop-color="#22e3f0" stop-opacity=".55"/>
+    </linearGradient>
+    <clipPath id="camlar">
+      <path d="M152 197C152 189 158 186 168 186H190C196 186 198 190 197 196L194 214C192 224 186 229 176 229H168C158 229 153 222 152 213Z"/>
+      <path d="M248 197C248 189 242 186 232 186H210C204 186 202 190 203 196L206 214C208 224 214 229 224 229H232C242 229 247 222 248 213Z"/>
+    </clipPath>
+    <filter id="parla" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    <pattern id="tirtik" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#ffffff" opacity=".05"/></pattern>
+  </defs>
+
+  <!-- Şehir -->
+  <rect width="400" height="600" fill="url(#gok)"/>
+  <g id="sehir"></g>
+  <g id="neon-tabela">
+    <rect x="22" y="96" width="70" height="20" rx="3" fill="none" stroke="#ff3d9a" stroke-width="2" filter="url(#parla)"/>
+    <rect x="22" y="96" width="70" height="20" rx="3" fill="none" stroke="#ffc2de" stroke-width="1"/>
+    <text x="57" y="111" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="13" fill="#ffc2de" letter-spacing="2">RAMEN</text>
+  </g>
+  <rect x="318" y="60" width="16" height="70" fill="none" stroke="#22e3f0" stroke-width="1.5" opacity=".8"/>
+  <text x="326" y="76" font-family="Anton,Impact,sans-serif" font-size="11" fill="#22e3f0" text-anchor="middle" writing-mode="tb" letter-spacing="3">HAT 204</text>
+  <circle cx="200" cy="250" r="230" fill="url(#arkaIsik)"/>
+
+  <!-- Karakter -->
+  <g transform="translate(20 12) scale(.76)">
+  <g id="govde">
+    <!-- sağ kol (insan, siyah kollu) -->
+    <path d="M86 372C58 392 40 450 30 800H112L120 430Z" fill="#121014"/>
+    <path d="M86 372C70 386 58 410 50 450" stroke="#ff3d9a" stroke-width="2" opacity=".35" fill="none"/>
+
+    <!-- tişört ve gövde -->
+    <path d="M66 800C70 430 110 352 200 340C290 352 330 430 336 800Z" fill="#141216"/>
+    <path d="M170 318C176 342 224 342 230 318L238 346C222 360 178 360 162 346Z" fill="#0d0c0f"/>
+
+    <!-- zırh yeleği -->
+    <path d="M112 380C130 354 160 346 176 350L200 372L224 350C240 346 270 354 288 380L300 800H100Z" fill="url(#zirh)"/>
+    <path d="M112 380C130 354 160 346 176 350L200 372L224 350C240 346 270 354 288 380" stroke="#4a444f" stroke-width="2" fill="none"/>
+    <!-- göğüs plakaları -->
+    <path d="M124 398L190 392L192 460L126 466Z" fill="#26222a" stroke="#3d3840" stroke-width="2"/>
+    <path d="M276 398L210 392L208 460L274 466Z" fill="#26222a" stroke="#3d3840" stroke-width="2"/>
+    <path d="M130 404L184 399" stroke="#5a5360" stroke-width="1.5"/>
+    <path d="M270 404L216 399" stroke="#5a5360" stroke-width="1.5"/>
+    <!-- cepler -->
+    <g fill="#1f1c22" stroke="#3d3840" stroke-width="2">
+      <rect x="122" y="484" width="40" height="48" rx="3"/><rect x="168" y="484" width="30" height="48" rx="3"/>
+      <rect x="202" y="484" width="30" height="48" rx="3"/><rect x="238" y="484" width="40" height="48" rx="3"/>
+    </g>
+    <g fill="#2e2a32"><rect x="122" y="484" width="40" height="12"/><rect x="168" y="484" width="30" height="12"/><rect x="202" y="484" width="30" height="12"/><rect x="238" y="484" width="40" height="12"/></g>
+    <g fill="#8a8590"><rect x="139" y="492" width="6" height="3"/><rect x="180" y="492" width="6" height="3"/><rect x="214" y="492" width="6" height="3"/><rect x="255" y="492" width="6" height="3"/></g>
+    <!-- molle şeritleri -->
+    <g stroke="#0f0e11" stroke-width="3"><path d="M110 550H290"/><path d="M108 570H292"/><path d="M106 590H294"/></g>
+    <!-- omuz askısı ve tüfek kayışı -->
+    <path d="M150 352L140 800" stroke="#1b191e" stroke-width="14"/>
+    <path d="M100 400L316 606" stroke="#0e0d10" stroke-width="12"/>
+    <path d="M100 400L316 606" stroke="#35303a" stroke-width="2" stroke-dasharray="6 8"/>
+    <!-- göğüste kırmızı yama -->
+    <rect x="136" y="420" width="36" height="16" fill="#e01e37"/>
+    <text x="154" y="432" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="#0d0c0f" text-anchor="middle">SOLO</text>
+
+    <!-- krom sol kol: yumruk havada -->
+    <g id="kromKol">
+      <!-- üst kol -->
+      <path d="M284 396C322 382 362 404 372 448L382 522C370 548 334 552 320 532L300 470Z" fill="url(#krom)"/>
+      <path d="M300 410C326 402 352 418 362 446" stroke="#fff" stroke-width="2.5" opacity=".7" fill="none"/>
+      <path d="M306 470C322 464 344 470 360 482" stroke="#4b5058" stroke-width="2" fill="none"/>
+      <!-- omuz kubbesi -->
+      <path d="M268 384C272 350 318 338 346 360C364 376 366 404 352 422C334 404 302 398 268 384Z" fill="url(#krom)" stroke="#5d636c" stroke-width="1.5"/>
+      <path d="M286 368C304 354 330 354 344 368" stroke="#fff" stroke-width="3" opacity=".8" fill="none"/>
+      <g fill="#5d636c"><circle cx="306" cy="386" r="2.5"/><circle cx="328" cy="380" r="2.5"/><circle cx="344" cy="394" r="2.5"/></g>
+      <!-- kolun yanından çıkan namlu -->
+      <g id="namlu">
+        <rect x="388" y="300" width="15" height="150" rx="3" fill="#24272c"/>
+        <rect x="391" y="306" width="3" height="138" fill="#8c939c"/>
+        <rect x="386" y="290" width="19" height="13" rx="2" fill="#0d0e10"/>
+        <rect x="389" y="330" width="9" height="4" fill="#e01e37"/>
+        <g id="alev">
+          <circle cx="395" cy="276" r="24" fill="#fce20a" filter="url(#parla)"/>
+          <path d="M395 232L402 266L426 252L406 276L430 292L400 284L395 312L389 284L362 292L384 276L366 252L389 266Z" fill="#fff6c2"/>
+        </g>
+      </g>
+      <!-- dirsek -->
+      <circle cx="352" cy="522" r="26" fill="url(#kromKoyu)" stroke="#2f3339" stroke-width="2"/>
+      <circle cx="352" cy="522" r="9" fill="#2a2d32"/>
+      <circle class="dikis" cx="352" cy="522" r="4" fill="#22e3f0"/>
+      <!-- ön kol, yukarı kalkık -->
+      <path d="M328 520L333 374C333 366 339 362 347 362H373C381 362 387 366 387 374L379 520Z" fill="url(#krom)" stroke="#5d636c" stroke-width="1.5"/>
+      <path d="M341 380L345 508" stroke="#fff" stroke-width="3" opacity=".75"/>
+      <g stroke="#4b5058" stroke-width="2"><path d="M334 400H386"/><path d="M332 490H381"/></g>
+      <!-- namlu rayı -->
+      <rect x="381" y="404" width="6" height="80" fill="#1b1d21"/>
+      <!-- kapağın altındaki iç ışık -->
+      <rect x="346" y="414" width="30" height="60" rx="2" fill="#2a0c24"/>
+      <rect x="350" y="420" width="4" height="48" fill="#ff3d9a" filter="url(#parla)"/>
+      <rect x="358" y="420" width="4" height="48" fill="#22e3f0" filter="url(#parla)"/>
+      <rect x="366" y="420" width="4" height="48" fill="#ff3d9a" filter="url(#parla)"/>
+      <path id="kapak" d="M344 412H378L376 476H346Z" fill="url(#kromKoyu)" stroke="#2f3339" stroke-width="1.5"/>
+      <path class="dikis" d="M372 380L369 508" stroke="#22e3f0" stroke-width="2" filter="url(#parla)"/>
+      <path class="dikis" d="M372 380L369 508" stroke="#b6fbff" stroke-width=".8"/>
+      <!-- yumruk -->
+      <rect x="330" y="314" width="58" height="58" rx="13" fill="url(#krom)" stroke="#5d636c" stroke-width="1.5"/>
+      <g stroke="#4b5058" stroke-width="2"><path d="M334 330H384"/><path d="M334 344H384"/><path d="M334 358H384"/></g>
+      <path d="M338 320C352 316 368 316 380 320" stroke="#fff" stroke-width="3" opacity=".85" fill="none"/>
+      <path d="M332 336C318 340 318 364 336 370L346 368C340 360 340 346 344 340Z" fill="url(#kromKoyu)" stroke="#2f3339" stroke-width="1.5"/>
+      <g fill="#2f3339"><circle cx="346" cy="323" r="1.8"/><circle cx="360" cy="322" r="1.8"/><circle cx="374" cy="323" r="1.8"/></g>
+    </g>
+
+    <!-- kenar ışıkları -->
+    <path d="M66 800C70 430 110 352 200 340C290 352 330 430 336 800Z" fill="url(#kenarPembe)" opacity=".5"/>
+
+    <!-- kafa -->
+    <g id="kafa">
+      <!-- boyun -->
+      <path d="M176 262L224 262L228 330C214 342 186 342 172 330Z" fill="url(#ten)"/>
+      <path d="M176 290C190 304 212 304 226 290L228 326C212 336 188 336 172 326Z" fill="#000" opacity=".28"/>
+      <!-- kulaklar -->
+      <path d="M148 196C138 194 136 210 140 222C143 232 150 236 154 232Z" fill="#a4735b"/>
+      <path d="M252 196C262 194 264 210 260 222C257 232 250 236 246 232Z" fill="#8a5c48"/>
+      <!-- yüz -->
+      <path d="M150 178C150 124 250 124 250 178L248 232C244 270 222 296 200 296C178 296 156 270 152 232Z" fill="url(#ten)"/>
+      <path d="M232 140C252 160 252 220 246 246C240 272 222 292 204 296C230 270 240 220 232 140Z" fill="#000" opacity=".16"/>
+      <!-- elmacık ve burun -->
+      <path d="M198 206C196 222 192 236 188 244C194 250 206 250 212 244C210 238 206 226 204 206Z" fill="#000" opacity=".12"/>
+      <path d="M188 244C194 249 206 249 212 244" stroke="#6e4434" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M200 204C202 220 204 232 208 240" stroke="#e2b396" stroke-width="2" fill="none" opacity=".6"/>
+      <!-- sakal -->
+      <path d="M152 222C152 262 176 300 200 300C224 300 248 262 248 222C244 240 238 252 230 258C222 254 212 252 200 253C188 252 178 254 170 258C162 252 156 240 152 222Z" fill="#1d1715"/>
+      <path d="M152 222C152 262 176 300 200 300C224 300 248 262 248 222C244 240 238 252 230 258C222 254 212 252 200 253C188 252 178 254 170 258C162 252 156 240 152 222Z" fill="url(#tirtik)"/>
+      <!-- bıyık ve ağız: hafif sırıtış -->
+      <path d="M176 258C184 250 196 250 200 254C204 250 218 250 226 256C220 262 210 262 200 260C192 262 182 262 176 258Z" fill="#141010"/>
+      <path d="M184 270C194 274 208 273 220 266" stroke="#5b3428" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M190 282C196 285 206 285 212 282" stroke="#000" stroke-width="2" opacity=".35" fill="none"/>
+      <!-- saç: kısa, kaşları geçmeyen -->
+      <path d="M146 186C138 118 170 104 202 104C238 104 264 122 254 186C252 166 246 154 238 148C222 140 180 140 164 148C156 154 150 166 146 186Z" fill="#141112"/>
+      <g stroke="#2a2425" stroke-width="2.5" stroke-linecap="round">
+        <path d="M160 132L168 120"/><path d="M174 124L182 110"/><path d="M190 120L196 106"/><path d="M206 118L214 106"/>
+        <path d="M222 122L232 112"/><path d="M236 132L246 124"/><path d="M152 150L158 138"/><path d="M244 150L252 140"/>
+      </g>
+      <path d="M150 170C150 158 152 152 156 148" stroke="#3a3233" stroke-width="2" fill="none"/>
+      <!-- kaşlar -->
+      <path d="M160 182L192 178" stroke="#141112" stroke-width="6" stroke-linecap="round"/>
+      <path d="M208 178L240 184" stroke="#141112" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- pilot gözlüğü -->
+      <g id="gozluk">
+        <path d="M150 192L140 202M250 192L260 202" stroke="#6f747c" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M197 192C200 188 200 188 203 192" stroke="#a7adb5" stroke-width="2.5" fill="none"/>
+        <path d="M168 185H232" stroke="#a7adb5" stroke-width="2"/>
+        <g clip-path="url(#camlar)">
+          <rect x="140" y="180" width="120" height="56" fill="url(#cam)"/>
+          <!-- camdaki şehir yansıması -->
+          <g opacity=".55"><rect x="156" y="214" width="6" height="12" fill="#ff3d9a"/><rect x="164" y="208" width="5" height="18" fill="#22e3f0"/><rect x="214" y="212" width="7" height="14" fill="#ff3d9a"/><rect x="224" y="206" width="5" height="20" fill="#22e3f0"/></g>
+          <g class="parilti"><path d="M150 240L176 180H188L162 240Z" fill="#fff" opacity=".28"/><path d="M196 240L222 180H228L202 240Z" fill="#fff" opacity=".18"/></g>
+        </g>
+        <path d="M152 197C152 189 158 186 168 186H190C196 186 198 190 197 196L194 214C192 224 186 229 176 229H168C158 229 153 222 152 213Z" stroke="#a7adb5" stroke-width="2" fill="none"/>
+        <path d="M248 197C248 189 242 186 232 186H210C204 186 202 190 203 196L206 214C208 224 214 229 224 229H232C242 229 247 222 248 213Z" stroke="#a7adb5" stroke-width="2" fill="none"/>
+        <!-- optik implant ledleri -->
+        <circle class="led" cx="186" cy="198" r="4" fill="#e01e37" filter="url(#parla)"/>
+        <circle class="led" cx="186" cy="198" r="1.6" fill="#ffb3bd"/>
+        <circle class="led b" cx="214" cy="198" r="4" fill="#e01e37" filter="url(#parla)"/>
+        <circle class="led b" cx="214" cy="198" r="1.6" fill="#ffb3bd"/>
+      </g>
+      <!-- yüzde neon kenar ışığı -->
+      <path d="M150 178C150 150 160 132 176 124" stroke="#ff3d9a" stroke-width="2" opacity=".5" fill="none"/>
+      <path d="M250 178C250 150 240 132 224 124" stroke="#22e3f0" stroke-width="2" opacity=".5" fill="none"/>
+    </g>
+  </g>
+  </g>
+
+  <!-- yağmur -->
+  <g id="yagmur" stroke="#9fdcff" stroke-width="1" opacity=".35"></g>
+
+  <!-- elektrik kesilince: karanlık ve karanlıkta yanan gözlük ledleri -->
+  <rect id="gece" width="400" height="600" fill="#000"/>
+  <g id="geceLed" transform="translate(20 12) scale(.76)">
+    <circle class="led" cx="186" cy="198" r="5" fill="#e01e37" filter="url(#parla)"/>
+    <circle class="led" cx="186" cy="198" r="1.8" fill="#ffb3bd"/>
+    <circle class="led b" cx="214" cy="198" r="5" fill="#e01e37" filter="url(#parla)"/>
+    <circle class="led b" cx="214" cy="198" r="1.8" fill="#ffb3bd"/>
+  </g>
+</svg>
+
+<p class="soz" id="soz">“Işıklar gitti... yerin altından almaya geldi.”<small>İkitelli'de hayatta kalan boostergang</small></p>
+
+<section class="kart">
+  <p class="etiket">// Constant City 2045 · Ekip</p>
+  <h1>ALDACI</h1>
+  <div class="rol"><span>SOLO</span><span>Krom sol kol</span><span>Yalnız çalışır</span><span>Parayı bölüşmez</span></div>
+  <div class="dugmeler">
+    <button id="namluBtn" type="button">Namlu</button>
+    <button id="kesBtn" class="kes" type="button">Işıkları kes</button>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(ad,ozellik,ebeveyn){var e=document.createElementNS(NS,ad);for(var k in ozellik)e.setAttribute(k,ozellik[k]);ebeveyn.appendChild(e);return e}
+  // her açılışta aynı şehir: basit tohumlu rastgele
+  var tohum=2045;function r(){tohum=(tohum*16807)%2147483647;return tohum/2147483647}
+
+  var sehir=document.getElementById("sehir");
+  [[.22,"#120c1a",260],[.5,"#0d0912",330]].forEach(function(kat){
+    var x=-10;
+    while(x<410){
+      var w=24+r()*46,h=kat[2]*(.45+r()*.55),y=600-h-kat[2]*kat[0];
+      el("rect",{x:x,y:y,width:w,height:600-y,fill:kat[1]},sehir);
+      for(var wy=y+8;wy<600;wy+=11)for(var wx=x+5;wx<x+w-6;wx+=9)
+        if(r()<.16)el("rect",{x:wx,y:wy,width:4,height:5,fill:r()<.5?"#ff3d9a":(r()<.6?"#22e3f0":"#fce20a"),opacity:(.25+r()*.5).toFixed(2)},sehir);
+      x+=w+2+r()*6;
+    }
+  });
+
+  var yagmur=document.getElementById("yagmur");
+  var damlalar=[];
+  for(var i=0;i<70;i++){var d={x:r()*440,y:r()*600,v:7+r()*7};d.e=el("line",{x1:0,y1:0,x2:-3,y2:14},yagmur);damlalar.push(d)}
+  var hareketsiz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function yagdir(){
+    damlalar.forEach(function(d){d.y+=d.v;d.x-=d.v*.2;if(d.y>610){d.y=-20;d.x=r()*440}d.e.setAttribute("transform","translate("+d.x.toFixed(1)+" "+d.y.toFixed(1)+")")});
+    if(!hareketsiz)requestAnimationFrame(yagdir);
+  }
+  yagdir();
+
+  var sahne=document.getElementById("sahne"),svg=document.getElementById("aldaci");
+  function sigdir(){svg.setAttribute("preserveAspectRatio",innerWidth/innerHeight>.72?"xMidYMin meet":"xMidYMin slice")}
+  sigdir();addEventListener("resize",sigdir);
+  var namluBtn=document.getElementById("namluBtn"),kesBtn=document.getElementById("kesBtn");
+  var soz=document.getElementById("soz");
+
+  function ates(sonra){
+    svg.classList.remove("ates");void svg.getBoundingClientRect();svg.classList.add("ates");
+    if(navigator.vibrate)navigator.vibrate([30,40,30]);
+    setTimeout(function(){svg.classList.remove("ates");if(sonra)sonra()},400);
+  }
+
+  namluBtn.addEventListener("click",function(){
+    var acik=svg.classList.toggle("silahli");
+    namluBtn.textContent=acik?"Ateş":"Namlu";
+    if(acik)return;
+    // ikinci dokunuş: ateş et, sonra namluyu geri çek
+    svg.classList.add("silahli");namluBtn.disabled=true;
+    ates(function(){setTimeout(function(){svg.classList.remove("silahli");namluBtn.textContent="Namlu";namluBtn.disabled=false},500)});
+  });
+
+  // Sokak adını kazandığı gece: elektrik kesilir, karanlıkta sadece gözlük ledleri ve namlu ışıkları
+  kesBtn.addEventListener("click",function(){
+    kesBtn.disabled=true;namluBtn.disabled=true;
+    sahne.classList.add("karanlikta");svg.classList.add("silahli");
+    [500,900,1200,1700].forEach(function(t){setTimeout(function(){
+      sahne.classList.remove("karanlikta");ates();
+      setTimeout(function(){sahne.classList.add("karanlikta")},70);
+    },t)});
+    setTimeout(function(){soz.classList.add("acik")},2100);
+    setTimeout(function(){
+      soz.classList.remove("acik");sahne.classList.remove("karanlikta");svg.classList.remove("silahli");
+      namluBtn.textContent="Namlu";kesBtn.disabled=false;namluBtn.disabled=false;
+    },5200);
+  });
+})();
+</script>
+</body>
+</html>

@@ -50,6 +50,7 @@ Cyberpunk RED'de herkesin cebinde bir Agent, yani akıllı telefon var. Bu proje
   - `kampanyalar` ve `saatler` (randevu saatleri).
   - Randevu gösterimliktir: onay animasyonu ve randevu kartı çıkar, hiçbir şey kaydedilmez, bakiye değişmez.
 - TEPEGÖZ (`/cctv/`, uygulama id'si `cctv`): şehrin büyük şirketlerinin kurduğu güvenlik ağı TEPEGÖZ'ün kamera uygulaması. Kâğıt üstünde güvenlik, asıl derdi şehri izlemek ve korkutmak; kameraları herkese açık yayına aldı. Slogan "Tek göz, bütün şehir.", imza "TEPEGÖZ SECURITY DIVISION". Tonu soğuk, net ve resmî; mizah yok ("Your privacy is our priority. Your compliance is mandatory."). Logo kırmızı bebekli lens-göz (`cctv/images/tepegoz-logo.webp`, ikon `gorseller/ikon/tepegoz.webp`). Kameralar `cctv/data/cameras.json` içinde, her kamera bir satır (`id`, `name`, `location`, `thumbnail`, `video`); videolar `cctv/media/`, küçük görseller `cctv/images/`. CityNet'te `tepegoz` hesabı ve ajanı var. CC-TV ise ayrı şey: CityNet'teki haber kanalı.
+- Aldacı (`/aldaci/`): Aldacı'nın tamamen kodla (SVG) çizilmiş, hareketli portresi; görsel dosyası yok. Siyah zırh, pilot gözlüğü ve kırmızı optik ledler, havada krom sol kol. "Namlu" kolun yanından silahı çıkarır, ikinci dokunuş ateş eder. "Işıkları kes" İkitelli gecesini oynatır. Ana ekrana henüz eklenmedi.
 - Kilit ekranındaki bildirimlerde CityNet gibi sadece saat görünür (`zaman` içindeki gün kısmı şimdilik gösterilmez).
 
 ## Kilit ekranı
