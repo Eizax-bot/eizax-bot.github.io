@@ -5,9 +5,8 @@
   // ---- Ayarlar: değiştirmesi kolay olsun diye en üstte ----
   var YIL = 2045;
   var DOCK = ['citynet', 'zarnet', 'bd-arsivi']; // dock'taki uygulamaların id'leri (sonuna Kilit düğmesi eklenir)
-  // Duvar kâğıtları. İlk sıradaki varsayılandır. `kucuk`: System Control önizlemesi, `konum`: cover
-  // kırpılırken yüzün kadrajda kalması için odak noktası (x% y%), `paket`: Constant City paketi
-  // (sadece System Control'de listelenir, ayar dişlisindeki eski panel 3 eski duvarla kalır).
+  // Duvar kâğıtları. İlk sıradaki varsayılandır. `kucuk`: AYARLAR önizlemesi, `konum`: cover
+  // kırpılırken yüzün kadrajda kalması için odak noktası (x% y%), `paket`: Constant City paketi.
   var DUVARLAR = [
     { dosya: 'cc-yumruk.webp', ad: 'Yumruk', kucuk: 'cc-yumruk-k.webp', konum: '50% 38%', paket: true },
     { dosya: 'cc-humvee.webp', ad: 'Humvee', kucuk: 'cc-humvee-k.webp', konum: '35% 38%', paket: true },
@@ -20,13 +19,14 @@
   ];
   var CITYNET = '/citynet/';
   var ADMIN_RUMUZLAR = ['ask']; // admin girişleri: karakter seçmez, KROMBANK ve Krom Klinik'te her şeyi eski hâli gibi görür
-  var ACIK_KAL_DK = 15; // açtıktan sonra bu kadar dakika içinde geri dönülürse kilit ekranı atlanır
 
   var $ = function (id) { return document.getElementById(id); };
   if (window.top !== window.self) {
     try { if (window.parent.AgentPencereKapat) { window.parent.AgentPencereKapat(); return; } } catch (e) {}
   }
   var telefon = $('telefon');
+  // Sayfa yenilenince hiçbir pencere açık değildir: önceki açılıştan kalan geçmiş durumu geri tuşunu şaşırtmasın.
+  try { if (history.state) history.replaceState(null, ''); } catch (e) {}
 
   function kacis(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -147,6 +147,11 @@
   // ---- Kilit / açma ----
   var kilitli = true;
   var kimlikDogrulandi = false;
+  var bekleyen = null; // kilitliyken dokunulan bildirim: giriş yapılınca açılır
+  function girisIste(is) {
+    if (kilitli && !kimlikDogrulandi) { bekleyen = is; pinAc(); return; }
+    is();
+  }
   function ac() {
     if (!kilitli || !kimlikDogrulandi) return;
     kilitli = false;
@@ -155,20 +160,23 @@
     telefon.classList.remove('kilitli');
     $('kilit').style.transform = '';
     $('kilit').setAttribute('aria-hidden', 'true');
+    $('kilit').inert = true;
     $('ana').setAttribute('aria-hidden', 'false');
-    try { sessionStorage.setItem('agent-acik', String(Date.now())); } catch (e) {}
     setTimeout(function () { telefon.classList.remove('aciliyor'); }, 500);
     sistemBildirimiPlanla();
+    var is = bekleyen; bekleyen = null;
+    if (is) is();
   }
   function kilitle() {
     kimlikDogrulandi = false;
     kilitli = true;
+    bekleyen = null;
     telefon.classList.add('kilitli');
     $('kilit').setAttribute('aria-hidden', 'false');
+    $('kilit').inert = false;
     $('ana').setAttribute('aria-hidden', 'true');
     $('uyari').hidden = true;
     $('ayarlar').hidden = true;
-    try { sessionStorage.removeItem('agent-acik'); } catch (e) {}
     bildirimleriYukle();
     pinAc();
   }
@@ -209,9 +217,11 @@
   }
   function katmanKapat() { pencereKapat(); ekranGoster(null); olay(); }
   function gecmiseYaz(durum, yeniAdim) {
-    var d = (history.state && history.state.agent && history.state.derinlik) || 0;
+    var st = history.state || {}, d = (st.agent && st.derinlik) || 0;
     try {
-      if (d && !yeniAdim) { durum.derinlik = d; history.replaceState(durum, ''); }
+      // Ayarlar panelinin üstünden açıldıysa onun geçmiş kaydının yerine geç
+      if (st.os2Settings) { durum.derinlik = d + 1; history.replaceState(durum, ''); }
+      else if (d && !yeniAdim) { durum.derinlik = d; history.replaceState(durum, ''); }
       else { durum.derinlik = d + 1; history.pushState(durum, ''); }
     } catch (e) {}
   }
@@ -282,7 +292,7 @@
     var href = a.getAttribute('href');
     if (href.charAt(0) === '#') {
       var ad = href.slice(1);
-      if (EKRANLAR[ad]) { e.preventDefault(); if (kilitli && !kimlikDogrulandi) { pinAc(); return; } ekranAc(ad); }
+      if (EKRANLAR[ad]) { e.preventDefault(); girisIste(function () { ekranAc(ad); }); }
       return;
     }
     var url;
@@ -290,20 +300,52 @@
     if (url.origin !== location.origin) return;
     if (url.pathname === '/' || url.pathname === '/index.html') return;
     e.preventDefault();
-    if (kilitli && !kimlikDogrulandi) { pinAc(); return; }
-    pencereAc(url.href, a.getAttribute('aria-label') || a.textContent.trim());
+    var baslik = a.getAttribute('aria-label') || a.textContent.trim();
+    girisIste(function () { pencereAc(url.href, baslik); });
   });
 
-  // Klavye: Enter/boşluk açar (masaüstünde denemek için)
+  // Yukarı kaydırma (ya da alttaki yazıya dokunma) PIN ekranını açar
+  (function () {
+    var kilit = $('kilit'), basY = null, basT = 0, dy = 0, yazida = false;
+    kilit.addEventListener('pointerdown', function (e) {
+      if (!kilitli || basY !== null || e.target.closest('a, button, .pin')) return;
+      basY = e.clientY; basT = Date.now(); dy = 0;
+      yazida = !!e.target.closest('#kaydir');
+      kilit.classList.add('surukle');
+      try { kilit.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    kilit.addEventListener('pointermove', function (e) {
+      if (basY === null) return;
+      dy = Math.min(0, e.clientY - basY);
+      kilit.style.transform = 'translateY(' + dy + 'px)';
+      kilit.style.opacity = String(1 + dy / (kilit.clientHeight * 0.8));
+    });
+    function birak(e) {
+      if (basY === null) return;
+      var hiz = -dy / Math.max(1, Date.now() - basT);
+      basY = null;
+      kilit.classList.remove('surukle');
+      kilit.style.transform = '';
+      kilit.style.opacity = '';
+      if (e.type === 'pointercancel') return;
+      if (-dy > kilit.clientHeight * 0.22 || (hiz > 0.6 && -dy > 40) || (yazida && -dy < 8)) pinAc();
+    }
+    kilit.addEventListener('pointerup', birak);
+    kilit.addEventListener('pointercancel', birak);
+  })();
+
+  // Klavye (masaüstünde denemek için): Enter/boşluk/yukarı ok PIN'i açar, rakamlar PIN'e gider
   document.addEventListener('keydown', function (e) {
     if (!kilitli) return;
     if (!$('pin').hidden) {
+      if (e.key === 'Escape') { tusBas('vazgec'); return; }
+      // Rumuz yazılırken rakam ve silme tuşu PIN'e değil rumuza aittir
+      if (e.target === $('kimlik-rumuz')) { if (e.key === 'Enter') e.target.blur(); return; }
       if (/^[0-9]$/.test(e.key)) tusBas(e.key);
       else if (e.key === 'Backspace') tusBas('sil');
-      else if (e.key === 'Escape') tusBas('vazgec');
       return;
     }
-    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowUp') e.preventDefault();
+    if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowUp') && !e.target.closest('a, button')) { e.preventDefault(); pinAc(); }
   });
 
   // ---- Yerel oyuncu kimliği: PIN cihazda hash olarak saklanır ----
@@ -317,7 +359,8 @@
     $('kimlik-rumuz').value = depo('agent-kimlik') || '';
     $('pin-mesaj').textContent = depo('agent-pin-' + ($('kimlik-rumuz').value || '').trim().toLowerCase()) ? 'RUMUZUNU VE PIN KODUNU GİR' : 'İLK GİRİŞ: RUMUZUNU VE SEÇTİĞİN PIN KODUNU GİR';
     $('pin').hidden = false;
-    setTimeout(function () { $('kimlik-rumuz').focus({ preventScroll: true }); }, 50);
+    // Rumuz kayıtlıysa odaklanma: telefonda klavye tuş takımının üstüne açılmasın, bilgisayarda rakamlar PIN'e gitsin
+    if (!$('kimlik-rumuz').value) setTimeout(function () { $('kimlik-rumuz').focus({ preventScroll: true }); }, 50);
   }
   function pinKapat() { $('pin').hidden = true; pin = ''; pinCiz(); }
   function pinHash(id, code, salt) {
@@ -353,13 +396,15 @@
       $('pin-mesaj').textContent = ilkKurulum ? 'CİHAZ KAYDEDİLDİ // HOŞ GELDİN' : 'KİMLİK DOĞRULANDI';
       setTimeout(ac, 450);
     }).catch(function (err) {
-      $('pin-mesaj').textContent = err && err.message === 'rumuz' ? 'BU RUMUZ KAYITLI DEĞİL' : 'HATALI PIN // TEKRAR DENE';
+      var neden = err && err.message;
+      $('pin-mesaj').textContent = neden === 'rumuz' ? 'BU RUMUZ KAYITLI DEĞİL' :
+        neden === 'pin' ? 'HATALI PIN // TEKRAR DENE' : 'KAYITLARA ULAŞILAMADI // TEKRAR DENE';
       pin = ''; pinCiz();
     }).finally(function () { pinIsleniyor = false; });
   }
   function tusBas(t) {
     if (pinIsleniyor) return;
-    if (t === 'vazgec') { pinKapat(); return; }
+    if (t === 'vazgec') { bekleyen = null; pinKapat(); return; }
     if (t === 'sil') { pin = pin.slice(0, -1); pinCiz(); return; }
     if (pin.length >= 4 || !/^[0-9]$/.test(t)) return;
     pin += t; pinCiz(); if (pin.length === 4) kimlikKontrolEt(pin);
@@ -498,7 +543,10 @@
   $('tost').addEventListener('click', function () {
     var link = this.dataset.link;
     tostKapat();
-    if (link && !kilitli) pencereAc(link, this.dataset.ad || 'Uygulama');
+    if (link && !kilitli) {
+      $('ayarlar').hidden = true; // ayarlar açıksa uygulama onun arkasında kalmasın
+      pencereAc(link, this.dataset.ad || 'Uygulama');
+    }
   });
 
   // ---- Service worker ----

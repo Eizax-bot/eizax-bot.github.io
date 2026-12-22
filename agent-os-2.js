@@ -91,9 +91,9 @@
   function closePanel(skipHistory) {
     var m = $('#agent-os2-modal');
     if (!m || m.hidden) return;
-    if (!skipHistory && history.state && history.state.os2Modal) { history.back(); return; }
     m.hidden = true;
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    if (!skipHistory && history.state && history.state.os2Modal) history.back();
   }
   function guardLockedHome(phone) {
     var home = $('#ana');

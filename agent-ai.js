@@ -17,7 +17,8 @@
     citynetPosts: '/citynet/data/gonderiler.json',
     citynetAccounts: '/citynet/data/hesaplar.json'
   });
-  var snapshotPromise = null;
+  var snapshotPromise = null, snapshotAt = 0;
+  var SNAPSHOT_MS = 5 * 60 * 1000; // telefon günlerce açık kalabilir: kayıtlar 5 dakikada bir tazelenir
 
   function normalize(value) {
     return String(value == null ? '' : value).toLocaleLowerCase('tr-TR')
@@ -52,23 +53,25 @@
     return readText(path).then(function (body) { return JSON.parse(body); });
   }
 
+  var ESCAPES = Object.freeze({ n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', '\n': '' });
   /* Saf veri ayrıştırıcısı: BD Arşivi'ndeki const dizilerinin literal
      object/array/string/number/boolean/null içeriğini okur; kod çalıştırmaz. */
   function parseLiteral(source, start) {
     var i = start;
     function ws() { while (i < source.length && /\s/.test(source.charAt(i))) i++; }
     function stringValue() {
-      var quote = source.charAt(i), begin = i++;
+      // JavaScript kaçışları (\' gibi) JSON'da geçersiz olabilir, o yüzden burada çözülür
+      var quote = source.charAt(i++), out = '';
       while (i < source.length) {
         var c = source.charAt(i++);
-        if (c === '\\') { i++; continue; }
-        if (c === quote) {
-          var raw = source.slice(begin, i);
-          if (quote === '"') return JSON.parse(raw);
-          var inner = raw.slice(1, -1).replace(/\\/g, '\\\\').replace(/"/g, '\\"')
-            .replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t');
-          return JSON.parse('"' + inner + '"');
-        }
+        if (c === quote) return out;
+        if (c !== '\\') { out += c; continue; }
+        var k = source.charAt(i++);
+        if (k === 'u') {
+          var hex = /^[0-9a-fA-F]{4}/.exec(source.substr(i, 4));
+          if (!hex) throw new Error('Geçersiz karakter kodu.');
+          out += String.fromCharCode(parseInt(hex[0], 16)); i += 4;
+        } else out += k in ESCAPES ? ESCAPES[k] : k;
       }
       throw new Error('Kapanmamış metin değeri.');
     }
@@ -134,15 +137,17 @@
     return Object.freeze(value);
   }
   function loadSnapshot() {
-    if (snapshotPromise) return snapshotPromise;
+    if (snapshotPromise && Date.now() - snapshotAt < SNAPSHOT_MS) return snapshotPromise;
+    snapshotAt = Date.now();
     snapshotPromise = Promise.all([
       readJSON(SOURCES.wallet), readJSON(SOURCES.jobs), readJSON(SOURCES.bets),
       readJSON(SOURCES.clinic), readJSON(SOURCES.music), readJSON(SOURCES.rap),
       readJSON(SOURCES.apps), readText(SOURCES.archive),
-      readJSON(SOURCES.citynetPosts).catch(function () { return []; }),
-      readJSON(SOURCES.citynetAccounts).catch(function () { return []; })
+      readJSON(SOURCES.citynetPosts).catch(function () { return null; }),
+      readJSON(SOURCES.citynetAccounts).catch(function () { return null; })
     ]).then(function (r) {
-      var html = r[7];
+      var html = r[7], citynetOk = Array.isArray(r[8]) && Array.isArray(r[9]);
+      if (!citynetOk) snapshotPromise = null; // CityNet'e ulaşılamadıysa bir sonraki soruda yeniden dene
       return deepFreeze({
         wallet: r[0], jobs: r[1], bets: r[2], clinic: r[3],
         music: r[4], rap: r[5], apps: r[6],
@@ -150,6 +155,7 @@
         characters: archiveArray(html, 'chars'),
         nodes: archiveArray(html, 'NODES'),
         edges: archiveArray(html, 'EDGES'),
+        citynetOk: citynetOk,
         citynetPosts: Array.isArray(r[8]) ? r[8] : [],
         citynetAccounts: Array.isArray(r[9]) ? r[9] : []
       });
@@ -160,14 +166,19 @@
     return snapshotPromise;
   }
 
+  // Kesme işareti olmadan yazılan ekler: "Akbabanın", "Mehmete", "Ayhanla", "Piranalar"
+  var EK = '(?:[ny]?[aeiu]|n?[iu]n|[dt][ae]n?|y?l[ae]|l[ae]r[a-z]*)?';
+  function hasName(text, name) {
+    if (hasPhrase(text, name)) return true;
+    return name.length >= 4 && new RegExp('(?:^| )' + name + EK + '(?: |$)').test(text);
+  }
   function characterMatches(text, characters) {
-    var words = ' ' + text + ' ';
     return characters.filter(function (c) {
       var name = normalize(c.n);
       if (!name) return false;
-      if (words.indexOf(' ' + name + ' ') !== -1) return true;
-      var first = name.split(' ')[0];
-      return first.length >= 4 && words.indexOf(' ' + first + ' ') !== -1;
+      if (hasName(text, name)) return true;
+      var first = name.split(' ')[0].replace(/l[ae]r$/, '');
+      return first.length >= 4 && hasName(text, first);
     }).sort(function (a, b) { return normalize(b.n).length - normalize(a.n).length; });
   }
   function characterId(character, nodes) {
@@ -179,13 +190,21 @@
   }
   function relationText(a, b, data) {
     var aid = characterId(a, data.nodes), bid = characterId(b, data.nodes);
-    if (!aid || !bid) return '';
     var links = data.edges.filter(function (edge) {
       return (edge[0] === aid && edge[1] === bid) || (edge[0] === bid && edge[1] === aid);
     });
     if (!links.length) return a.n + ' ile ' + b.n + ' arasında BD Arşivi ilişki haritasında doğrudan bir kayıt bulamadım.';
     return links.map(function (edge) {
       return a.n + ' — ' + b.n + ': ' + edge[3] + '. ' + edge[4];
+    }).join('\n');
+  }
+  function relationsText(character, data) {
+    var id = characterId(character, data.nodes);
+    var links = id ? data.edges.filter(function (edge) { return edge[0] === id || edge[1] === id; }) : [];
+    if (!links.length) return character.n + ' için BD Arşivi ilişki haritasında kayıt bulamadım.';
+    return character.n + ' // İlişkiler\n' + links.map(function (edge) {
+      var other = data.nodes.find(function (n) { return n.id === (edge[0] === id ? edge[1] : edge[0]); });
+      return '• ' + (other ? other.l : '?') + ' — ' + edge[3] + '. ' + edge[4];
     }).join('\n');
   }
   function characterText(character, data) {
@@ -221,22 +240,33 @@
       return line;
     }).join('\n\n') + '\n\nKayıt güncellemesi: ' + (data.wallet.guncelleme || 'belirtilmemiş');
   }
+  function sessionNumber(query) {
+    var m = /(?:seans|oturum)\s*(\d+)|(\d+)\s*(?:seans|oturum)/.exec(normalize(query));
+    return m ? Number(m[1] || m[2]) : 0;
+  }
   function sessionText(query, data) {
     var sessions = data.sessions || [];
-    var number = /(?:seans|oturum)\s*([1-9])|([1-9])\s*\.?\s*(?:seans|oturum)/i.exec(query);
-    var wanted = number ? Number(number[1] || number[2]) : 0;
-    var selected = wanted
-      ? sessions.filter(function (s) { return Number((/([1-9])/.exec(s.no) || [])[1]) === wanted; })
-      : sessions;
+    function no(s) { return Number((/\d+/.exec(s.no) || [0])[0]); }
+    var wanted = sessionNumber(query);
+    if (!wanted && /\b(son|gecen)\s+(seans|oturum)/.test(normalize(query))) wanted = Math.max.apply(null, sessions.map(no).concat(0));
+    var selected = wanted ? sessions.filter(function (s) { return no(s) === wanted; }) : sessions;
     if (!selected.length) return 'Bu seans için BD Arşivi kaydı bulamadım.';
     if (!wanted && !includesAny(query, ['seanslar', 'tum seanslar', 'oturumlar', 'kampanya gecmisi'])) {
-      var terms = normalize(query).split(' ').filter(function (x) { return x.length > 2; });
+      var terms = normalize(query).split(' ').filter(function (x) {
+        return x.length > 2 && STOP.indexOf(x) === -1 && !/^(seans|oturum|bolum|ozet|ver$|neler$|olan$)/.test(x);
+      }).map(function (x) { return x.length > 5 ? x.replace(/[dt][ae]n?$/, '') : x; }); // "trende" → "tren"
       selected = sessions.map(function (session) {
         var hay = normalize([session.no, session.title, session.sum,
           (session.beats || []).map(function (b) { return [b.p, b.h, b.t].join(' '); }).join(' ')].join(' '));
         return { session: session, score: terms.reduce(function (n, t) { return n + (hay.indexOf(t) !== -1 ? 1 : 0); }, 0) };
       }).filter(function (x) { return x.score > 0; }).sort(function (a, b) { return b.score - a.score; })
         .slice(0, 2).map(function (x) { return x.session; });
+      // Soru belli bir olayı anlatmıyorsa: bütün seansların kısa özeti
+      if (!selected.length) {
+        return (terms.length ? 'Buna uyan bir seans kaydı bulamadım. ' : '') + 'Kayıtlı seanslar:\n\n' + sessions.map(function (s) {
+          return s.no + ': ' + s.title + '\n' + s.sum;
+        }).join('\n\n');
+      }
     }
     return selected.map(function (s) {
       var beats = (s.beats || []).map(function (b) {
@@ -271,8 +301,8 @@
       var scan = (data.clinic.taramalar || []).find(function (x) { return normalize(x.ad) === normalize(character.n); });
       if (!scan) return 'Bu karakter için Krom Klinik tarama kaydı yok.';
       return scan.ad + ' // ' + scan.rol + '\nİmplantlar: ' +
-        ((scan.implantlar || []).map(function (x) { return x.ad + ' (' + x.bolge + ')'; }).join(', ') || 'kayıtlı implant yok') +
-        '\nBulgular: ' + ((scan.bulgular || []).map(function (x) { return x.ad + ' — ' + x.not; }).join('; ') || 'kayıtlı bulgu yok') +
+        ((scan.implantlar || []).map(function (x) { return x.ad + ' (' + String(x.bolge || '').replace('-', ' ') + ')'; }).join(', ') || 'kayıtlı implant yok') +
+        '\nBulgular: ' + ((scan.bulgular || []).map(function (x) { return x.ad + (x.not ? ' — ' + x.not : ''); }).join('; ') || 'kayıtlı bulgu yok') +
         '\nKlinik önerisi: ' + (scan.oneri || 'öneri yok');
     }
     return 'KROM KLİNİK kataloğu:\n' + (data.clinic.katalog || []).map(function (x) {
@@ -282,11 +312,11 @@
     }).join('\n');
   }
   function musicText(data) {
-    var songs = (data.music.sarkilar || []).map(function (x) { return x.ad + ' — ' + x.sanatci + ' (' + x.album + ')'; });
+    var songs = (data.music.sarkilar || []).map(function (x) { return x.ad + ' — ' + x.sanatci + (x.album ? ' (' + x.album + ')' : ''); });
     var top = (data.music.top10 || []).filter(function (x) { return !x.ara; }).map(function (x) {
-      return x.sira + '. ' + x.ad + ' — ' + x.sanatci + (x.not ? ' (' + x.not + ')' : '');
+      return (x.sira == null ? '—' : x.sira + '.') + ' ' + x.ad + ' — ' + x.sanatci + (x.not ? ' (' + x.not + ')' : '');
     });
-    return 'Kayıtlı parçalar:\n' + songs.join('\n') + '\n\nCityNet Top listesi:\n' + top.join('\n');
+    return 'Kayıtlı parçalar:\n' + songs.join('\n') + '\n\nConstant City Top 10:\n' + top.join('\n');
   }
   function betsText(query, data) {
     var bets = data.bets || [];
@@ -297,8 +327,11 @@
       bets = bets.filter(function (x) { return normalize(x.durum) === 'kapali'; });
     }
     return bets.map(function (x) {
-      return x.soru + ' [' + x.kategori + '] — ' + x.durum +
-        (x.sonuc ? ' // Sonuç: ' + x.sonuc : ' // Sonuç henüz kayıtlı değil') +
+      var options = x.secenekler || [];
+      var winner = options.find(function (o) { return o.id === x.sonuc; });
+      return x.soru + ' [' + x.kategori + '] — ' + (x.durum === 'acik' ? 'açık' : 'kapalı') +
+        (x.sonuc ? ' // Sonuç: ' + (winner ? winner.ad : x.sonuc) : ' // Sonuç henüz kayıtlı değil') +
+        (x.sonuc ? '' : '\nOranlar: ' + options.map(function (o) { return o.ad + ' 1:' + String(o.oran).replace('.', ','); }).join(', ')) +
         (x.not ? '\n' + x.not : '');
     }).join('\n\n') || 'Bu ölçütle eşleşen bahis kaydı yok.';
   }
@@ -308,6 +341,7 @@
       rounds.slice(0, 5).map(function (x, i) { return (i + 1) + '. Mor Minder: ' + x.mor; }).join('\n');
   }
   function citynetText(query, data, character) {
+    if (!data.citynetOk) return 'CityNet\'e şu an ulaşamıyorum, paylaşımları okuyamadım. Biraz sonra yine sor.';
     var accounts = data.citynetAccounts || [];
     var posts = data.citynetPosts || [];
     var s = normalize(query);
@@ -321,8 +355,8 @@
       });
     }
     var selected = account ? posts.filter(function (p) { return p.hesap === account.id; }) : posts;
-    var session = /(?:seans|oturum)\s*([1-9])/i.exec(query);
-    if (session) selected = selected.filter(function (p) { return Number(p.seans) === Number(session[1]); });
+    var session = sessionNumber(query);
+    if (session) selected = selected.filter(function (p) { return Number(p.seans) === session; });
     if (account && includesAny(s, ['profil','bio']) && !includesAny(s, ['gonderi','paylasim','post','yazdi','paylasti'])) {
       return account.ad + ' (@' + account.kullanici + ')\n' + (account.bio || 'Bio kaydı yok.');
     }
@@ -340,7 +374,8 @@
     }).join('\n');
   }
   function forbiddenAction(query) {
-    var s = normalize(query);
+    // "bakiye bilgisi ver", "hesap dökümü ver" okuma isteğidir, para işlemi değil
+    var s = normalize(query).replace(/\b(?:bilgi|ozet|dokum|liste|gecmis|rapor|hareket)\w*\s+ver\w*\b/g, ' ');
     return /^(not|notlar)\b/.test(s) ||
       /\b(notlari|notlar)\s+(sil|temizle|kaydet|ekle)\b/.test(s) ||
       /\b(sil|silinsin|silmek|yaz|kaydet|kaydetmek|ekle|eklemek|duzenle|degistir|guncelle)\b/.test(s) ||
@@ -380,12 +415,21 @@
       return d.type + ': ' + d.title + '\n' + d.body;
     }).join('\n\n');
   }
+  var SELAM = 'Selam choom. Constant City hattındayım. Karakterleri, seansları, ilişkileri, işleri, cüzdan bakiyelerini ve diğer kayıtları okuyabiliyorum. Şehirde ne merak ediyorsun?';
   function replyFor(query, data) {
     var s = normalize(query);
     if (forbiddenAction(query)) return 'Ben Agent AI. Şehir kayıtlarını okuyabilirim; ama not yazamam, hiçbir şeyi silemem veya değiştiremem. Para transferi, bahis ya da başka bir işlem de yapamam. Sadece kayıtlı bilgileri aktarırım.';
-    if (/^(selam|merhaba|hey|sa|slm|gunaydin|iyi aksamlar|iyi geceler|nab(er|er)?)\b/.test(s)) {
-      return 'Selam choom. Constant City hattındayım. Karakterleri, seansları, ilişkileri, işleri, cüzdan bakiyelerini ve diğer kayıtları okuyabiliyorum. Şehirde ne merak ediyorsun?';
+    // Selamla başlayan sorunun kendisi de cevaplansın ("Selam, Aldacı kim?")
+    var greeting = /^(?:selam|merhaba|hey|sa|slm|gunaydin|iyi aksamlar|iyi geceler|nab(?:er)?)\b\s*(?:(?:choom|agent|ai|haci|hacim|kanka|abi|dostum)\b\s*)*/.exec(s);
+    if (greeting) {
+      var rest = s.slice(greeting[0].length);
+      return (rest && answerFor(rest, data)) || SELAM;
     }
+    return answerFor(query, data) || 'Bu konuda erişebildiğim Agent kayıtlarında doğrulanabilir bir bilgi bulamadım hacı. Uydurmak yerine bilmiyorum diyeyim.';
+  }
+  // Cevap bulunamazsa boş metin döner
+  function answerFor(query, data) {
+    var s = normalize(query);
     if (includesAny(s, ['ne yapabilirsin','yardim','yardım','neleri biliyorsun','komutlar'])) {
       return 'BD Arşivi’nden karakterleri, ilişkileri ve seansları; KROMBANK’tan bakiyeleri ve işlem geçmişini; Fixerinden’den işleri; Krom Klinik’ten tarama ve kataloğu; müzik, bahis, rap ve uygulama kayıtlarını okuyabilirim. Kayıtlarda olmayan bilgiyi uydurmam. Yazma, silme, değiştirme veya işlem yapma yetkim yok.';
     }
@@ -407,6 +451,7 @@
     if (characters.length === 1 && includesAny(s, ['klinik','implant','sibernetik','tarama','bulgu'])) {
       return clinicText(characters[0], data);
     }
+    if (characters.length === 1 && includesAny(s, ['ilisk', 'arasinda', 'baglanti'])) return relationsText(characters[0], data);
     if (characters.length === 1 && !includesAny(s, ['seans','oturum','iliski','islem','gecmis']) ) {
       return characterText(characters[0], data);
     }
@@ -415,7 +460,7 @@
     if (includesAny(s, ['klinik','implant','sibernetik','tarama','katalog'])) return clinicText(null, data);
     if (includesAny(s, ['muzik','sarki','top 10','top10','liste','album'])) return musicText(data);
     if (includesAny(s, ['bahis','oran','iddia'])) return betsText(query, data);
-    if (includesAny(s, ['rap','mor minder','pirana surusu'])) return rapText(data);
+    if (/\brap(?:i|in|ci|de)?\b/.test(s) || includesAny(s, ['mor minder','pirana surusu'])) return rapText(data);
     if (includesAny(s, ['uygulama','telefonunda ne var','agent uygulamalari'])) return appsText(data);
     if (/^(constant city|constant city 2045|constant city nedir|constant city hakkinda bilgi ver|sehir|sehir 2045|2045)$/.test(s)) {
       return 'Constant City // 2045. Bu proje masanın ortak Agent telefonu. Kayıtlı BD Arşivi, iş panosu, KROMBANK, Krom Klinik, müzik, bahis ve diğer uygulama verilerini okuyabiliyorum. Şehir kayıtlarında olmayan bir şeyi gerçekmiş gibi uydurmam.';
@@ -423,7 +468,7 @@
 
     var results = generalSearch(query, data);
     if (results) return 'Kayıtlarda buna en yakın bulduklarım:\n\n' + results + '\n\nDaha dar bir isim, seans ya da konu verirsen kaydı netleştirebilirim.';
-    return 'Bu konuda erişebildiğim Agent kayıtlarında doğrulanabilir bir bilgi bulamadım hacı. Uydurmak yerine bilmiyorum diyeyim.';
+    return '';
   }
   function reply(query) {
     var q = String(query == null ? '' : query).trim().slice(0, 500);

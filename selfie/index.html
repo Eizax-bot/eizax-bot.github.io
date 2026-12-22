@@ -232,7 +232,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     c.textAlign = 'left'; c.textBaseline = 'alphabetic';
     c.font = Math.round(30 * u) + 'px Anton, Impact, sans-serif'; c.fillStyle = renk; c.shadowColor = renk; c.shadowBlur = 14 * u;
     c.fillText(buyuk, 18 * u, h - (kucuk ? 40 : 20) * u);
-    if (kucuk) { c.shadowBlur = 0; c.font = Math.round(12.5 * u) + 'px "IBM Plex Mono", monospace'; c.fillStyle = '#fff'; c.fillText(kucuk, 18 * u, h - 18 * u); }
+    if (kucuk) {
+      var boy = 12.5 * u, yer = w - 36 * u, yaziTipi = function (b) { c.font = b.toFixed(1) + 'px "IBM Plex Mono", monospace'; };
+      yaziTipi(boy);
+      var gen = c.measureText(kucuk).width; if (gen > yer) yaziTipi(boy * yer / gen); // uzun yazı fotoğrafın dışına taşmasın
+      c.shadowBlur = 0; c.fillStyle = '#fff'; c.fillText(kucuk, 18 * u, h - 18 * u);
+    }
     c.restore();
   }
   function cerceve(c, w, h, renk) {
@@ -361,19 +366,25 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 
   // ================= KAMERA =================
   function mesaj(m) { var el = $('mesaj'); el.textContent = m; el.classList.add('goster'); clearTimeout(mesaj.z); mesaj.z = setTimeout(function () { el.classList.remove('goster'); }, 2600); }
-  function kameraKapat() { if (akis) { akis.getTracks().forEach(function (tr) { tr.stop(); }); akis = null; } }
+  // Her açma/kapama yeni bir istek numarası alır: geç gelen kamera, sonradan seçilen fotoğrafın üstüne açılmaz.
+  var kameraIstek = 0, sayim = null;
+  function sayimDurdur() { clearInterval(sayim); sayim = null; $('sayac').hidden = true; }
+  function kameraKapat() { kameraIstek++; sayimDurdur(); if (akis) { akis.getTracks().forEach(function (tr) { tr.stop(); }); akis = null; } }
   function kameraAc() {
     $('hata').hidden = true;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { hata('Bu tarayıcı kameraya erişemiyor. Galeriden bir fotoğraf seçebilirsin.'); return; }
     kameraKapat();
+    var istek = kameraIstek;
     navigator.mediaDevices.getUserMedia({ video: { facingMode: yuz, width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false }).then(function (s) {
+      if (istek !== kameraIstek) { s.getTracks().forEach(function (tr) { tr.stop(); }); return; }
       akis = s; video.muted = true; video.srcObject = s;
       var p = video.play(); if (p && p.catch) p.catch(function () {});
       video.onloadedmetadata = function () { kaynak = { el: video, w: video.videoWidth, h: video.videoHeight, ayna: yuz === 'user' }; };
       kaynak = { el: video, w: video.videoWidth, h: video.videoHeight, ayna: yuz === 'user' };
       modDegis('kamera');
-      navigator.mediaDevices.enumerateDevices().then(function (d) { $('cevir').hidden = d.filter(function (x) { return x.kind === 'videoinput'; }).length < 2; }).catch(function () {});
+      navigator.mediaDevices.enumerateDevices().then(function (d) { $('cevir').hidden = mod !== 'kamera' || d.filter(function (x) { return x.kind === 'videoinput'; }).length < 2; }).catch(function () {});
     }).catch(function (e) {
+      if (istek !== kameraIstek) return;
       hata(e && e.name === 'NotAllowedError' ? 'Kamera izni verilmedi. Tarayıcı ayarlarından izin verebilir ya da galeriden seçebilirsin.' : 'Kamera açılamadı. Galeriden bir fotoğraf seçebilirsin.');
     });
   }
@@ -392,12 +403,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   }
 
   function cek() {
-    if (mod !== 'kamera' || !kaynak || !kaynak.w) return;
+    if (mod !== 'kamera' || !kaynak || !kaynak.w || !akis || sayim) return;
     var n = 3, sy = $('sayac'); sy.hidden = false; sy.textContent = n;
-    var z = setInterval(function () {
+    sayim = setInterval(function () {
       n--;
       if (n > 0) { sy.textContent = n; return; }
-      clearInterval(z); sy.hidden = true;
+      sayimDurdur();
       dondur();
       var f = $('flas'); f.classList.remove('patla'); void f.offsetWidth; f.classList.add('patla');
       if (navigator.vibrate) navigator.vibrate(40);
@@ -574,7 +585,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
       return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, 'image/jpeg', .92); });
     });
   }
-  function dosyaAdi() { var d = new Date(); return 'krom-selfie-2045-' + d.getMonth() + d.getDate() + '-' + d.getHours() + d.getMinutes() + d.getSeconds() + '.jpg'; }
+  function dosyaAdi() { var d = new Date(), iki = function (n) { return (n < 10 ? '0' : '') + n; }; return 'krom-selfie-2045-' + iki(d.getMonth() + 1) + iki(d.getDate()) + '-' + iki(d.getHours()) + iki(d.getMinutes()) + iki(d.getSeconds()) + '.jpg'; }
   function indir(blob) {
     var url = URL.createObjectURL(blob), a = document.createElement('a');
     a.href = url; a.download = dosyaAdi(); document.body.appendChild(a); a.click(); a.remove();

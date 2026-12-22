@@ -178,7 +178,8 @@ select{width:100%;padding:13px 12px;border:1px solid var(--cizgi);border-radius:
 (function () {
   'use strict';
   var veri = null;
-  var agentKimlik = localStorage.getItem('agent-kimlik');
+  var agentKimlik = null;
+  try { agentKimlik = localStorage.getItem('agent-kimlik'); } catch (e) {}
   var durum = { sekme: 'katalog', filtre: 'Hepsi', taranan: null, hasta: null, islem: null, gun: null, saat: null };
   var $ = function (id) { return document.getElementById(id); };
   var BOLGE_AD = { 'kafa': 'Kafa', 'gozler': 'Gözler', 'boyun': 'Boyun', 'govde': 'Gövde', 'sol-kol': 'Sol kol', 'sag-kol': 'Sağ kol', 'bacaklar': 'Bacaklar' };
@@ -199,7 +200,11 @@ select{width:100%;padding:13px 12px;border:1px solid var(--cizgi);border-radius:
     var b = document.querySelectorAll('.sekme');
     for (var i = 0; i < b.length; i++) b[i].classList.toggle('secili', b[i].getAttribute('data-sekme') === durum.sekme);
     var html = { katalog: katalogHTML, tarama: taramaHTML, randevu: randevuHTML, kampanya: kampanyaHTML }[durum.sekme]();
+    // Yana kayan şeritler (filtre, günler) seçimden sonra başa dönmesin
+    var seritler = {};
+    ['.filtre', '.gunler'].forEach(function (s) { var e = $('ana').querySelector(s); if (e) seritler[s] = e.scrollLeft; });
     $('ana').innerHTML = html;
+    Object.keys(seritler).forEach(function (s) { var e = $('ana').querySelector(s); if (e) e.scrollLeft = seritler[s]; });
     if (durum.sekme === 'tarama' && durum.taranan) taramayiBaslat();
   }
 

@@ -16,6 +16,7 @@
   var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   var sarkilar = [], sira = 0, aktif = false, surukleniyor = false;
+  var bekleyenKonum = 0; // kayıtlı konum: şarkının bilgisi yüklenince gidilir, o zamana kadar kayıtta korunur
 
   function kacis(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -27,11 +28,13 @@
     var d = Math.floor(sn / 60), s = Math.floor(sn % 60);
     return d + ':' + (s < 10 ? '0' : '') + s;
   }
+  // CSS ve tr-TR büyük harfi "Single"ı "SİNGLE" yapar: İngilizce kelime önce elle büyütülür
+  function buyuk(t) { return String(t || '').replace(/Single/g, 'SINGLE').toLocaleUpperCase('tr-TR'); }
   function hepsi(sec) { return document.querySelectorAll(sec); }
   function herBirine(sec, fn) { Array.prototype.forEach.call(hepsi(sec), fn); }
 
   function kaydet() {
-    try { localStorage.setItem(DEPO, JSON.stringify({ id: sarkilar[sira] && sarkilar[sira].id, t: Math.floor(ses.currentTime || 0) })); } catch (e) {}
+    try { localStorage.setItem(DEPO, JSON.stringify({ id: sarkilar[sira] && sarkilar[sira].id, t: Math.floor(bekleyenKonum || ses.currentTime || 0) })); } catch (e) {}
   }
 
   // ---- Arayüzü güncelle ----
@@ -39,7 +42,7 @@
     var s = sarkilar[sira];
     if (!s) return;
     herBirine('[data-mz-ad]', function (el) { el.textContent = s.ad; });
-    herBirine('[data-mz-sanatci]', function (el) { el.textContent = s.sanatci + (el.closest('.ekran') && s.album ? ' · ' + s.album : ''); });
+    herBirine('[data-mz-sanatci]', function (el) { el.textContent = s.sanatci + (el.closest('.ekran') && s.album ? ' · ' + buyuk(s.album) : ''); });
     herBirine('[data-mz-kapak]', function (el) { if (el.getAttribute('src') !== s.kapak) el.src = s.kapak; el.alt = s.ad + ' kapağı'; });
     herBirine('.mz-liste button', function (b) { b.classList.toggle('secili', b.dataset.i === String(sira)); });
     $('kilit-muzik').hidden = !aktif;
@@ -72,14 +75,8 @@
     if (!sarkilar.length) return;
     sira = (i + sarkilar.length) % sarkilar.length;
     var s = sarkilar[sira];
+    bekleyenKonum = baslangic > 0 ? baslangic : 0;
     ses.src = s.ses;
-    if (baslangic) {
-      ses.addEventListener('loadedmetadata', function ilk() {
-        ses.removeEventListener('loadedmetadata', ilk);
-        if (baslangic < ses.duration - 2) ses.currentTime = baslangic;
-        ilerlemeCiz();
-      });
-    }
     bilgiCiz();
     ilerlemeCiz();
     kaydet();
@@ -105,6 +102,12 @@
   ses.addEventListener('pause', function () { durumCiz(); kaydet(); });
   ses.addEventListener('ended', function () { yukle(sira + 1, true); });
   ses.addEventListener('timeupdate', ilerlemeCiz);
+  ses.addEventListener('loadedmetadata', function () {
+    var b = bekleyenKonum;
+    bekleyenKonum = 0;
+    if (b && b < ses.duration - 2) ses.currentTime = b;
+    ilerlemeCiz();
+  });
   window.addEventListener('pagehide', kaydet);
   ses.addEventListener('durationchange', ilerlemeCiz);
 
@@ -126,10 +129,16 @@
     cubuk.style.setProperty('--p', (oran * 100) + '%');
     $('mz-gecen').textContent = sure(oran * (ses.duration || 0));
   });
-  cubuk.addEventListener('change', function () {
+  function surukleBitti() {
+    if (!surukleniyor) return;
     if (ses.duration) ses.currentTime = (cubuk.value / 1000) * ses.duration;
     surukleniyor = false;
     ilerlemeCiz();
+  }
+  cubuk.addEventListener('change', surukleBitti);
+  // Çubuk başladığı yerde bırakılırsa "change" gelmez: ilerleme donmasın diye bırakma da izlenir
+  ['pointerup', 'touchend'].forEach(function (ad) {
+    cubuk.addEventListener(ad, function () { setTimeout(surukleBitti, 0); });
   });
 
   // ---- Telefonun kendi kilit ekranı: Media Session ----
@@ -227,7 +236,6 @@
   // ---- Listeler ----
   function listeCiz(veri) {
     // Şarkılar sanatçıya göre gruplanır, her grubun başında sanatçı ve albüm adı
-    var buyuk = function (t) { return String(t || '').toLocaleUpperCase('tr-TR'); };
     $('mz-liste').innerHTML = sarkilar.map(function (s, i) {
       var onceki = sarkilar[i - 1];
       var baslik = (!onceki || onceki.sanatci !== s.sanatci)

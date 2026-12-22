@@ -270,7 +270,7 @@ body.vurus .mor-dize p{transform:scale(1.015)}
     if (kilit) return; kilit = true; clearTimeout(sayac);
     var sureEl = $('sure'), oran = getComputedStyle(sureEl).transform; sureEl.style.transition = 'none'; sureEl.style.transform = oran;
     var puan = btn ? +btn.dataset.puan : -1;
-    var etiket = { 2: ['YAKTI', 'var(--nane)'], 1: ['IDARE EDER', 'var(--sari)'], 0: ['YUH', 'var(--pembe)'] };
+    var etiket = { 2: ['YAKTI', 'var(--nane)'], 1: ['İDARE EDER', 'var(--sari)'], 0: ['YUH', 'var(--pembe)'] };
     $('cevaplar').querySelectorAll('.cevap').forEach(function (c) {
       c.disabled = true;
       var p = +c.dataset.puan;

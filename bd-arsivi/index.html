@@ -207,7 +207,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 104px;color:var(--
 <header class="hero">
   <svg id="sky" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <div class="ttl">
-    <h1>Constant<br>City 2045</h1>
+    <h1 lang="en">Constant<br>City 2045</h1>
     <p>Cyberpunk RED masa rehberi</p>
   </div>
 </header>
@@ -423,7 +423,7 @@ $("menB").addEventListener("click",toMenu);
 $("resB").addEventListener("click",resume);
 $("pauB").addEventListener("click",pauseG);
 $("cpyB").addEventListener("click",()=>{const txt=`Constant City: Kaçış'ta ${CH[sel].n} ile ${fmt(eb)} eb topladım, ${fmt(dist/40)} m koştum. Geç bakalım!`;const b=$("cpyB");(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="Kopyalandı"},()=>{b.textContent="Kopyalanamadı"});setTimeout(()=>{b.textContent="Skoru kopyala"},1800)});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseG()});
+let musWas=false;document.addEventListener("visibilitychange",()=>{if(document.hidden){if(st==="run")pauseG();else if(!mus.paused){musWas=true;mus.pause()}}else if(musWas){musWas=false;musPlay()}});
 
 const CAUSE={bar:"Barikata takıldın.",gang:"Boostergang'e çarptın.",drone:"Siyahlı polislerin dronu seni indirdi.",glass:"Bardak kafana geldi."};
 const jump=()=>{if(st!=="run")return;if(!P.air){P.vy=-820;P.air=true;P.jumps=1;sfx("jump")}else if(P.jumps<2){P.vy=-700;P.jumps=2;sfx("jump2")}};

@@ -168,7 +168,7 @@ button{font:inherit;color:inherit}
 (function () {
   'use strict';
   var DEPO = 'krombank-hesap';
-  var veri = null, secili = null, alici = null;
+  var veri = null, secili = null, alici = null, islemZaman = null;
   var $ = function (id) { return document.getElementById(id); };
 
   function kacis(s) {
@@ -179,6 +179,7 @@ button{font:inherit;color:inherit}
   function sayiMi(x) { return typeof x === 'number' && isFinite(x); }
   function para(x) { return sayiMi(x) ? x.toLocaleString('tr-TR') : String(x); }
   function hafizaOku() { try { return localStorage.getItem(DEPO); } catch (e) { return null; } }
+  function kimlikOku() { try { return localStorage.getItem('agent-kimlik'); } catch (e) { return null; } }
   function hafizaYaz(v) { try { localStorage.setItem(DEPO, v); } catch (e) {} }
 
   var IKON_GONDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>';
@@ -189,8 +190,7 @@ button{font:inherit;color:inherit}
     var h = secili;
     document.documentElement.style.setProperty('--vurgu', h.renk || '#5aa9ff');
 
-    var kimlik = localStorage.getItem('agent-kimlik');
-    var sekmeler = bul(kimlik) ? '' : veri.hesaplar.map(function (x) {
+    var sekmeler = bul(kimlikOku()) ? '' : veri.hesaplar.map(function (x) {
       return '<button type="button" class="hesap' + (x.id === h.id ? ' secili' : '') + '" data-hesap="' + kacis(x.id) + '" style="--r:' + kacis(x.renk) + '">' +
         '<img src="' + kacis(x.avatar) + '" alt=""><span>' + kacis(x.ad) + '</span></button>';
     }).join('');
@@ -280,7 +280,8 @@ button{font:inherit;color:inherit}
       '<button type="button" class="tus ana" id="gonder">' + IKON_GONDER + 'GÖNDER</button>';
     $('ort').hidden = false;
   }
-  function panelKapat() { $('ort').hidden = true; }
+  // İşlem sürerken kapatılırsa animasyon da durur, yoksa dekont sonradan açılan formun üstüne yazılır
+  function panelKapat() { clearInterval(islemZaman); $('ort').hidden = true; }
 
   function gonder() {
     var tutar = Math.floor(Number($('tutar').value));
@@ -302,9 +303,10 @@ button{font:inherit;color:inherit}
       '<div class="isleniyor"><div class="halka" aria-hidden="true"></div>' +
       '<ul class="adimlar">' + adimlar.map(function (a) { return '<li>' + a + '…</li>'; }).join('') + '</ul></div>';
     var li = $('panel').querySelectorAll('.adimlar li'), n = 0;
-    var zaman = setInterval(function () {
+    clearInterval(islemZaman);
+    islemZaman = setInterval(function () {
       if (n < li.length) { li[n].classList.add('oldu'); n++; return; }
-      clearInterval(zaman);
+      clearInterval(islemZaman);
       bitti();
     }, 650);
   }
@@ -330,7 +332,7 @@ button{font:inherit;color:inherit}
     .then(function (d) {
       veri = d;
       if (!veri.hesaplar || !veri.hesaplar.length) throw new Error('bos');
-      secili = bul(localStorage.getItem('agent-kimlik')) || bul(hafizaOku()) || veri.hesaplar[0];
+      secili = bul(kimlikOku()) || bul(hafizaOku()) || veri.hesaplar[0];
       ciz();
     })
     .catch(function () {

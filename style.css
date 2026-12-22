@@ -36,7 +36,7 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  overflow: hidden;
+  overflow: hidden; overflow: clip; /* clip: odaklanan düğme yüzünden ekran içeride kaymasın */
   background: var(--bg);
   isolation: isolate;
 }
@@ -328,6 +328,10 @@ a.bildirim:active { transform: scale(.98); }
   .bildirimler { margin-top: 14px; }
   .tuslar { grid-template-columns: repeat(3, 64px); gap: 10px 20px; }
   .tuslar button { width: 64px; height: 64px; font-size: 26px; }
+}
+/* Müzik kartı açıkken alçak ekranda üçüncü bildirim, kaydırma alanını ekranın dışına itiyordu */
+@media (max-height: 720px) {
+  .kilit-muzik:not([hidden]) + .bildirimler .bildirim:nth-child(n+3) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

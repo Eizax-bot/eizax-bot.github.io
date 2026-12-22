@@ -166,7 +166,7 @@ $("menB").addEventListener("click",toMenu);
 $("resB").addEventListener("click",resume);
 $("pauB").addEventListener("click",pauseG);
 $("cpyB").addEventListener("click",()=>{const txt=`Constant City: Kaçış'ta ${CH[sel].n} ile ${fmt(eb)} eb topladım, ${fmt(dist/40)} m koştum. Geç bakalım!`;const b=$("cpyB");(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="Kopyalandı"},()=>{b.textContent="Kopyalanamadı"});setTimeout(()=>{b.textContent="Skoru kopyala"},1800)});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseG()});
+let musWas=false;document.addEventListener("visibilitychange",()=>{if(document.hidden){if(st==="run")pauseG();else if(!mus.paused){musWas=true;mus.pause()}}else if(musWas){musWas=false;musPlay()}});
 
 /* game */
 const CAUSE={bar:"Barikata takıldın.",gang:"Boostergang'e çarptın.",drone:"Siyahlı polislerin dronu seni indirdi.",glass:"Bardak kafana geldi."};
@@ -181,6 +181,7 @@ const useAb=()=>{if(st!=="run"||cd>0)return;cd=CH[sel].cd;sfx("ab");shake=.15;
 $("abil").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();useAb()});
 cv.addEventListener("pointerdown",e=>{e.preventDefault();if(st==="run")jump()});
 document.addEventListener("keydown",e=>{
+  if((e.key===" "||e.key==="Enter")&&st!=="run"&&e.target.closest&&e.target.closest("button"))return;
   if([" ","ArrowUp","w","W"].includes(e.key)){e.preventDefault();if(st==="run")jump();else if(st==="menu")start()}
   else if(["x","X","e","E","Shift"].includes(e.key))useAb();
   else if(e.key==="p"||e.key==="P"||e.key==="Escape"){if(st==="run")pauseG();else if(st==="pause")resume()}
@@ -204,7 +205,7 @@ const spawn=()=>{
 const hit=(o)=>{const a={x:px-11,y:P.y-104,w:22,h:100},m=4;return a.x<o.x+o.w-m&&a.x+a.w>o.x+m&&a.y<o.y+o.h-m&&a.y+a.h>o.y+m};
 const die=o=>{st="over";hkP=null;cos=0;killedBy=o.k;shake=.45;sfx("crash");burst(px,P.y-60,22,["#e01e37","#efe9df","#5d5a3a"]);
   const isRec=eb>(best[sel]||0);if(isRec){best[sel]=eb;store.set("cck_best",best)}
-  setTimeout(()=>{$("oWho").textContent=CH[sel].n;$("oCause").textContent=(sel==="mehmet"&&o.k==="glass")?"Bardak yine kafana geldi.":CAUSE[o.k];$("oEb").textContent=fmt(eb);$("oStat").textContent=`${fmt(dist/40)} m koştun. En iyin ${fmt(best[sel]||0)} eb.`;$("oRec").hidden=!(isRec&&eb>0);show("abil",false);show("over",true);$("againB").focus()},650)};
+  setTimeout(()=>{if(st!=="over")return;$("oWho").textContent=CH[sel].n;$("oCause").textContent=(sel==="mehmet"&&o.k==="glass")?"Bardak yine kafana geldi.":CAUSE[o.k];$("oEb").textContent=fmt(eb);$("oStat").textContent=`${fmt(dist/40)} m koştun. En iyin ${fmt(best[sel]||0)} eb.`;$("oRec").hidden=!(isRec&&eb>0);show("abil",false);show("over",true);$("againB").focus()},650)};
 
 const scrollBg=(v,dt)=>{
   for(const b of bgFar){b.x-=v*.15*dt}
